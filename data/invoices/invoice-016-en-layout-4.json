@@ -1,0 +1,37 @@
+{
+  "vendor": "Demo Henderson, Ramirez and Lewis",
+  "invoice_number": "INV-0016",
+  "date": "2025-12-05",
+  "currency": "EUR",
+  "line_items": [
+    {
+      "description": "Storage bin",
+      "quantity": 15,
+      "unit_price": "152.59",
+      "amount": "2288.85"
+    },
+    {
+      "description": "Desk lamp",
+      "quantity": 5,
+      "unit_price": "142.11",
+      "amount": "710.55"
+    },
+    {
+      "description": "Document tray",
+      "quantity": 12,
+      "unit_price": "242.87",
+      "amount": "2914.44"
+    },
+    {
+      "description": "Cable organizer",
+      "quantity": 13,
+      "unit_price": "185.61",
+      "amount": "2412.93"
+    }
+  ],
+  "subtotal": "8326.77",
+  "tax": "624.51",
+  "total": "8951.28",
+  "po_number": "PO-0016",
+  "fault_type": null
+}

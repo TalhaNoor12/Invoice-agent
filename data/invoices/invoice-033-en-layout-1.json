@@ -1,0 +1,49 @@
+{
+  "vendor": "Demo James Group",
+  "invoice_number": "INV-0033",
+  "date": "2025-12-23",
+  "currency": "EUR",
+  "line_items": [
+    {
+      "description": "Document tray",
+      "quantity": 4,
+      "unit_price": "51.85",
+      "amount": "207.40"
+    },
+    {
+      "description": "Packing tape",
+      "quantity": 11,
+      "unit_price": "228.82",
+      "amount": "2517.02"
+    },
+    {
+      "description": "Storage bin",
+      "quantity": 1,
+      "unit_price": "249.57",
+      "amount": "249.57"
+    },
+    {
+      "description": "Clipboard",
+      "quantity": 14,
+      "unit_price": "38.42",
+      "amount": "537.88"
+    },
+    {
+      "description": "Label roll",
+      "quantity": 13,
+      "unit_price": "142.81",
+      "amount": "1856.53"
+    },
+    {
+      "description": "Shipping box",
+      "quantity": 4,
+      "unit_price": "61.13",
+      "amount": "244.52"
+    }
+  ],
+  "subtotal": "5612.92",
+  "tax": "420.97",
+  "total": "6033.89",
+  "po_number": "PO-0033",
+  "fault_type": null
+}

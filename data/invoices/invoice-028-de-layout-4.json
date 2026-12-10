@@ -1,0 +1,49 @@
+{
+  "vendor": "Demo Hartmann Meister KG",
+  "invoice_number": "INV-0028",
+  "date": "2025-07-17",
+  "currency": "USD",
+  "line_items": [
+    {
+      "description": "Klebeband",
+      "quantity": 5,
+      "unit_price": "16.03",
+      "amount": "80.15"
+    },
+    {
+      "description": "Schreibtischlampe",
+      "quantity": 2,
+      "unit_price": "198.98",
+      "amount": "397.96"
+    },
+    {
+      "description": "Aufbewahrungsbox",
+      "quantity": 7,
+      "unit_price": "116.77",
+      "amount": "817.39"
+    },
+    {
+      "description": "Kabelhalter",
+      "quantity": 12,
+      "unit_price": "106.28",
+      "amount": "1275.36"
+    },
+    {
+      "description": "Versandkarton",
+      "quantity": 7,
+      "unit_price": "202.14",
+      "amount": "1414.98"
+    },
+    {
+      "description": "Etikettenrolle",
+      "quantity": 9,
+      "unit_price": "41.39",
+      "amount": "372.51"
+    }
+  ],
+  "subtotal": "4358.35",
+  "tax": "828.09",
+  "total": "5186.44",
+  "po_number": "PO-0028",
+  "fault_type": null
+}

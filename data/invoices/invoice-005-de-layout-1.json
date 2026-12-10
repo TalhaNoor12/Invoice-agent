@@ -1,0 +1,31 @@
+{
+  "vendor": "Demo Hauffer AG & Co. KG",
+  "invoice_number": "INV-0005",
+  "date": "2025-10-18",
+  "currency": "USD",
+  "line_items": [
+    {
+      "description": "Ablagefach",
+      "quantity": 13,
+      "unit_price": "106.86",
+      "amount": "1389.18"
+    },
+    {
+      "description": "Aufbewahrungsbox",
+      "quantity": 7,
+      "unit_price": "91.23",
+      "amount": "638.61"
+    },
+    {
+      "description": "Schreibtischlampe",
+      "quantity": 2,
+      "unit_price": "72.63",
+      "amount": "145.26"
+    }
+  ],
+  "subtotal": "2173.05",
+  "tax": "412.88",
+  "total": "2585.93",
+  "po_number": "PO-0005",
+  "fault_type": null
+}

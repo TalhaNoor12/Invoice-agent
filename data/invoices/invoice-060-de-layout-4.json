@@ -1,0 +1,61 @@
+{
+  "vendor": "Demo Ebert",
+  "invoice_number": "INV-0044",
+  "date": "2025-08-24",
+  "currency": "USD",
+  "line_items": [
+    {
+      "description": "Ablagefach",
+      "quantity": 9,
+      "unit_price": "143.87",
+      "amount": "1294.83"
+    },
+    {
+      "description": "Schreibtischlampe",
+      "quantity": 11,
+      "unit_price": "124.92",
+      "amount": "1374.12"
+    },
+    {
+      "description": "Klebeband",
+      "quantity": 2,
+      "unit_price": "169.29",
+      "amount": "338.58"
+    },
+    {
+      "description": "Kabelhalter",
+      "quantity": 11,
+      "unit_price": "115.31",
+      "amount": "1268.41"
+    },
+    {
+      "description": "Aufbewahrungsbox",
+      "quantity": 1,
+      "unit_price": "141.14",
+      "amount": "141.14"
+    },
+    {
+      "description": "Etikettenrolle",
+      "quantity": 14,
+      "unit_price": "164.12",
+      "amount": "2297.68"
+    },
+    {
+      "description": "Klemmbrett",
+      "quantity": 2,
+      "unit_price": "145.55",
+      "amount": "291.10"
+    },
+    {
+      "description": "Versandkarton",
+      "quantity": 6,
+      "unit_price": "211.76",
+      "amount": "1270.56"
+    }
+  ],
+  "subtotal": "8276.42",
+  "tax": "1572.52",
+  "total": "9848.94",
+  "po_number": "PO-0044",
+  "fault_type": "duplicate_invoice_number"
+}

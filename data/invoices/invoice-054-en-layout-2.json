@@ -1,0 +1,55 @@
+{
+  "vendor": "Demo Baker and Sons",
+  "invoice_number": "INV-0054",
+  "date": "2025-02-20",
+  "currency": "USD",
+  "line_items": [
+    {
+      "description": "Label roll",
+      "quantity": 13,
+      "unit_price": "174.73",
+      "amount": "2271.49"
+    },
+    {
+      "description": "Desk lamp",
+      "quantity": 7,
+      "unit_price": "151.12",
+      "amount": "1057.84"
+    },
+    {
+      "description": "Shipping box",
+      "quantity": 15,
+      "unit_price": "148.57",
+      "amount": "2228.55"
+    },
+    {
+      "description": "Storage bin",
+      "quantity": 5,
+      "unit_price": "196.34",
+      "amount": "981.70"
+    },
+    {
+      "description": "Document tray",
+      "quantity": 7,
+      "unit_price": "103.56",
+      "amount": "724.92"
+    },
+    {
+      "description": "Cable organizer",
+      "quantity": 10,
+      "unit_price": "206.99",
+      "amount": "2069.90"
+    },
+    {
+      "description": "Clipboard",
+      "quantity": 1,
+      "unit_price": "203.26",
+      "amount": "203.26"
+    }
+  ],
+  "subtotal": "9537.66",
+  "tax": "715.32",
+  "total": "10252.98",
+  "po_number": null,
+  "fault_type": "missing_po"
+}

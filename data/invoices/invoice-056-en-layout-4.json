@@ -1,0 +1,61 @@
+{
+  "vendor": "Demo Hoffman, Baker and Richards",
+  "invoice_number": "INV-0056",
+  "date": "2025-05-17",
+  "currency": "EUR",
+  "line_items": [
+    {
+      "description": "Clipboard",
+      "quantity": 2,
+      "unit_price": "228.74",
+      "amount": "457.48"
+    },
+    {
+      "description": "Cable organizer",
+      "quantity": 4,
+      "unit_price": "90.18",
+      "amount": "360.72"
+    },
+    {
+      "description": "Desk lamp",
+      "quantity": 13,
+      "unit_price": "208.31",
+      "amount": "2708.03"
+    },
+    {
+      "description": "Shipping box",
+      "quantity": 10,
+      "unit_price": "220.15",
+      "amount": "2201.50"
+    },
+    {
+      "description": "Storage bin",
+      "quantity": 13,
+      "unit_price": "68.32",
+      "amount": "888.16"
+    },
+    {
+      "description": "Document tray",
+      "quantity": 7,
+      "unit_price": "41.10",
+      "amount": "287.70"
+    },
+    {
+      "description": "Label roll",
+      "quantity": 9,
+      "unit_price": "77.16",
+      "amount": "694.44"
+    },
+    {
+      "description": "Packing tape",
+      "quantity": 11,
+      "unit_price": "52.32",
+      "amount": "575.52"
+    }
+  ],
+  "subtotal": "8173.55",
+  "tax": "613.02",
+  "total": "8786.57",
+  "po_number": null,
+  "fault_type": "missing_po"
+}

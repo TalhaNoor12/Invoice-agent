@@ -1,0 +1,49 @@
+{
+  "vendor": "Demo Dobes",
+  "invoice_number": "INV-0007",
+  "date": "2025-01-06",
+  "currency": "EUR",
+  "line_items": [
+    {
+      "description": "Versandkarton",
+      "quantity": 3,
+      "unit_price": "226.48",
+      "amount": "679.44"
+    },
+    {
+      "description": "Aufbewahrungsbox",
+      "quantity": 7,
+      "unit_price": "198.93",
+      "amount": "1392.51"
+    },
+    {
+      "description": "Schreibtischlampe",
+      "quantity": 2,
+      "unit_price": "129.58",
+      "amount": "259.16"
+    },
+    {
+      "description": "Klebeband",
+      "quantity": 7,
+      "unit_price": "198.76",
+      "amount": "1391.32"
+    },
+    {
+      "description": "Klemmbrett",
+      "quantity": 8,
+      "unit_price": "176.88",
+      "amount": "1415.04"
+    },
+    {
+      "description": "Kabelhalter",
+      "quantity": 5,
+      "unit_price": "184.78",
+      "amount": "923.90"
+    }
+  ],
+  "subtotal": "6061.37",
+  "tax": "1151.66",
+  "total": "7213.03",
+  "po_number": "PO-0007",
+  "fault_type": null
+}

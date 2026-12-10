@@ -1,0 +1,55 @@
+{
+  "vendor": "Demo Doyle Ltd",
+  "invoice_number": "INV-0003",
+  "date": "2025-08-21",
+  "currency": "USD",
+  "line_items": [
+    {
+      "description": "Shipping box",
+      "quantity": 10,
+      "unit_price": "66.50",
+      "amount": "665.00"
+    },
+    {
+      "description": "Document tray",
+      "quantity": 12,
+      "unit_price": "26.29",
+      "amount": "315.48"
+    },
+    {
+      "description": "Desk lamp",
+      "quantity": 1,
+      "unit_price": "220.18",
+      "amount": "220.18"
+    },
+    {
+      "description": "Label roll",
+      "quantity": 4,
+      "unit_price": "98.32",
+      "amount": "393.28"
+    },
+    {
+      "description": "Cable organizer",
+      "quantity": 2,
+      "unit_price": "79.78",
+      "amount": "159.56"
+    },
+    {
+      "description": "Storage bin",
+      "quantity": 14,
+      "unit_price": "36.59",
+      "amount": "512.26"
+    },
+    {
+      "description": "Clipboard",
+      "quantity": 7,
+      "unit_price": "94.58",
+      "amount": "662.06"
+    }
+  ],
+  "subtotal": "2927.82",
+  "tax": "219.59",
+  "total": "3147.41",
+  "po_number": "PO-0003",
+  "fault_type": null
+}

@@ -1,0 +1,37 @@
+{
+  "vendor": "Demo Dudley Group",
+  "invoice_number": "INV-0024",
+  "date": "2025-03-25",
+  "currency": "EUR",
+  "line_items": [
+    {
+      "description": "Document tray",
+      "quantity": 13,
+      "unit_price": "186.96",
+      "amount": "2430.48"
+    },
+    {
+      "description": "Packing tape",
+      "quantity": 15,
+      "unit_price": "136.66",
+      "amount": "2049.90"
+    },
+    {
+      "description": "Desk lamp",
+      "quantity": 10,
+      "unit_price": "249.08",
+      "amount": "2490.80"
+    },
+    {
+      "description": "Cable organizer",
+      "quantity": 3,
+      "unit_price": "81.07",
+      "amount": "243.21"
+    }
+  ],
+  "subtotal": "7214.39",
+  "tax": "541.08",
+  "total": "7755.47",
+  "po_number": "PO-0024",
+  "fault_type": null
+}
