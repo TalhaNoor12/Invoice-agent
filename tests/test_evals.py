@@ -81,12 +81,10 @@ def test_model_flag_and_comparison_cli(
     paths = []
     evaluate = run.run_evaluation
 
-    def fake_run(*, sample: int | None, limit: int | None, progress: bool) -> tuple[dict, Path]:
+    def fake_run(**options: Any) -> tuple[dict, Path]:
         replies = [invoice.model_dump_json() for _, invoice, _ in run.load_fixtures(fixtures)]
         client = FakeClient(*replies)
-        report, path = evaluate(
-            fixtures_dir=fixtures, results_dir=tmp_path, client=client, sample=sample, limit=limit, progress=progress
-        )
+        report, path = evaluate(fixtures_dir=fixtures, results_dir=tmp_path, client=client, **options)
         assert client.models == [report["model"]] * len(replies)
         paths.append(path)
         return report, path
@@ -150,12 +148,13 @@ def test_sample_cli_prints_exact_files_and_exercises_duplicate_check(
     client = FakeClient(*(invoice.model_dump_json() for _, invoice, _ in selected))
     evaluate = run.run_evaluation
 
-    def fake_run(*, sample: int | None, limit: int | None, progress: bool) -> tuple[dict, Path]:
-        return evaluate(results_dir=tmp_path, client=client, sample=sample, limit=limit, progress=progress)
+    def fake_run(**options: Any) -> tuple[dict, Path]:
+        return evaluate(results_dir=tmp_path, client=client, **options)
 
     monkeypatch.setenv("INVOICE_MODEL", "gemma4:12b")
     monkeypatch.setattr(run, "run_evaluation", fake_run)
-    monkeypatch.setattr(sys, "argv", ["evals.run", "--sample", "6"])
+    custom_db = tmp_path / "audits" / "sample.sqlite3"
+    monkeypatch.setattr(sys, "argv", ["evals.run", "--sample", "6", "--db", str(custom_db)])
 
     assert run.main() == 0
     output = capsys.readouterr().out.splitlines()
@@ -165,6 +164,8 @@ def test_sample_cli_prints_exact_files_and_exercises_duplicate_check(
     report_path, = tmp_path.glob("*.json")
     report = json.loads(report_path.read_text(encoding="utf-8"))
     assert report["sample"] == {"size": 6, "seed": run.SAMPLE_SEED}
+    assert report["audit_database"] == str(custom_db.resolve())
+    assert custom_db.is_file()
     assert report["faulty_wrongly_auto_approved"] == 0
     duplicate = next(invoice for invoice in report["invoices"] if invoice["fault_type"] == run.DUPLICATE_FAULT)
     assert duplicate["reasons"] == ["duplicate_invoice_number"]
@@ -188,7 +189,7 @@ def test_limit_resume_and_timeout_continuation(
             return super().chat(**request)
 
     second, _ = run.run_evaluation(
-        fixtures_dir=fixtures, results_dir=tmp_path, client=TimingOutClient(replies[2]), progress=True
+        fixtures_dir=fixtures, results_dir=tmp_path, client=TimingOutClient(replies[2]), progress=True, resume=True
     )
     assert second["audit_database"] == first["audit_database"]
     assert second["invoices_processed"] == second["timed_invoices"] == 3
@@ -202,7 +203,7 @@ def test_limit_resume_and_timeout_continuation(
     assert f"2/3 {WRONG_TOTAL}.pdf starting" in output
     assert output.splitlines()[-1].endswith("needs_review")
 
-    replay, _ = run.run_evaluation(fixtures_dir=fixtures, results_dir=tmp_path, client=FakeClient())
+    replay, _ = run.run_evaluation(fixtures_dir=fixtures, results_dir=tmp_path, client=FakeClient(), resume=True)
     assert replay["invoices_resumed"] == 3
     assert replay["invoices"] == second["invoices"]
 
@@ -217,9 +218,44 @@ def test_reuses_ordered_legacy_audit_without_inventing_timings(
     with run.audit_transaction(audit_path) as connection:
         connection.execute("ALTER TABLE invoice_audit DROP COLUMN elapsed_seconds")
 
-    report, _ = run.run_evaluation(fixtures_dir=fixtures, results_dir=tmp_path, limit=1, client=FakeClient())
+    report, _ = run.run_evaluation(
+        fixtures_dir=fixtures, results_dir=tmp_path, limit=1, client=FakeClient(), resume=True
+    )
 
     assert report["audit_database"] == audit_path.name
     assert report["invoices_resumed"] == 1
     assert report["timed_invoices"] == 0
     assert report["average_seconds_per_invoice"] is None
+
+
+def test_default_runs_use_fresh_po_seeded_databases(fixtures: Path, tmp_path: Path) -> None:
+    paths = []
+    for _ in range(2):
+        # Failed extraction bypasses PO matching, so any PO rows must come from seeding.
+        report, path = run.run_evaluation(
+            fixtures_dir=fixtures, results_dir=tmp_path, limit=1, client=FakeClient("invalid", "invalid")
+        )
+        db_path = path.with_suffix(".sqlite3")
+        assert report["audit_database"] == db_path.name
+        assert report["invoices_resumed"] == 0
+        with closing(sqlite3.connect(db_path)) as db:
+            assert db.execute("SELECT COUNT(*) FROM purchase_orders").fetchone() == (50,)
+            assert db.execute("SELECT COUNT(*) FROM invoice_audit").fetchone() == (1,)
+        paths.append(db_path)
+    assert paths[0] != paths[1]
+
+
+def test_custom_database_requires_resume_to_reuse(fixtures: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    path = tmp_path / "custom.sqlite3"
+    options = dict(fixtures_dir=fixtures, results_dir=tmp_path, limit=1, db_path=path)
+    monkeypatch.setenv("INVOICE_MODEL", "gemma4:12b")
+    _, invoice, _ = run.load_fixtures(fixtures)[0]
+    run.run_evaluation(**options, client=FakeClient(invoice.model_dump_json()))
+    with pytest.raises(FileExistsError, match="--resume"):
+        run.run_evaluation(**options, client=FakeClient())
+    report, _ = run.run_evaluation(**options, client=FakeClient(), resume=True)
+    assert report["invoices_resumed"] == 1
+
+    monkeypatch.setenv("INVOICE_MODEL", "qwen3.5:9b")
+    with pytest.raises(ValueError, match="different model"):
+        run.run_evaluation(**options, client=FakeClient(), resume=True)

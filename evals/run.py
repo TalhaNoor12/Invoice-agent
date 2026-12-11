@@ -1,6 +1,7 @@
 """Evaluate a local Ollama model on synthetic invoice PDFs."""
 
 import argparse
+import csv
 import hashlib
 import json
 import os
@@ -14,7 +15,7 @@ from tempfile import TemporaryDirectory
 
 from invoice_agent.audit import audit_transaction
 from invoice_agent.extract import Invoice, InvoiceLLMClient, configured_invoice_model
-from invoice_agent.match import DEFAULT_PO_CSV
+from invoice_agent.match import DEFAULT_PO_CSV, load_purchase_orders
 from invoice_agent.pipeline import process_invoice
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -142,18 +143,14 @@ def read_progress(db: sqlite3.Connection, model: str) -> dict[Path, sqlite3.Row]
 def resume_database(
     results_dir: Path, model: str, selection: str, paths: list[Path], *, allow_legacy: bool
 ) -> Path:
-    key = hashlib.sha256(f"{model}\0{selection}".encode()).hexdigest()[:24]
-    default_path = results_dir / f"eval-{key}.sqlite3"
-    if default_path.exists():
-        return default_path
-
     candidates = []
     for path in results_dir.glob("*.sqlite3"):
         with closing(sqlite3.connect(f"{path.resolve().as_uri()}?mode=ro", uri=True)) as db:
             tables = {row[0] for row in db.execute("SELECT name FROM sqlite_master WHERE type = 'table'")}
             if "invoice_audit" not in tables:
                 continue
-            if "eval_selection" in tables:
+            known_selection = "eval_selection" in tables
+            if known_selection:
                 if db.execute("SELECT model, selection FROM eval_selection").fetchone() != (model, selection):
                     continue
             elif not allow_legacy:
@@ -161,21 +158,33 @@ def resume_database(
             if db.execute("SELECT 1 FROM invoice_audit WHERE model_name != ? LIMIT 1", (model,)).fetchone():
                 continue
             files = list(read_progress(db, model))
-            if files and files == paths[:len(files)]:
+            if (known_selection or files) and files == paths[:len(files)]:
                 candidates.append((len(files), path.name, path))
-    return max(candidates)[2] if candidates else default_path
+    if not candidates:
+        raise ValueError(f"No compatible eval checkpoint for {model} in {results_dir}")
+    return max(candidates)[2]
 
 
-def initialize_run(path: Path, model: str, selection: str) -> dict[Path, sqlite3.Row]:
+def initialize_run(
+    path: Path, model: str, selection: str, paths: list[Path], po_csv: Path, *, resume: bool, allow_legacy: bool
+) -> dict[Path, sqlite3.Row]:
     with audit_transaction(path) as db:
         db.execute("CREATE TABLE IF NOT EXISTS eval_selection (model TEXT, selection TEXT)")
         saved = db.execute("SELECT model, selection FROM eval_selection").fetchone()
+        progress = read_progress(db, model)
+        if resume:
+            if db.execute("SELECT 1 FROM invoice_audit WHERE model_name != ? LIMIT 1", (model,)).fetchone():
+                raise ValueError(f"Audit database contains decisions from a different model: {path}")
+            if list(progress) != paths[:len(progress)] or (saved is None and (not allow_legacy or not progress)):
+                raise ValueError(f"Audit database has no compatible eval checkpoint: {path}")
         if saved is None:
             db.execute("INSERT INTO eval_selection VALUES (?, ?)", (model, selection))
         elif tuple(saved) != (model, selection):
             raise ValueError(f"Evaluation selection does not match the audit in {path}")
+        if not resume:
+            load_purchase_orders(db, po_csv)
         db.execute("CREATE UNIQUE INDEX IF NOT EXISTS eval_model_file ON invoice_audit (model_name, file)")
-        return read_progress(db, model)
+        return progress
 
 
 def run_evaluation(
@@ -187,6 +196,8 @@ def run_evaluation(
     sample: int | None = None,
     limit: int | None = None,
     progress: bool = False,
+    db_path: Path | None = None,
+    resume: bool = False,
 ) -> tuple[dict, Path]:
     model = configured_invoice_model()
     fixtures = load_fixtures(fixtures_dir)
@@ -204,8 +215,27 @@ def run_evaluation(
     timestamp = started.strftime("%Y%m%dT%H%M%S%fZ")
     results_dir.mkdir(parents=True, exist_ok=True)
     result_path = results_dir / f"{timestamp}.json"
-    audit_path = resume_database(results_dir, model, selection, paths, allow_legacy=sample is None)
-    saved = initialize_run(audit_path, model, selection)
+    if resume:
+        audit_path = db_path if db_path is not None else resume_database(
+            results_dir, model, selection, paths, allow_legacy=sample is None
+        )
+        if not audit_path.is_file():
+            raise FileNotFoundError(f"No eval database to resume at {audit_path}")
+    else:
+        audit_path = db_path if db_path is not None else result_path.with_suffix(".sqlite3")
+        audit_path.parent.mkdir(parents=True, exist_ok=True)
+        try:
+            audit_path.touch(exist_ok=False)
+        except FileExistsError as exc:
+            raise FileExistsError(f"Eval database already exists at {audit_path}. Use --resume to reuse it.") from exc
+    try:
+        saved = initialize_run(
+            audit_path, model, selection, paths, po_csv, resume=resume, allow_legacy=sample is None
+        )
+    except Exception:
+        if not resume:
+            audit_path.unlink()
+        raise
 
     if progress and sample is not None:
         print(f"Sampled {sample} PDFs (seed {SAMPLE_SEED}):", flush=True)
@@ -262,7 +292,8 @@ def run_evaluation(
         "scoring_version": SCORING_VERSION,
         "fixture_fingerprint": fingerprint,
         "sample": {"size": sample, "seed": SAMPLE_SEED} if sample is not None else None,
-        "audit_database": audit_path.name,
+        "audit_database": (audit_path.name if audit_path.parent.resolve() == results_dir.resolve()
+                           else str(audit_path.resolve())),
         "invoices_processed": count,
         "invoices_resumed": resumed,
         "timed_invoices": len(timings),
@@ -320,13 +351,17 @@ def main() -> int:
     selection = parser.add_mutually_exclusive_group()
     selection.add_argument("--sample", type=int, metavar="N", help="Sample an even number of PDFs (at least 6), covering both languages and all faults")
     selection.add_argument("--limit", type=int, metavar="N", help="Evaluate the first N PDFs in filename order")
+    parser.add_argument("--db", type=Path, metavar="PATH", help="Use a custom SQLite audit database path")
+    parser.add_argument("--resume", action="store_true", help="Reuse an existing compatible eval audit database")
     args = parser.parse_args()
     if not args.model.strip():
         parser.error("--model must not be empty")
     os.environ["INVOICE_MODEL"] = args.model.strip()
     try:
-        report, path = run_evaluation(sample=args.sample, limit=args.limit, progress=True)
-    except (OSError, ValueError, sqlite3.Error) as exc:
+        report, path = run_evaluation(
+            sample=args.sample, limit=args.limit, progress=True, db_path=args.db, resume=args.resume
+        )
+    except (OSError, ValueError, csv.Error, sqlite3.Error) as exc:
         parser.exit(1, f"Evaluation failed: {exc}\n")
     print_report(report)
     print(f"\nResults: {path}")

@@ -9,3 +9,5 @@ dist/
 /data/audit.sqlite3*
 /data/uploads/
 /evals/results/*.sqlite3*
+old_runs/
+evals/results/*.sqlite3
