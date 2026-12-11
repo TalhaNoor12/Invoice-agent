@@ -79,18 +79,24 @@ def _without_credentials(request: "Request") -> "Request":
     return request
 
 
-def extract_invoice(text: str, client: InvoiceLLMClient | None = None) -> ExtractionResult:
+def configured_invoice_model() -> str:
+    return os.environ.get("INVOICE_MODEL") or DEFAULT_MODEL
+
+
+def extract_invoice(
+    text: str, client: InvoiceLLMClient | None = None, *, model: str | None = None
+) -> ExtractionResult:
     """Validate Ollama's JSON and retry once if it fails validation."""
+    model = model or configured_invoice_model()
     if client is None:
         with ollama.Client(
             host=LOCAL_OLLAMA, trust_env=False, follow_redirects=False, auth=_without_credentials
         ) as local_client:
-            return _extract_with_client(text, local_client)
-    return _extract_with_client(text, client)
+            return _extract_with_client(text, local_client, model)
+    return _extract_with_client(text, client, model)
 
 
-def _extract_with_client(text: str, client: InvoiceLLMClient) -> ExtractionResult:
-    model = os.environ.get("INVOICE_MODEL") or DEFAULT_MODEL
+def _extract_with_client(text: str, client: InvoiceLLMClient, model: str) -> ExtractionResult:
     schema = Invoice.model_json_schema()
     validation_error = ""
     for attempt in range(2):
