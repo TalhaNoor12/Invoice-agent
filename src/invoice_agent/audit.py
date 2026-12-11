@@ -6,17 +6,21 @@ from collections.abc import Iterator
 from contextlib import closing, contextmanager
 from datetime import UTC, datetime
 from pathlib import Path
+from typing import Literal
 
 from .extract import Invoice
 from .route import RouteDecision
 
 DEFAULT_AUDIT_DB = Path(__file__).resolve().parents[2] / "data" / "audit.sqlite3"
+ReviewAction = Literal["edited", "approved", "rejected"]
 
 
 @contextmanager
 def audit_transaction(db_path: str | Path = DEFAULT_AUDIT_DB) -> Iterator[sqlite3.Connection]:
     """Serialize duplicate checks and decision records in one write transaction."""
     with closing(sqlite3.connect(db_path)) as connection, connection:
+        connection.row_factory = sqlite3.Row
+        connection.execute("PRAGMA foreign_keys = ON")
         connection.execute("BEGIN IMMEDIATE")
         connection.execute("""
             CREATE TABLE IF NOT EXISTS invoice_audit (
@@ -34,12 +38,42 @@ def audit_transaction(db_path: str | Path = DEFAULT_AUDIT_DB) -> Iterator[sqlite
         connection.execute("""
             CREATE INDEX IF NOT EXISTS invoice_audit_invoice_number ON invoice_audit (invoice_number)
         """)
+        columns = {column["name"] for column in connection.execute("PRAGMA table_info(invoice_audit)")}
+        if "checks" not in columns:
+            connection.execute("ALTER TABLE invoice_audit ADD COLUMN checks TEXT")
+        connection.execute("""
+            CREATE TABLE IF NOT EXISTS invoice_review_events (
+                id INTEGER PRIMARY KEY,
+                audit_id INTEGER NOT NULL REFERENCES invoice_audit (id),
+                timestamp TEXT NOT NULL,
+                actor TEXT NOT NULL,
+                action TEXT NOT NULL CHECK (action IN ('edited', 'approved', 'rejected')),
+                before_json TEXT,
+                after_json TEXT,
+                invoice_number TEXT,
+                checks TEXT
+            )
+        """)
+        connection.execute("""
+            CREATE INDEX IF NOT EXISTS invoice_review_events_audit_id ON invoice_review_events (audit_id, id)
+        """)
         yield connection
 
 
-def seen_invoice_number(connection: sqlite3.Connection, number: str) -> bool:
+def seen_invoice_number(
+    connection: sqlite3.Connection, number: str, *, exclude_audit_id: int = 0
+) -> bool:
     return connection.execute(
-        "SELECT 1 FROM invoice_audit WHERE invoice_number = ? LIMIT 1", (number,)
+        """
+        SELECT 1 FROM invoice_audit AS audit
+        LEFT JOIN invoice_review_events AS edit ON edit.id = (
+            SELECT MAX(id) FROM invoice_review_events WHERE audit_id = audit.id AND action = 'edited'
+        )
+        WHERE audit.id != ? AND CASE WHEN edit.id IS NULL THEN audit.invoice_number
+             ELSE edit.invoice_number END = ?
+        LIMIT 1
+        """,
+        (exclude_audit_id, number),
     ).fetchone() is not None
 
 
@@ -49,11 +83,13 @@ def record_decision(
     model_name: str,
     invoice: Invoice | None,
     decision: RouteDecision,
+    *,
+    checks: str | None = None,
 ) -> int:
     cursor = connection.execute(
         """
-        INSERT INTO invoice_audit (timestamp, file, model_name, invoice_number, extracted_json, failures, route)
-        VALUES (?, ?, ?, ?, ?, ?, ?)
+        INSERT INTO invoice_audit (timestamp, file, model_name, invoice_number, extracted_json, failures, route, checks)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?)
         """,
         (
             datetime.now(UTC).isoformat(),
@@ -63,26 +99,81 @@ def record_decision(
             invoice.model_dump_json() if invoice is not None else None,
             json.dumps(decision.reasons),
             decision.route,
+            checks,
         ),
     )
     assert cursor.lastrowid is not None
     return cursor.lastrowid
 
 
+def read_audit_log(
+    db_path: str | Path = DEFAULT_AUDIT_DB,
+) -> tuple[list[sqlite3.Row], list[sqlite3.Row]]:
+    """Read original decisions and their review events in a consistent snapshot."""
+    with audit_transaction(db_path) as connection:
+        entries = connection.execute("SELECT * FROM invoice_audit ORDER BY id DESC").fetchall()
+        events = connection.execute("SELECT * FROM invoice_review_events ORDER BY id").fetchall()
+    return entries, events
+
+
+def append_review_event(
+    connection: sqlite3.Connection,
+    audit_id: int,
+    actor: str,
+    action: ReviewAction,
+    *,
+    expected_version: int | None,
+    invoice: Invoice | None = None,
+    checks: str | None = None,
+) -> bool:
+    actor = actor.strip()
+    if not actor:
+        raise ValueError("A reviewer name is required")
+    if (action == "edited") != (invoice is not None):
+        raise ValueError("Only edit events require revised invoice fields")
+    entry = connection.execute(
+        "SELECT route, approved_by, extracted_json FROM invoice_audit WHERE id = ?", (audit_id,)
+    ).fetchone()
+    if entry is None or entry["route"] != "needs_review" or entry["approved_by"] is not None:
+        return False
+
+    latest = connection.execute(
+        "SELECT id, action, after_json FROM invoice_review_events WHERE audit_id = ? ORDER BY id DESC LIMIT 1",
+        (audit_id,),
+    ).fetchone()
+    version = latest["id"] if latest else 0
+    if (latest and latest["action"] != "edited") or (expected_version is not None and version != expected_version):
+        return False
+
+    before = latest["after_json"] if latest else entry["extracted_json"]
+    connection.execute(
+        """
+        INSERT INTO invoice_review_events
+            (audit_id, timestamp, actor, action, before_json, after_json, invoice_number, checks)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+        """,
+        (
+            audit_id, datetime.now(UTC).isoformat(), actor, action,
+            before if invoice is not None else None,
+            invoice.model_dump_json() if invoice is not None else None,
+            invoice.invoice_number if invoice is not None else None,
+            checks,
+        ),
+    )
+    if action == "approved":
+        connection.execute("UPDATE invoice_audit SET approved_by = ? WHERE id = ?", (actor, audit_id))
+    return True
+
+
 def record_human_approval(
-    audit_id: int, approved_by: str, *, db_path: str | Path = DEFAULT_AUDIT_DB
+    audit_id: int,
+    approved_by: str,
+    *,
+    db_path: str | Path = DEFAULT_AUDIT_DB,
+    expected_version: int | None = None,
 ) -> bool:
     """Record the first human approval of a review decision."""
-    approved_by = approved_by.strip()
-    if not approved_by:
-        raise ValueError("An approver name is required")
-
     with audit_transaction(db_path) as connection:
-        result = connection.execute(
-            """
-            UPDATE invoice_audit SET approved_by = ?
-            WHERE id = ? AND route = 'needs_review' AND approved_by IS NULL
-            """,
-            (approved_by, audit_id),
+        return append_review_event(
+            connection, audit_id, approved_by, "approved", expected_version=expected_version
         )
-        return result.rowcount == 1

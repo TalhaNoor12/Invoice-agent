@@ -1,8 +1,9 @@
 """Process an invoice through parsing, extraction, validation, matching and routing."""
 
 import csv
+import json
 import sqlite3
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass
 from pathlib import Path
 
 from .audit import DEFAULT_AUDIT_DB, audit_transaction, record_decision, seen_invoice_number
@@ -19,6 +20,40 @@ class ProcessResult:
     reasons: tuple[str, ...]
     invoice: Invoice | None
     audit_id: int
+
+
+@dataclass(frozen=True)
+class InvoiceChecks:
+    validation_failures: tuple[str, ...]
+    po_match: MatchResult
+
+    def to_json(self) -> str:
+        return json.dumps(asdict(self))
+
+
+def check_invoice(
+    invoice: Invoice,
+    connection: sqlite3.Connection,
+    po_csv: str | Path = DEFAULT_PO_CSV,
+    *,
+    exclude_audit_id: int = 0,
+) -> InvoiceChecks:
+    number = invoice.invoice_number
+    seen = (
+        (number,) if number is not None
+        and seen_invoice_number(connection, number, exclude_audit_id=exclude_audit_id) else ()
+    )
+    try:
+        failures = validate_invoice(invoice, seen)
+    except ArithmeticError as exc:
+        failures = [f"validation_failed: {exc}"]
+    try:
+        load_purchase_orders(connection, po_csv)
+    except (OSError, ValueError, csv.Error, sqlite3.IntegrityError) as exc:
+        match = MatchResult(False, (f"po_import_failed: {exc}",))
+    else:
+        match = match_purchase_order(invoice, connection)
+    return InvoiceChecks(tuple(failures), match)
 
 
 def _extract_pdf(
@@ -50,24 +85,14 @@ def process_invoice(
     """Process a PDF and commit an audit record before returning its route."""
     model_name = configured_invoice_model()
     invoice, failures = _extract_pdf(path, client, model_name)
-    match = None
 
     with audit_transaction(db_path) as connection:
-        if invoice is not None:
-            number = invoice.invoice_number
-            seen = (number,) if number is not None and seen_invoice_number(connection, number) else ()
-            try:
-                failures.extend(validate_invoice(invoice, seen))
-            except ArithmeticError as exc:
-                failures.append(f"validation_failed: {exc}")
-            try:
-                load_purchase_orders(connection, po_csv)
-            except (OSError, ValueError, csv.Error, sqlite3.IntegrityError) as exc:
-                match = MatchResult(False, (f"po_import_failed: {exc}",))
-            else:
-                match = match_purchase_order(invoice, connection)
-
-        decision = route_invoice(invoice is not None, failures, match)
-        audit_id = record_decision(connection, path, model_name, invoice, decision)
+        checks = check_invoice(invoice, connection, po_csv) if invoice is not None else None
+        if checks is not None:
+            failures.extend(checks.validation_failures)
+        decision = route_invoice(invoice is not None, failures, checks.po_match if checks else None)
+        audit_id = record_decision(
+            connection, path, model_name, invoice, decision, checks=checks.to_json() if checks else None
+        )
 
     return ProcessResult(decision.route, decision.reasons, invoice, audit_id)
