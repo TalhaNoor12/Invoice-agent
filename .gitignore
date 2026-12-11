@@ -8,3 +8,4 @@ dist/
 .DS_Store
 /data/audit.sqlite3*
 /data/uploads/
+/evals/results/*.sqlite3*

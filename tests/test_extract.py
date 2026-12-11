@@ -1,5 +1,6 @@
+import asyncio
 import json
-from contextlib import nullcontext
+from contextlib import asynccontextmanager
 from datetime import date
 from decimal import Decimal
 from pathlib import Path
@@ -60,7 +61,8 @@ def test_extract_validates_invoice_and_sends_schema(monkeypatch: pytest.MonkeyPa
 
     request, = client.calls
     assert request["model"] == "custom-local-model"
-    assert request["options"] == {"temperature": 0, "num_ctx": 8192}
+    assert request["options"] == {"temperature": 0, "num_ctx": 8192, "num_predict": 1024}
+    assert request["think"] is False
     assert request["format"] == extract.Invoice.model_json_schema()
     system, user = request["messages"]
     assert system["role"] == "system"
@@ -103,11 +105,17 @@ def test_cli_parses_pdf_and_reports_result(
 ) -> None:
     client = FakeClient(VALID_REPLY) if valid else FakeClient("{}", "{}")
 
-    def local_client(*, host: str, **kwargs: Any) -> nullcontext[FakeClient]:
-        assert host == "http://127.0.0.1:11434"
-        return nullcontext(client)
+    class AsyncClient:
+        async def chat(self, **request: Any) -> ollama.ChatResponse:
+            return client.chat(**request)
 
-    monkeypatch.setattr(extract.ollama, "Client", local_client)
+    @asynccontextmanager
+    async def local_client(*, host: str, timeout: int, **kwargs: Any):
+        assert host == "http://127.0.0.1:11434"
+        assert timeout == 120
+        yield AsyncClient()
+
+    monkeypatch.setattr(extract.ollama, "AsyncClient", local_client)
 
     status = extract.main([str(GERMAN_INVOICE)])
     output = capsys.readouterr()
@@ -121,3 +129,42 @@ def test_cli_parses_pdf_and_reports_result(
         assert status == 1
         assert output.out == ""
         assert "failed validation" in output.err
+
+
+def test_deadline_cancels_pending_ollama_request(monkeypatch: pytest.MonkeyPatch) -> None:
+    events = []
+
+    class StuckClient:
+        async def chat(self, **request: Any) -> ollama.ChatResponse:
+            events.append("requested")
+            try:
+                await asyncio.Event().wait()
+            finally:
+                events.append("cancelled")
+
+    @asynccontextmanager
+    async def local_client(**kwargs: Any):
+        try:
+            yield StuckClient()
+        finally:
+            events.append("closed")
+
+    monkeypatch.setattr(extract.ollama, "AsyncClient", local_client)
+    monkeypatch.setattr(extract, "REQUEST_TIMEOUT_SECONDS", 0.01)
+    result = extract.extract_invoice("Rechnung")
+
+    assert result.invoice is None
+    assert result.error and "timed out" in result.error
+    assert events == ["requested", "cancelled", "closed"]
+
+
+def test_thinking_unsupported_retries_without_option() -> None:
+    class LegacyClient(FakeClient):
+        def chat(self, **request: Any) -> ollama.ChatResponse:
+            if request["think"] is False:
+                raise ollama.ResponseError("model does not support thinking", 400)
+            return super().chat(**request)
+
+    client = LegacyClient(VALID_REPLY)
+    assert extract.extract_invoice("Rechnung", client).invoice is not None
+    assert client.calls[0]["think"] is None

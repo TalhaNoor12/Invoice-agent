@@ -1,0 +1,337 @@
+"""Evaluate a local Ollama model on synthetic invoice PDFs."""
+
+import argparse
+import hashlib
+import json
+import os
+import sqlite3
+from contextlib import closing
+from datetime import UTC, datetime
+from itertools import product
+from pathlib import Path
+from random import Random
+from tempfile import TemporaryDirectory
+
+from invoice_agent.audit import audit_transaction
+from invoice_agent.extract import Invoice, InvoiceLLMClient, configured_invoice_model
+from invoice_agent.match import DEFAULT_PO_CSV
+from invoice_agent.pipeline import process_invoice
+
+ROOT = Path(__file__).resolve().parents[1]
+FIXTURES = ROOT / "data" / "invoices"
+RESULTS = ROOT / "evals" / "results"
+SCORING_VERSION = 1
+SAMPLE_SEED = 42
+LANGUAGES = ("en", "de")
+DUPLICATE_FAULT = "duplicate_invoice_number"
+REQUIRED_FAULTS = ("wrong_total", "missing_po", "unknown_po", DUPLICATE_FAULT)
+
+type Fixture = tuple[Path, Invoice, str | None]
+
+
+def load_fixtures(directory: Path) -> list[Fixture]:
+    pdfs = {pdf.stem: pdf for pdf in directory.glob("*.pdf")}
+    labels = {label.stem: label for label in directory.glob("*.json")}
+    if pdfs.keys() != labels.keys():
+        unpaired = ", ".join(sorted(pdfs.keys() ^ labels.keys()))
+        raise ValueError(f"Unpaired PDF or ground truth in {directory}: {unpaired}")
+    if not pdfs:
+        raise ValueError(f"No invoice fixtures in {directory}")
+
+    fixtures = []
+    for name in sorted(pdfs):
+        ground_truth = json.loads(labels[name].read_text(encoding="utf-8"))
+        if not isinstance(ground_truth, dict) or "fault_type" not in ground_truth or "date" not in ground_truth:
+            raise ValueError(f"Ground truth is missing date or fault_type: {labels[name]}")
+        fault = ground_truth.pop("fault_type")
+        if fault is not None and (not isinstance(fault, str) or not fault.strip()):
+            raise ValueError(f"Invalid fault_type in {labels[name]}")
+        ground_truth["invoice_date"] = ground_truth.pop("date")
+        fixtures.append((pdfs[name], Invoice.model_validate(ground_truth), fault))
+    return fixtures
+
+
+def fixture_language(pdf: Path) -> str:
+    parts = pdf.stem.split("-")
+    if len(parts) < 3 or parts[2] not in LANGUAGES:
+        raise ValueError(f"Cannot determine fixture language from {pdf.name}")
+    return parts[2]
+
+
+def select_sample(fixtures: list[Fixture], size: int) -> list[Fixture]:
+    """Select a reproducible bilingual sample with a usable case for each fault."""
+    if size < 6 or size % 2:
+        raise ValueError("--sample needs an even size of at least 6 to cover all faults and the duplicate's original")
+    if size > len(fixtures):
+        raise ValueError(f"--sample {size} exceeds the {len(fixtures)} available invoices")
+
+    shuffled = sorted(fixtures, key=lambda fixture: fixture[0])
+    Random(SAMPLE_SEED).shuffle(shuffled)
+    languages = {pdf: fixture_language(pdf) for pdf, _, _ in shuffled}
+    originals = {
+        invoice.invoice_number: pdf for pdf, invoice, fault in shuffled
+        if fault is None and invoice.invoice_number is not None
+    }
+    pairs = {
+        pdf: originals[invoice.invoice_number]
+        for pdf, invoice, fault in shuffled
+        if fault == DUPLICATE_FAULT and invoice.invoice_number in originals
+        and originals[invoice.invoice_number] < pdf
+    }
+    by_fault = {
+        fault: [pdf for pdf, _, label in shuffled if label == fault and (fault != DUPLICATE_FAULT or pdf in pairs)]
+        for fault in REQUIRED_FAULTS
+    }
+    for fault, pdfs in by_fault.items():
+        if not pdfs:
+            raise ValueError(f"--sample cannot cover {fault} with the available fixtures")
+
+    quota = size // 2
+    regular = {
+        language: [pdf for pdf, _, fault in shuffled if languages[pdf] == language and fault != DUPLICATE_FAULT]
+        for language in LANGUAGES
+    }
+    for required in product(*by_fault.values()):
+        selected = set(required)
+        selected.update(pairs[pdf] for pdf in required if pdf in pairs)
+        remaining = {language: quota - sum(languages[pdf] == language for pdf in selected) for language in LANGUAGES}
+        if any(count < 0 for count in remaining.values()):
+            continue
+        for language in LANGUAGES:
+            extra = [pdf for pdf in regular[language] if pdf not in selected][:remaining[language]]
+            selected.update(extra)
+            remaining[language] -= len(extra)
+        for pdf, original in pairs.items():
+            language = languages[pdf]
+            if remaining[language] and pdf not in selected and original in selected:
+                selected.add(pdf)
+                remaining[language] -= 1
+        if len(selected) == size:
+            return sorted((fixture for fixture in shuffled if fixture[0] in selected), key=lambda fixture: fixture[0])
+
+    raise ValueError(f"Cannot select {size} invoices with equal language counts and every fault type")
+
+
+def fixture_fingerprint(paths: list[Path], po_csv: Path) -> str:
+    digest = hashlib.sha256()
+    labels = [pdf.with_suffix(".json") for pdf in paths]
+    for path in [po_csv, *paths, *labels]:
+        digest.update(path.name.encode("utf-8") + b"\0")
+        digest.update(hashlib.sha256(path.read_bytes()).digest())
+    return digest.hexdigest()
+
+
+def field_mismatches(expected: Invoice, actual: Invoice | None) -> dict[str, dict[str, object]]:
+    expected_json = expected.model_dump(mode="json")
+    actual_json = actual.model_dump(mode="json") if actual is not None else {}
+    return {
+        field: {"expected": expected_json[field], "extracted": actual_json.get(field)}
+        for field in Invoice.model_fields
+        if actual is None or getattr(actual, field) != getattr(expected, field)
+    }
+
+
+def read_progress(db: sqlite3.Connection, model: str) -> dict[Path, sqlite3.Row]:
+    db.row_factory = sqlite3.Row
+    return {
+        Path(row["file"]).resolve(): row
+        for row in db.execute("SELECT * FROM invoice_audit WHERE model_name = ? ORDER BY id", (model,))
+    }
+
+
+def resume_database(
+    results_dir: Path, model: str, selection: str, paths: list[Path], *, allow_legacy: bool
+) -> Path:
+    key = hashlib.sha256(f"{model}\0{selection}".encode()).hexdigest()[:24]
+    default_path = results_dir / f"eval-{key}.sqlite3"
+    if default_path.exists():
+        return default_path
+
+    candidates = []
+    for path in results_dir.glob("*.sqlite3"):
+        with closing(sqlite3.connect(f"{path.resolve().as_uri()}?mode=ro", uri=True)) as db:
+            tables = {row[0] for row in db.execute("SELECT name FROM sqlite_master WHERE type = 'table'")}
+            if "invoice_audit" not in tables:
+                continue
+            if "eval_selection" in tables:
+                if db.execute("SELECT model, selection FROM eval_selection").fetchone() != (model, selection):
+                    continue
+            elif not allow_legacy:
+                continue
+            if db.execute("SELECT 1 FROM invoice_audit WHERE model_name != ? LIMIT 1", (model,)).fetchone():
+                continue
+            files = list(read_progress(db, model))
+            if files and files == paths[:len(files)]:
+                candidates.append((len(files), path.name, path))
+    return max(candidates)[2] if candidates else default_path
+
+
+def initialize_run(path: Path, model: str, selection: str) -> dict[Path, sqlite3.Row]:
+    with audit_transaction(path) as db:
+        db.execute("CREATE TABLE IF NOT EXISTS eval_selection (model TEXT, selection TEXT)")
+        saved = db.execute("SELECT model, selection FROM eval_selection").fetchone()
+        if saved is None:
+            db.execute("INSERT INTO eval_selection VALUES (?, ?)", (model, selection))
+        elif tuple(saved) != (model, selection):
+            raise ValueError(f"Evaluation selection does not match the audit in {path}")
+        db.execute("CREATE UNIQUE INDEX IF NOT EXISTS eval_model_file ON invoice_audit (model_name, file)")
+        return read_progress(db, model)
+
+
+def run_evaluation(
+    *,
+    fixtures_dir: Path = FIXTURES,
+    results_dir: Path = RESULTS,
+    po_csv: Path = DEFAULT_PO_CSV,
+    client: InvoiceLLMClient | None = None,
+    sample: int | None = None,
+    limit: int | None = None,
+    progress: bool = False,
+) -> tuple[dict, Path]:
+    model = configured_invoice_model()
+    fixtures = load_fixtures(fixtures_dir)
+    if sample is not None and limit is not None:
+        raise ValueError("Use either --sample or --limit")
+    if limit is not None and limit < 1:
+        raise ValueError("--limit must be positive")
+    if sample is not None:
+        fixtures = select_sample(fixtures, sample)
+    paths = [pdf.resolve() for pdf, _, _ in fixtures]
+    selection = ("sample:" if sample is not None else "ordered:") + fixture_fingerprint(paths, po_csv)
+    fixtures = fixtures[:limit]
+    fingerprint = fixture_fingerprint([pdf for pdf, _, _ in fixtures], po_csv)
+    started = datetime.now(UTC)
+    timestamp = started.strftime("%Y%m%dT%H%M%S%fZ")
+    results_dir.mkdir(parents=True, exist_ok=True)
+    result_path = results_dir / f"{timestamp}.json"
+    audit_path = resume_database(results_dir, model, selection, paths, allow_legacy=sample is None)
+    saved = initialize_run(audit_path, model, selection)
+
+    if progress and sample is not None:
+        print(f"Sampled {sample} PDFs (seed {SAMPLE_SEED}):", flush=True)
+        for pdf, _, _ in fixtures:
+            print(f"  {pdf.name}", flush=True)
+
+    correct = dict.fromkeys(Invoice.model_fields, 0)
+    records = []
+    resumed = 0
+    for index, (pdf, expected, fault) in enumerate(fixtures, 1):
+        pdf = pdf.resolve()
+        prefix = f"{index}/{len(fixtures)} {pdf.name}"
+        row = saved.get(pdf)
+        if row is None:
+            if progress:
+                print(f"{prefix} starting", flush=True)
+            with closing(sqlite3.connect(audit_path)) as db:
+                try:
+                    process_invoice(pdf, db_path=audit_path, po_csv=po_csv, client=client)
+                except sqlite3.IntegrityError:
+                    if pdf not in read_progress(db, model):
+                        raise
+                row = read_progress(db, model)[pdf]
+        else:
+            resumed += 1
+            prefix += " resumed"
+        elapsed = row["elapsed_seconds"]
+        if progress:
+            timing = f"{elapsed:.2f}s" if elapsed is not None else "time unavailable"
+            print(f"{prefix} {timing} {row['route']}", flush=True)
+
+        invoice = Invoice.model_validate_json(row["extracted_json"], strict=True) if row["extracted_json"] else None
+        mismatches = field_mismatches(expected, invoice)
+        for field in correct.keys() - mismatches.keys():
+            correct[field] += 1
+        records.append({
+            "fixture": pdf.stem,
+            "fault_type": fault,
+            "seconds": elapsed,
+            "route": row["route"],
+            "reasons": json.loads(row["failures"]),
+            "extraction_succeeded": invoice is not None,
+            "mismatches": mismatches,
+            "audit_id": row["id"],
+        })
+
+    count = len(records)
+    timings = [record["seconds"] for record in records if record["seconds"] is not None]
+    auto_approved = [record for record in records if record["route"] == "auto_approved"]
+    wrong_approvals = [record["fixture"] for record in auto_approved if record["fault_type"] is not None]
+    report = {
+        "timestamp": started.isoformat(),
+        "model": model,
+        "scoring_version": SCORING_VERSION,
+        "fixture_fingerprint": fingerprint,
+        "sample": {"size": sample, "seed": SAMPLE_SEED} if sample is not None else None,
+        "audit_database": audit_path.name,
+        "invoices_processed": count,
+        "invoices_resumed": resumed,
+        "timed_invoices": len(timings),
+        "average_seconds_per_invoice": sum(timings) / len(timings) if timings else None,
+        "auto_approved": len(auto_approved),
+        "auto_approval_rate": len(auto_approved) / count,
+        "faulty_invoices": sum(record["fault_type"] is not None for record in records),
+        "faulty_wrongly_auto_approved": len(wrong_approvals),
+        "wrongly_auto_approved_fixtures": wrong_approvals,
+        "extraction_failures": sum(not record["extraction_succeeded"] for record in records),
+        "field_accuracy": {
+            field: {"correct": hits, "total": count, "accuracy": hits / count}
+            for field, hits in correct.items()
+        },
+        "invoices": records,
+    }
+    with TemporaryDirectory(dir=results_dir) as directory:
+        temporary_path = Path(directory) / result_path.name
+        temporary_path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        temporary_path.replace(result_path)
+    return report, result_path
+
+
+def print_report(report: dict) -> None:
+    wrong = report["faulty_wrongly_auto_approved"]
+    print(f"FAULTY INVOICES WRONGLY AUTO-APPROVED: {wrong} / {report['faulty_invoices']} (target: 0)")
+    if wrong:
+        print("Wrongly auto-approved: " + ", ".join(report["wrongly_auto_approved_fixtures"]))
+    print(f"\nModel: {report['model']}")
+    print(f"{'Metric':<30} {'Result':>12}")
+    print(f"{'Invoices processed':<30} {report['invoices_processed']:>12}")
+    print(f"{'Invoices resumed':<30} {report['invoices_resumed']:>12}")
+    print(f"{'Extraction failures':<30} {report['extraction_failures']:>12}")
+    average = report["average_seconds_per_invoice"]
+    timing = f"{average:.2f}" if average is not None else "n/a"
+    print(f"{'Average seconds per invoice':<30} {timing:>12} ({report['timed_invoices']} timed)")
+    print(f"{'Auto-approval rate':<30} {report['auto_approval_rate']:>12.1%}")
+    print(f"\n{'Field':<21} {'Correct':>7} {'Total':>6} {'Accuracy':>9}")
+    for field, score in report["field_accuracy"].items():
+        print(f"{field:<21} {score['correct']:>7} {score['total']:>6} {score['accuracy']:>9.1%}")
+
+    failures = sorted(
+        (record for record in report["invoices"] if record["mismatches"]),
+        key=lambda record: (-len(record["mismatches"]), record["fixture"]),
+    )
+    if failures:
+        print("\nUp to five worst extraction failures (by number of incorrect fields)")
+        for record in failures[:5]:
+            print(f"  {record['fixture']}: {', '.join(record['mismatches'])}")
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--model", default=configured_invoice_model(), help="Local Ollama model tag")
+    selection = parser.add_mutually_exclusive_group()
+    selection.add_argument("--sample", type=int, metavar="N", help="Sample an even number of PDFs (at least 6), covering both languages and all faults")
+    selection.add_argument("--limit", type=int, metavar="N", help="Evaluate the first N PDFs in filename order")
+    args = parser.parse_args()
+    if not args.model.strip():
+        parser.error("--model must not be empty")
+    os.environ["INVOICE_MODEL"] = args.model.strip()
+    try:
+        report, path = run_evaluation(sample=args.sample, limit=args.limit, progress=True)
+    except (OSError, ValueError, sqlite3.Error) as exc:
+        parser.exit(1, f"Evaluation failed: {exc}\n")
+    print_report(report)
+    print(f"\nResults: {path}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

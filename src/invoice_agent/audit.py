@@ -41,6 +41,8 @@ def audit_transaction(db_path: str | Path = DEFAULT_AUDIT_DB) -> Iterator[sqlite
         columns = {column["name"] for column in connection.execute("PRAGMA table_info(invoice_audit)")}
         if "checks" not in columns:
             connection.execute("ALTER TABLE invoice_audit ADD COLUMN checks TEXT")
+        if "elapsed_seconds" not in columns:
+            connection.execute("ALTER TABLE invoice_audit ADD COLUMN elapsed_seconds REAL")
         connection.execute("""
             CREATE TABLE IF NOT EXISTS invoice_review_events (
                 id INTEGER PRIMARY KEY,
@@ -85,11 +87,13 @@ def record_decision(
     decision: RouteDecision,
     *,
     checks: str | None = None,
+    elapsed_seconds: float | None = None,
 ) -> int:
     cursor = connection.execute(
         """
-        INSERT INTO invoice_audit (timestamp, file, model_name, invoice_number, extracted_json, failures, route, checks)
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+        INSERT INTO invoice_audit (
+            timestamp, file, model_name, invoice_number, extracted_json, failures, route, checks, elapsed_seconds
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
         """,
         (
             datetime.now(UTC).isoformat(),
@@ -100,6 +104,7 @@ def record_decision(
             json.dumps(decision.reasons),
             decision.route,
             checks,
+            elapsed_seconds,
         ),
     )
     assert cursor.lastrowid is not None

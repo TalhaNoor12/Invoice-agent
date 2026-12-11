@@ -5,6 +5,7 @@ import json
 import sqlite3
 from dataclasses import asdict, dataclass
 from pathlib import Path
+from time import perf_counter
 
 from .audit import DEFAULT_AUDIT_DB, audit_transaction, record_decision, seen_invoice_number
 from .extract import Invoice, InvoiceLLMClient, configured_invoice_model, extract_invoice
@@ -83,6 +84,7 @@ def process_invoice(
     client: InvoiceLLMClient | None = None,
 ) -> ProcessResult:
     """Process a PDF and commit an audit record before returning its route."""
+    started = perf_counter()
     model_name = configured_invoice_model()
     invoice, failures = _extract_pdf(path, client, model_name)
 
@@ -92,7 +94,8 @@ def process_invoice(
             failures.extend(checks.validation_failures)
         decision = route_invoice(invoice is not None, failures, checks.po_match if checks else None)
         audit_id = record_decision(
-            connection, path, model_name, invoice, decision, checks=checks.to_json() if checks else None
+            connection, path, model_name, invoice, decision, checks=checks.to_json() if checks else None,
+            elapsed_seconds=perf_counter() - started,
         )
 
     return ProcessResult(decision.route, decision.reasons, invoice, audit_id)
