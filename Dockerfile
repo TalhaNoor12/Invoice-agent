@@ -13,6 +13,7 @@ COPY src/ ./src/
 RUN python -m pip install --no-cache-dir -e .
 
 COPY app/ ./app/
+COPY .streamlit/ ./.streamlit/
 COPY data/ ./data/
 COPY evals/ ./evals/
 

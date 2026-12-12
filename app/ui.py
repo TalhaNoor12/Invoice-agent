@@ -4,6 +4,7 @@ import json
 import sqlite3
 from collections import defaultdict
 from pathlib import Path
+from statistics import mean
 from uuid import uuid4
 
 import pandas as pd
@@ -12,18 +13,37 @@ import streamlit as st
 from pydantic import ValidationError
 
 from invoice_agent.audit import read_audit_log, record_human_approval
-from invoice_agent.extract import Invoice, LineItem
+from invoice_agent.extract import Invoice, LineItem, configured_invoice_model
 from invoice_agent.pipeline import process_invoice
 from invoice_agent.review import record_human_rejection, save_invoice_edit
+from invoice_agent.ui_formatting import (
+    EMPTY, ROUTES, check_rows, format_date, format_money, format_quantity, format_reason, format_timestamp, label,
+    ollama_unavailable,
+)
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "data"
 FIELDS = tuple(field for field in Invoice.model_fields if field != "line_items")
 ITEM_FIELDS = tuple(LineItem.model_fields)
-LABELS = {"po_number": "PO number", "unit_price": "Unit price"}
-
-
-def label(field: str) -> str:
-    return LABELS.get(field, field.replace("_", " ").capitalize())
+CHECK_ICONS = {"Pass": "✓", "Fail": "✕", "Not checked": "—"}
+STYLES = """
+<style>
+  [data-testid="stMainBlockContainer"].block-container {
+    max-width: 1440px; padding: 2.25rem clamp(1rem, 4vw, 4rem) 2rem;
+  }
+  .st-key-masthead h1 { padding: 0; font-size: clamp(1.9rem, 4vw, 2.5rem); }
+  .st-key-intake, .st-key-metrics [data-testid="stMetric"] {
+    background: var(--secondary-background-color, #fff);
+    border-radius: .75rem;
+  }
+  .st-key-intake [data-testid="stFileUploaderDropzone"] { padding: .45rem .7rem; }
+  .invoice-status {
+    border: 1px solid; border-radius: .65rem; padding: .65rem .85rem;
+    font-weight: 700; margin: 0;
+  }
+  .invoice-status.approved { background: #e7f6ed; border-color: #99c9aa; color: #185537; }
+  .invoice-status.review { background: #fff2d4; border-color: #dfb968; color: #6b4407; }
+</style>
+"""
 
 
 def show_pdf(file: str, key: str) -> None:
@@ -40,50 +60,59 @@ def show_pdf(file: str, key: str) -> None:
             page = document[index]
             scale = min(1.6, 1400 / max(page.rect.width, page.rect.height, 1))
             image = page.get_pixmap(matrix=pymupdf.Matrix(scale, scale), alpha=False)
-            st.image(image.tobytes("png"), width="stretch")
+            with st.container(height=480, border=True, key=f"pdf-{key}"):
+                st.image(image.tobytes("png"), width="stretch")
     except (OSError, RuntimeError, ValueError):
         st.info("The PDF preview is unavailable.")
 
 
-def show_checks(checks_json: str | None, failures_json: str) -> None:
+def show_checks(checks_json: str | None, failures_json: str, invoice_json: str | None) -> None:
     if checks_json is None:
         st.info("Validation and PO match results are unavailable for this decision.")
-        for failure in json.loads(failures_json):
-            st.text(failure)
-        return
-
-    checks = json.loads(checks_json)
-    validation, po_match = st.columns(2)
-    with validation:
-        st.markdown("**Validation**")
-        failures = checks["validation_failures"]
-        if failures:
-            for failure in failures:
-                st.text(failure)
-        else:
-            st.success("Passed")
-    with po_match:
-        st.markdown("**PO match**")
-        match = checks["po_match"]
+    checks = json.loads(checks_json or "{}")
+    invoice = json.loads(invoice_json or "{}")
+    st.dataframe([
+        {"Check": name, "Result": f"{CHECK_ICONS[status]}  {status}"}
+        for name, status in check_rows(invoice, checks)
+    ], hide_index=True, width="stretch")
+    match = checks.get("po_match")
+    if match is not None:
         if match["matched"]:
-            st.success("Matched")
+            st.success("PO match: Matched")
         else:
-            for reason in match["reasons"]:
-                st.text(reason)
+            st.warning("PO match: Needs attention")
+    reasons = (checks["validation_failures"] + match["reasons"]) if match is not None else json.loads(failures_json)
+    for reason in reasons:
+        st.text(reason)
 
 
-def show_fields(invoice_json: str | None) -> None:
-    st.subheader("Extracted fields")
-    if invoice_json is None:
-        st.info("No fields were extracted.")
-        return
-
-    invoice = json.loads(invoice_json)
-    fields = [{"Field": label(field), "Value": invoice[field] or ""} for field in FIELDS]
-    st.dataframe(fields, hide_index=True, width="stretch")
-    if invoice["line_items"]:
-        st.markdown("**Line items**")
-        st.dataframe(invoice["line_items"], hide_index=True, width="stretch")
+def show_invoice_details(entry: sqlite3.Row) -> None:
+    invoice = json.loads(entry["extracted_json"] or "{}")
+    fields_tab, items_tab, checks_tab = st.tabs(["Fields", "Line items", "Checks"])
+    with fields_tab:
+        if invoice:
+            fields = {field: str(invoice[field]) if invoice.get(field) is not None else EMPTY for field in FIELDS}
+            currency = invoice.get("currency")
+            for field in ("subtotal", "tax", "total"):
+                fields[field] = format_money(invoice.get(field), currency)
+            fields["invoice_date"] = format_date(invoice.get("invoice_date"))
+            st.dataframe([{"Field": label(field), "Value": value} for field, value in fields.items()],
+                         hide_index=True, width="stretch")
+        else:
+            st.info("No fields were extracted.")
+    with items_tab:
+        if items := invoice.get("line_items"):
+            currency = invoice.get("currency")
+            st.dataframe([
+                {"Description": item.get("description") or EMPTY, "Quantity": format_quantity(item.get("quantity")),
+                 "Unit price": format_money(item.get("unit_price"), currency),
+                 "Amount": format_money(item.get("amount"), currency)}
+                for item in items
+            ], hide_index=True, width="stretch")
+        else:
+            st.info("No line items were extracted.")
+    with checks_tab:
+        show_checks(entry["checks"], entry["failures"], entry["extracted_json"])
 
 
 def process_files(paths: list[Path]) -> None:
@@ -91,10 +120,12 @@ def process_files(paths: list[Path]) -> None:
         st.info("No sample PDFs found.")
         return
 
-    progress = st.progress(0.0)
+    progress = st.progress(0.0, text=f"Processing {paths[0].name}")
     counts = {"auto_approved": 0, "needs_review": 0}
     errors = []
+    connection_failed = False
     for index, path in enumerate(paths, start=1):
+        progress.progress((index - 1) / len(paths), text=f"{index} of {len(paths)} · {path.name}")
         try:
             result = process_invoice(path)
         except (sqlite3.Error, OSError) as exc:
@@ -102,17 +133,31 @@ def process_files(paths: list[Path]) -> None:
         else:
             counts[result.route] += 1
             st.session_state["last_processed"] = result.audit_id
-        progress.progress(index / len(paths), text=f"Processed {index} of {len(paths)}")
+            connection_failed = connection_failed or ollama_unavailable(result.reasons)
+        progress.progress(index / len(paths), text=f"Processed {index} of {len(paths)} · {path.name}")
 
-    st.session_state["process_summary"] = (counts, errors)
+    st.session_state["process_summary"] = (counts, errors, connection_failed)
     st.rerun()
 
 
-def process_tab(entries: list[sqlite3.Row]) -> None:
-    upload, sample = st.columns(2)
+def show_metrics(entries: list[sqlite3.Row]) -> None:
+    approved = sum(entry["route"] == "auto_approved" for entry in entries)
+    elapsed = [entry["elapsed_seconds"] for entry in entries if entry["elapsed_seconds"] is not None]
+    with st.container(key="metrics"):
+        columns = st.columns(4)
+        for column, name, value in zip(columns, (
+            "Invoices processed", "Auto-approved", "Needs review", "Avg. seconds per invoice"
+        ), (len(entries), approved, len(entries) - approved, f"{mean(elapsed):.2f} s" if elapsed else EMPTY), strict=True):
+            column.metric(name, value, border=True, height=82)
+
+
+def show_intake(samples: list[Path]) -> None:
+    with st.container(border=True, key="intake"):
+        upload, process_upload, sample = st.columns([2.6, 1.2, 1.2], vertical_alignment="bottom")
     with upload:
         pdf = st.file_uploader("Upload a synthetic invoice PDF", type=["pdf"])
-        if st.button("Process uploaded PDF", type="primary", disabled=pdf is None) and pdf is not None:
+    with process_upload:
+        if st.button("Process uploaded PDF", width="stretch", type="primary", disabled=pdf is None) and pdf is not None:
             folder = DATA_DIR / "uploads" / uuid4().hex
             path = folder / Path(pdf.name.replace("\\", "/")).name
             try:
@@ -123,15 +168,19 @@ def process_tab(entries: list[sqlite3.Row]) -> None:
             else:
                 process_files([path])
     with sample:
-        samples = sorted((DATA_DIR / "invoices").glob("*.pdf"))
-        st.write(f"{len(samples)} sample PDFs")
-        if st.button("Process sample folder", disabled=not samples):
+        if st.button("Process sample folder", width="stretch", type="primary", disabled=not samples):
             process_files(samples)
 
+
+def process_tab(entries: list[sqlite3.Row], samples: list[Path]) -> None:
+    show_metrics(entries)
+    show_intake(samples)
     summary = st.session_state.get("process_summary")
     if summary:
-        counts, errors = summary
-        st.write(f"{counts['auto_approved']} auto-approved · {counts['needs_review']} need review")
+        counts, errors, connection_failed = summary
+        st.caption(f"Latest batch · {counts['auto_approved']} auto-approved · {counts['needs_review']} need review")
+        if connection_failed:
+            st.error("Start Ollama and try again")
         for error in errors:
             st.text(error)
 
@@ -141,19 +190,29 @@ def process_tab(entries: list[sqlite3.Row]) -> None:
     by_id = {entry["id"]: entry for entry in entries}
     default_id = st.session_state.get("last_processed", entries[0]["id"])
     ids = list(by_id)
-    audit_id = st.selectbox(
-        "Processed invoice", ids, index=ids.index(default_id) if default_id in by_id else 0,
-        format_func=lambda value: f"#{value} · {Path(by_id[value]['file']).name}",
-        key=f"processed-{default_id}",
-    )
+    selector, status = st.columns([3, 2], vertical_alignment="bottom")
+    with selector:
+        audit_id = st.selectbox(
+            "Processed invoice", ids, index=ids.index(default_id) if default_id in by_id else 0,
+            format_func=lambda value: f"#{value} · {Path(by_id[value]['file']).name}",
+            key=f"processed-{default_id}",
+        )
     entry = by_id[audit_id]
-    st.caption("Auto-approved" if entry["route"] == "auto_approved" else "Needs review")
+    reasons = json.loads(entry["failures"])
+    with status:
+        if entry["route"] == "auto_approved":
+            st.markdown('<p class="invoice-status approved">✓ Auto-approved</p>', unsafe_allow_html=True)
+        else:
+            st.markdown('<p class="invoice-status review">! Needs review</p>', unsafe_allow_html=True)
+            if reasons:
+                st.text(" · ".join(dict.fromkeys(map(format_reason, reasons))))
+    if ollama_unavailable(reasons) and not (summary and summary[2]):
+        st.error("Start Ollama and try again")
     preview, details = st.columns(2)
     with preview:
         show_pdf(entry["file"], f"processed-{audit_id}")
     with details:
-        show_fields(entry["extracted_json"])
-        show_checks(entry["checks"], entry["failures"])
+        show_invoice_details(entry)
 
 
 def clean_value(value: object) -> str | None:
@@ -218,30 +277,37 @@ def review_tab(entries: list[sqlite3.Row], by_invoice: dict[int, list[sqlite3.Ro
     notice = st.session_state.pop("review_notice", None)
     if notice:
         saved, message = notice
-        (st.success if saved else st.warning)(message)
-    pending = {
-        entry["id"]: entry for entry in entries
+        st.toast(message, icon="✅" if saved else "⚠️")
+    pending = [
+        entry for entry in entries
         if review_status(entry, by_invoice[entry["id"]]) == "Pending"
-    }
+    ]
+    st.subheader(f"{len(pending)} waiting for review")
     if not pending:
+        st.subheader("Nothing to review")
         st.info("No invoices are waiting for review.")
         return
 
-    audit_id = st.selectbox(
-        "Invoice to review", list(pending),
-        format_func=lambda value: f"#{value} · {Path(pending[value]['file']).name}",
-    )
-    entry = pending[audit_id]
-    events = by_invoice[audit_id]
+    actor = st.text_input("Reviewer name", key="reviewer")
+    for index, entry in enumerate(pending):
+        audit_id = entry["id"]
+        panel = st.expander(f"#{audit_id} · {Path(entry['file']).name}", expanded=index == 0,
+                            key=f"review-panel-{audit_id}", on_change="rerun")
+        if panel.open:
+            with panel:
+                review_invoice(entry, by_invoice[audit_id], actor)
+
+
+def review_invoice(entry: sqlite3.Row, events: list[sqlite3.Row], actor: str) -> None:
+    audit_id = entry["id"]
     version = events[-1]["id"] if events else 0
     current_json = events[-1]["after_json"] if events else entry["extracted_json"]
     checks = events[-1]["checks"] if events else entry["checks"]
-    actor = st.text_input("Reviewer name", key="reviewer")
     preview, details = st.columns(2)
     with preview:
         show_pdf(entry["file"], f"review-{audit_id}")
     with details:
-        show_checks(checks, entry["failures"])
+        show_checks(checks, entry["failures"], current_json)
         st.subheader("Edit invoice fields")
         edit_fields(audit_id, version, actor, current_json)
 
@@ -260,12 +326,24 @@ def audit_tab(entries: list[sqlite3.Row], by_invoice: dict[int, list[sqlite3.Row
     if not entries:
         st.info("The audit log is empty.")
         return
-    st.dataframe([
-        {"ID": entry["id"], "Timestamp (UTC)": entry["timestamp"], "File": Path(entry["file"]).name,
-         "Model": entry["model_name"], "Route": entry["route"],
+    route_column, model_column = st.columns(2)
+    route = route_column.selectbox("Route", [None, *ROUTES], format_func=lambda key: ROUTES.get(key, "All routes"))
+    model = model_column.selectbox("Model", [None, *sorted({entry["model_name"] for entry in entries})],
+                                   format_func=lambda name: name or "All models")
+    entries = [entry for entry in entries if (route is None or entry["route"] == route)
+               and (model is None or entry["model_name"] == model)]
+    if not entries:
+        st.info("No audit entries match these filters.")
+        return
+    rows = pd.DataFrame([
+        {"ID": entry["id"], "Timestamp (UTC)": format_timestamp(entry["timestamp"]), "File": Path(entry["file"]).name,
+         "Model": entry["model_name"], "Route": ROUTES[entry["route"]],
          "Human review": review_status(entry, by_invoice[entry["id"]]), "Approved by": entry["approved_by"]}
         for entry in entries
-    ], hide_index=True, width="stretch")
+    ])
+    st.download_button("Download CSV", rows.to_csv(index=False), file_name="invoice-audit.csv",
+                       mime="text/csv", on_click="ignore")
+    st.dataframe(rows, hide_index=True, width="stretch")
     by_id = {entry["id"]: entry for entry in entries}
     audit_id = st.selectbox("Audit record", list(by_id), format_func=lambda value: f"#{value} · {Path(by_id[value]['file']).name}")
     entry = by_id[audit_id]
@@ -273,19 +351,37 @@ def audit_tab(entries: list[sqlite3.Row], by_invoice: dict[int, list[sqlite3.Row
         st.json({"file": entry["file"], "invoice": json.loads(entry["extracted_json"] or "null"),
                  "failures": json.loads(entry["failures"])}, expanded=False)
     for event in by_invoice[audit_id]:
-        heading = f"{event['action'].capitalize()} · {event['actor']} · {event['timestamp']}"
+        heading = f"{event['action'].capitalize()} · {event['actor']} · {format_timestamp(event['timestamp'])}"
         if event["action"] == "edited":
             with st.expander(heading):
                 st.json({"before": json.loads(event["before_json"] or "null"),
                          "after": json.loads(event["after_json"])}, expanded=False)
-                show_checks(event["checks"], "[]")
+                show_checks(event["checks"], "[]", event["after_json"])
         else:
             st.text(heading)
 
 
 def main() -> None:
-    st.set_page_config(page_title="Invoice Agent", layout="wide")
-    st.title("Invoice Agent")
+    st.set_page_config(page_title="Invoice Agent", page_icon="🧾", layout="wide")
+    st.markdown(STYLES, unsafe_allow_html=True)
+    with st.container(key="masthead"):
+        st.title("Invoice Agent", anchor=False)
+        st.caption("Local AI invoice processing with human review. Runs fully offline.")
+    samples = sorted((DATA_DIR / "invoices").glob("*.pdf"))
+    with st.sidebar:
+        st.subheader("Current model")
+        st.code(configured_invoice_model(), language=None)
+        st.caption("Runs locally, no API")
+        st.write(f"**{len(samples)}** sample PDFs")
+        st.divider()
+        st.subheader("How it works")
+        st.markdown("""
+1. Upload a PDF or use the sample folder.
+2. Read the PDF and extract fields with Ollama.
+3. Validate the fields and match the purchase order.
+4. Auto-approve passing invoices or send them to review.
+5. Record the outcome in the audit log.
+""")
     try:
         entries, events = read_audit_log()
     except (OSError, sqlite3.Error) as exc:
@@ -297,7 +393,7 @@ def main() -> None:
         by_invoice[event["audit_id"]].append(event)
     process, review, audit = st.tabs(["Process", "Review queue", "Audit log"])
     with process:
-        process_tab(entries)
+        process_tab(entries, samples)
     with review:
         review_tab(entries, by_invoice)
     with audit:
