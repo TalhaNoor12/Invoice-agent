@@ -1,0 +1,97 @@
+{
+  "timestamp": "2026-12-11T18:04:02.533338+00:00",
+  "model": "gemma4:12b",
+  "scoring_version": 1,
+  "fixture_fingerprint": "98cc677f5a7f76f639f4e4fea6c61f3348e7645c2bc25dd3c39b787037823bec",
+  "sample": null,
+  "audit_database": "20261211T180402533338Z.sqlite3",
+  "invoices_processed": 3,
+  "invoices_resumed": 0,
+  "timed_invoices": 3,
+  "average_seconds_per_invoice": 11.673764319644155,
+  "auto_approved": 3,
+  "auto_approval_rate": 1.0,
+  "faulty_invoices": 0,
+  "faulty_wrongly_auto_approved": 0,
+  "wrongly_auto_approved_fixtures": [],
+  "extraction_failures": 0,
+  "field_accuracy": {
+    "vendor": {
+      "correct": 3,
+      "total": 3,
+      "accuracy": 1.0
+    },
+    "invoice_number": {
+      "correct": 3,
+      "total": 3,
+      "accuracy": 1.0
+    },
+    "invoice_date": {
+      "correct": 3,
+      "total": 3,
+      "accuracy": 1.0
+    },
+    "currency": {
+      "correct": 3,
+      "total": 3,
+      "accuracy": 1.0
+    },
+    "line_items": {
+      "correct": 3,
+      "total": 3,
+      "accuracy": 1.0
+    },
+    "subtotal": {
+      "correct": 3,
+      "total": 3,
+      "accuracy": 1.0
+    },
+    "tax": {
+      "correct": 3,
+      "total": 3,
+      "accuracy": 1.0
+    },
+    "total": {
+      "correct": 3,
+      "total": 3,
+      "accuracy": 1.0
+    },
+    "po_number": {
+      "correct": 3,
+      "total": 3,
+      "accuracy": 1.0
+    }
+  },
+  "invoices": [
+    {
+      "fixture": "invoice-001-en-layout-1",
+      "fault_type": null,
+      "seconds": 15.4767237919732,
+      "route": "auto_approved",
+      "reasons": [],
+      "extraction_succeeded": true,
+      "mismatches": {},
+      "audit_id": 1
+    },
+    {
+      "fixture": "invoice-002-de-layout-2",
+      "fault_type": null,
+      "seconds": 10.922893458977342,
+      "route": "auto_approved",
+      "reasons": [],
+      "extraction_succeeded": true,
+      "mismatches": {},
+      "audit_id": 2
+    },
+    {
+      "fixture": "invoice-003-en-layout-3",
+      "fault_type": null,
+      "seconds": 8.621675707981922,
+      "route": "auto_approved",
+      "reasons": [],
+      "extraction_succeeded": true,
+      "mismatches": {},
+      "audit_id": 3
+    }
+  ]
+}

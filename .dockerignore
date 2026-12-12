@@ -1,0 +1,10 @@
+.git
+.venv
+.pytest_cache
+**/__pycache__
+**/*.egg-info
+**/.DS_Store
+old_runs
+data/audit.sqlite3*
+data/uploads
+evals/results/*.sqlite3*

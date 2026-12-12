@@ -100,10 +100,15 @@ def test_extract_returns_second_validation_error() -> None:
 
 
 @pytest.mark.parametrize("valid", [True, False])
+@pytest.mark.parametrize("docker", [False, True])
 def test_cli_parses_pdf_and_reports_result(
-    valid: bool, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+    valid: bool, docker: bool, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
 ) -> None:
     client = FakeClient(VALID_REPLY) if valid else FakeClient("{}", "{}")
+    if docker:
+        monkeypatch.setenv("INVOICE_OLLAMA_HOST", "http://host.docker.internal:11434")
+    else:
+        monkeypatch.delenv("INVOICE_OLLAMA_HOST", raising=False)
 
     class AsyncClient:
         async def chat(self, **request: Any) -> ollama.ChatResponse:
@@ -111,7 +116,7 @@ def test_cli_parses_pdf_and_reports_result(
 
     @asynccontextmanager
     async def local_client(*, host: str, timeout: int, **kwargs: Any):
-        assert host == "http://127.0.0.1:11434"
+        assert host == ("http://host.docker.internal:11434" if docker else "http://127.0.0.1:11434")
         assert timeout == 120
         yield AsyncClient()
 

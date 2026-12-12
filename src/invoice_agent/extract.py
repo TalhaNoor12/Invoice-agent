@@ -22,6 +22,7 @@ if TYPE_CHECKING:
 
 DEFAULT_MODEL = "gemma4:12b"
 LOCAL_OLLAMA = "http://127.0.0.1:11434"
+DOCKER_HOST_OLLAMA = "http://host.docker.internal:11434"
 REQUEST_TIMEOUT_SECONDS = 120
 MAX_OUTPUT_TOKENS = 1024
 EXTRACTION_PROMPT = """\
@@ -106,8 +107,11 @@ async def _extract_with_deadline(text: str, client: InvoiceLLMClient | None, mod
                 return client.chat(**request)
 
             return await _extract_with_client(text, chat, model)
+        host = os.environ.get("INVOICE_OLLAMA_HOST") or LOCAL_OLLAMA
+        if host not in (LOCAL_OLLAMA, DOCKER_HOST_OLLAMA):
+            return ExtractionResult(error="INVOICE_OLLAMA_HOST must point to loopback or the Docker host")
         async with ollama.AsyncClient(
-            host=LOCAL_OLLAMA, trust_env=False, follow_redirects=False, auth=_without_credentials,
+            host=host, trust_env=False, follow_redirects=False, auth=_without_credentials,
             timeout=REQUEST_TIMEOUT_SECONDS,
         ) as local_client:
             return await _extract_with_client(text, local_client.chat, model)

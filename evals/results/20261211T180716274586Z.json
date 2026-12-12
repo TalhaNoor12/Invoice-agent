@@ -1,0 +1,707 @@
+{
+  "timestamp": "2026-12-11T18:07:16.274586+00:00",
+  "model": "gemma4:12b",
+  "scoring_version": 1,
+  "fixture_fingerprint": "1a7547df4e2db06570b50b8573862d73b4af9c9568a01ba1932ba8bd4b1371aa",
+  "sample": null,
+  "audit_database": "20261211T180716274586Z.sqlite3",
+  "invoices_processed": 60,
+  "invoices_resumed": 0,
+  "timed_invoices": 60,
+  "average_seconds_per_invoice": 8.617763792338277,
+  "auto_approved": 48,
+  "auto_approval_rate": 0.8,
+  "faulty_invoices": 10,
+  "faulty_wrongly_auto_approved": 0,
+  "wrongly_auto_approved_fixtures": [],
+  "extraction_failures": 0,
+  "field_accuracy": {
+    "vendor": {
+      "correct": 58,
+      "total": 60,
+      "accuracy": 0.9666666666666667
+    },
+    "invoice_number": {
+      "correct": 60,
+      "total": 60,
+      "accuracy": 1.0
+    },
+    "invoice_date": {
+      "correct": 60,
+      "total": 60,
+      "accuracy": 1.0
+    },
+    "currency": {
+      "correct": 60,
+      "total": 60,
+      "accuracy": 1.0
+    },
+    "line_items": {
+      "correct": 60,
+      "total": 60,
+      "accuracy": 1.0
+    },
+    "subtotal": {
+      "correct": 60,
+      "total": 60,
+      "accuracy": 1.0
+    },
+    "tax": {
+      "correct": 60,
+      "total": 60,
+      "accuracy": 1.0
+    },
+    "total": {
+      "correct": 60,
+      "total": 60,
+      "accuracy": 1.0
+    },
+    "po_number": {
+      "correct": 60,
+      "total": 60,
+      "accuracy": 1.0
+    }
+  },
+  "invoices": [
+    {
+      "fixture": "invoice-001-en-layout-1",
+      "fault_type": null,
+      "seconds": 10.109850874985568,
+      "route": "auto_approved",
+      "reasons": [],
+      "extraction_succeeded": true,
+      "mismatches": {},
+      "audit_id": 1
+    },
+    {
+      "fixture": "invoice-002-de-layout-2",
+      "fault_type": null,
+      "seconds": 11.624809541972354,
+      "route": "auto_approved",
+      "reasons": [],
+      "extraction_succeeded": true,
+      "mismatches": {},
+      "audit_id": 2
+    },
+    {
+      "fixture": "invoice-003-en-layout-3",
+      "fault_type": null,
+      "seconds": 8.499227042018902,
+      "route": "auto_approved",
+      "reasons": [],
+      "extraction_succeeded": true,
+      "mismatches": {},
+      "audit_id": 3
+    },
+    {
+      "fixture": "invoice-004-de-layout-4",
+      "fault_type": null,
+      "seconds": 12.096824625041336,
+      "route": "auto_approved",
+      "reasons": [],
+      "extraction_succeeded": true,
+      "mismatches": {},
+      "audit_id": 4
+    },
+    {
+      "fixture": "invoice-005-de-layout-1",
+      "fault_type": null,
+      "seconds": 5.9322948330082,
+      "route": "auto_approved",
+      "reasons": [],
+      "extraction_succeeded": true,
+      "mismatches": {},
+      "audit_id": 5
+    },
+    {
+      "fixture": "invoice-006-en-layout-2",
+      "fault_type": null,
+      "seconds": 11.03454329201486,
+      "route": "auto_approved",
+      "reasons": [],
+      "extraction_succeeded": true,
+      "mismatches": {},
+      "audit_id": 6
+    },
+    {
+      "fixture": "invoice-007-de-layout-3",
+      "fault_type": null,
+      "seconds": 8.82914070802508,
+      "route": "auto_approved",
+      "reasons": [],
+      "extraction_succeeded": true,
+      "mismatches": {},
+      "audit_id": 7
+    },
+    {
+      "fixture": "invoice-008-en-layout-4",
+      "fault_type": null,
+      "seconds": 10.035151624993887,
+      "route": "auto_approved",
+      "reasons": [],
+      "extraction_succeeded": true,
+      "mismatches": {},
+      "audit_id": 8
+    },
+    {
+      "fixture": "invoice-009-en-layout-1",
+      "fault_type": null,
+      "seconds": 9.254144916019868,
+      "route": "auto_approved",
+      "reasons": [],
+      "extraction_succeeded": true,
+      "mismatches": {},
+      "audit_id": 9
+    },
+    {
+      "fixture": "invoice-010-de-layout-2",
+      "fault_type": null,
+      "seconds": 11.293650417006575,
+      "route": "auto_approved",
+      "reasons": [],
+      "extraction_succeeded": true,
+      "mismatches": {},
+      "audit_id": 10
+    },
+    {
+      "fixture": "invoice-011-en-layout-3",
+      "fault_type": null,
+      "seconds": 5.49735579098342,
+      "route": "auto_approved",
+      "reasons": [],
+      "extraction_succeeded": true,
+      "mismatches": {},
+      "audit_id": 11
+    },
+    {
+      "fixture": "invoice-012-de-layout-4",
+      "fault_type": null,
+      "seconds": 6.522713209036738,
+      "route": "auto_approved",
+      "reasons": [],
+      "extraction_succeeded": true,
+      "mismatches": {},
+      "audit_id": 12
+    },
+    {
+      "fixture": "invoice-013-de-layout-1",
+      "fault_type": null,
+      "seconds": 11.027539709000848,
+      "route": "auto_approved",
+      "reasons": [],
+      "extraction_succeeded": true,
+      "mismatches": {},
+      "audit_id": 13
+    },
+    {
+      "fixture": "invoice-014-en-layout-2",
+      "fault_type": null,
+      "seconds": 8.551159624999855,
+      "route": "auto_approved",
+      "reasons": [],
+      "extraction_succeeded": true,
+      "mismatches": {},
+      "audit_id": 14
+    },
+    {
+      "fixture": "invoice-015-de-layout-3",
+      "fault_type": null,
+      "seconds": 9.918344250007067,
+      "route": "auto_approved",
+      "reasons": [],
+      "extraction_succeeded": true,
+      "mismatches": {},
+      "audit_id": 15
+    },
+    {
+      "fixture": "invoice-016-en-layout-4",
+      "fault_type": null,
+      "seconds": 6.778416000015568,
+      "route": "auto_approved",
+      "reasons": [],
+      "extraction_succeeded": true,
+      "mismatches": {},
+      "audit_id": 16
+    },
+    {
+      "fixture": "invoice-017-en-layout-1",
+      "fault_type": null,
+      "seconds": 10.53677745902678,
+      "route": "auto_approved",
+      "reasons": [],
+      "extraction_succeeded": true,
+      "mismatches": {},
+      "audit_id": 17
+    },
+    {
+      "fixture": "invoice-018-de-layout-2",
+      "fault_type": null,
+      "seconds": 10.422055041010026,
+      "route": "auto_approved",
+      "reasons": [],
+      "extraction_succeeded": true,
+      "mismatches": {},
+      "audit_id": 18
+    },
+    {
+      "fixture": "invoice-019-en-layout-3",
+      "fault_type": null,
+      "seconds": 7.843620166997425,
+      "route": "auto_approved",
+      "reasons": [],
+      "extraction_succeeded": true,
+      "mismatches": {},
+      "audit_id": 19
+    },
+    {
+      "fixture": "invoice-020-de-layout-4",
+      "fault_type": null,
+      "seconds": 7.634364792029373,
+      "route": "auto_approved",
+      "reasons": [],
+      "extraction_succeeded": true,
+      "mismatches": {},
+      "audit_id": 20
+    },
+    {
+      "fixture": "invoice-021-de-layout-1",
+      "fault_type": null,
+      "seconds": 8.317129916977137,
+      "route": "auto_approved",
+      "reasons": [],
+      "extraction_succeeded": true,
+      "mismatches": {},
+      "audit_id": 21
+    },
+    {
+      "fixture": "invoice-022-en-layout-2",
+      "fault_type": null,
+      "seconds": 9.076552750018891,
+      "route": "auto_approved",
+      "reasons": [],
+      "extraction_succeeded": true,
+      "mismatches": {},
+      "audit_id": 22
+    },
+    {
+      "fixture": "invoice-023-de-layout-3",
+      "fault_type": null,
+      "seconds": 10.080648375034798,
+      "route": "auto_approved",
+      "reasons": [],
+      "extraction_succeeded": true,
+      "mismatches": {},
+      "audit_id": 23
+    },
+    {
+      "fixture": "invoice-024-en-layout-4",
+      "fault_type": null,
+      "seconds": 6.4019674170413055,
+      "route": "auto_approved",
+      "reasons": [],
+      "extraction_succeeded": true,
+      "mismatches": {},
+      "audit_id": 24
+    },
+    {
+      "fixture": "invoice-025-en-layout-1",
+      "fault_type": null,
+      "seconds": 6.846231083967723,
+      "route": "auto_approved",
+      "reasons": [],
+      "extraction_succeeded": true,
+      "mismatches": {},
+      "audit_id": 25
+    },
+    {
+      "fixture": "invoice-026-de-layout-2",
+      "fault_type": null,
+      "seconds": 6.948072208033409,
+      "route": "auto_approved",
+      "reasons": [],
+      "extraction_succeeded": true,
+      "mismatches": {},
+      "audit_id": 26
+    },
+    {
+      "fixture": "invoice-027-en-layout-3",
+      "fault_type": null,
+      "seconds": 5.532373166002799,
+      "route": "auto_approved",
+      "reasons": [],
+      "extraction_succeeded": true,
+      "mismatches": {},
+      "audit_id": 27
+    },
+    {
+      "fixture": "invoice-028-de-layout-4",
+      "fault_type": null,
+      "seconds": 9.783483874984086,
+      "route": "auto_approved",
+      "reasons": [],
+      "extraction_succeeded": true,
+      "mismatches": {},
+      "audit_id": 28
+    },
+    {
+      "fixture": "invoice-029-de-layout-1",
+      "fault_type": null,
+      "seconds": 10.278026916028466,
+      "route": "auto_approved",
+      "reasons": [],
+      "extraction_succeeded": true,
+      "mismatches": {},
+      "audit_id": 29
+    },
+    {
+      "fixture": "invoice-030-en-layout-2",
+      "fault_type": null,
+      "seconds": 7.744200374989305,
+      "route": "auto_approved",
+      "reasons": [],
+      "extraction_succeeded": true,
+      "mismatches": {},
+      "audit_id": 30
+    },
+    {
+      "fixture": "invoice-031-de-layout-3",
+      "fault_type": null,
+      "seconds": 8.764888958015945,
+      "route": "auto_approved",
+      "reasons": [],
+      "extraction_succeeded": true,
+      "mismatches": {},
+      "audit_id": 31
+    },
+    {
+      "fixture": "invoice-032-en-layout-4",
+      "fault_type": null,
+      "seconds": 7.111705000046641,
+      "route": "auto_approved",
+      "reasons": [],
+      "extraction_succeeded": true,
+      "mismatches": {},
+      "audit_id": 32
+    },
+    {
+      "fixture": "invoice-033-en-layout-1",
+      "fault_type": null,
+      "seconds": 8.085620750032831,
+      "route": "auto_approved",
+      "reasons": [],
+      "extraction_succeeded": true,
+      "mismatches": {},
+      "audit_id": 33
+    },
+    {
+      "fixture": "invoice-034-de-layout-2",
+      "fault_type": null,
+      "seconds": 9.765374208043795,
+      "route": "needs_review",
+      "reasons": [
+        "vendor_mismatch"
+      ],
+      "extraction_succeeded": true,
+      "mismatches": {
+        "vendor": {
+          "expected": "Demo Holsten Förster AG & Co. OHG",
+          "extracted": "Holsten Förster AG & Co. OHG"
+        }
+      },
+      "audit_id": 34
+    },
+    {
+      "fixture": "invoice-035-en-layout-3",
+      "fault_type": null,
+      "seconds": 6.09680549998302,
+      "route": "auto_approved",
+      "reasons": [],
+      "extraction_succeeded": true,
+      "mismatches": {},
+      "audit_id": 35
+    },
+    {
+      "fixture": "invoice-036-de-layout-4",
+      "fault_type": null,
+      "seconds": 7.289552624977659,
+      "route": "auto_approved",
+      "reasons": [],
+      "extraction_succeeded": true,
+      "mismatches": {},
+      "audit_id": 36
+    },
+    {
+      "fixture": "invoice-037-de-layout-1",
+      "fault_type": null,
+      "seconds": 7.886418082984164,
+      "route": "auto_approved",
+      "reasons": [],
+      "extraction_succeeded": true,
+      "mismatches": {},
+      "audit_id": 37
+    },
+    {
+      "fixture": "invoice-038-en-layout-2",
+      "fault_type": null,
+      "seconds": 8.627924041007645,
+      "route": "auto_approved",
+      "reasons": [],
+      "extraction_succeeded": true,
+      "mismatches": {},
+      "audit_id": 38
+    },
+    {
+      "fixture": "invoice-039-de-layout-3",
+      "fault_type": null,
+      "seconds": 9.3987192499917,
+      "route": "auto_approved",
+      "reasons": [],
+      "extraction_succeeded": true,
+      "mismatches": {},
+      "audit_id": 39
+    },
+    {
+      "fixture": "invoice-040-en-layout-4",
+      "fault_type": null,
+      "seconds": 7.397408041986637,
+      "route": "auto_approved",
+      "reasons": [],
+      "extraction_succeeded": true,
+      "mismatches": {},
+      "audit_id": 40
+    },
+    {
+      "fixture": "invoice-041-en-layout-1",
+      "fault_type": null,
+      "seconds": 7.16110262501752,
+      "route": "auto_approved",
+      "reasons": [],
+      "extraction_succeeded": true,
+      "mismatches": {},
+      "audit_id": 41
+    },
+    {
+      "fixture": "invoice-042-de-layout-2",
+      "fault_type": null,
+      "seconds": 10.134024625003804,
+      "route": "auto_approved",
+      "reasons": [],
+      "extraction_succeeded": true,
+      "mismatches": {},
+      "audit_id": 42
+    },
+    {
+      "fixture": "invoice-043-en-layout-3",
+      "fault_type": null,
+      "seconds": 6.162619084003381,
+      "route": "auto_approved",
+      "reasons": [],
+      "extraction_succeeded": true,
+      "mismatches": {},
+      "audit_id": 43
+    },
+    {
+      "fixture": "invoice-044-de-layout-4",
+      "fault_type": null,
+      "seconds": 11.32646587502677,
+      "route": "auto_approved",
+      "reasons": [],
+      "extraction_succeeded": true,
+      "mismatches": {},
+      "audit_id": 44
+    },
+    {
+      "fixture": "invoice-045-de-layout-1",
+      "fault_type": null,
+      "seconds": 12.32156195800053,
+      "route": "auto_approved",
+      "reasons": [],
+      "extraction_succeeded": true,
+      "mismatches": {},
+      "audit_id": 45
+    },
+    {
+      "fixture": "invoice-046-en-layout-2",
+      "fault_type": null,
+      "seconds": 8.127711999986786,
+      "route": "auto_approved",
+      "reasons": [],
+      "extraction_succeeded": true,
+      "mismatches": {},
+      "audit_id": 46
+    },
+    {
+      "fixture": "invoice-047-de-layout-3",
+      "fault_type": null,
+      "seconds": 6.9616599579458125,
+      "route": "auto_approved",
+      "reasons": [],
+      "extraction_succeeded": true,
+      "mismatches": {},
+      "audit_id": 47
+    },
+    {
+      "fixture": "invoice-048-en-layout-4",
+      "fault_type": null,
+      "seconds": 8.444926249969285,
+      "route": "auto_approved",
+      "reasons": [],
+      "extraction_succeeded": true,
+      "mismatches": {},
+      "audit_id": 48
+    },
+    {
+      "fixture": "invoice-049-en-layout-1",
+      "fault_type": null,
+      "seconds": 7.774602583027445,
+      "route": "auto_approved",
+      "reasons": [],
+      "extraction_succeeded": true,
+      "mismatches": {},
+      "audit_id": 49
+    },
+    {
+      "fixture": "invoice-050-de-layout-2",
+      "fault_type": null,
+      "seconds": 7.486258207994979,
+      "route": "needs_review",
+      "reasons": [
+        "vendor_mismatch"
+      ],
+      "extraction_succeeded": true,
+      "mismatches": {
+        "vendor": {
+          "expected": "Demo Rust Gröttner Stiftung & Co. KG",
+          "extracted": "Gröttner Stiftung & Co. KG"
+        }
+      },
+      "audit_id": 50
+    },
+    {
+      "fixture": "invoice-051-en-layout-3",
+      "fault_type": "wrong_total",
+      "seconds": 6.696614291984588,
+      "route": "needs_review",
+      "reasons": [
+        "total_mismatch",
+        "total_exceeds_po"
+      ],
+      "extraction_succeeded": true,
+      "mismatches": {},
+      "audit_id": 51
+    },
+    {
+      "fixture": "invoice-052-de-layout-4",
+      "fault_type": "wrong_total",
+      "seconds": 6.996366499981377,
+      "route": "needs_review",
+      "reasons": [
+        "total_mismatch",
+        "total_exceeds_po"
+      ],
+      "extraction_succeeded": true,
+      "mismatches": {},
+      "audit_id": 52
+    },
+    {
+      "fixture": "invoice-053-de-layout-1",
+      "fault_type": "wrong_total",
+      "seconds": 7.611622874974273,
+      "route": "needs_review",
+      "reasons": [
+        "total_mismatch",
+        "total_exceeds_po"
+      ],
+      "extraction_succeeded": true,
+      "mismatches": {},
+      "audit_id": 53
+    },
+    {
+      "fixture": "invoice-054-en-layout-2",
+      "fault_type": "missing_po",
+      "seconds": 9.996430333005264,
+      "route": "needs_review",
+      "reasons": [
+        "missing_required_field:po_number",
+        "missing_po_number"
+      ],
+      "extraction_succeeded": true,
+      "mismatches": {},
+      "audit_id": 54
+    },
+    {
+      "fixture": "invoice-055-de-layout-3",
+      "fault_type": "missing_po",
+      "seconds": 8.137811249995138,
+      "route": "needs_review",
+      "reasons": [
+        "missing_required_field:po_number",
+        "missing_po_number"
+      ],
+      "extraction_succeeded": true,
+      "mismatches": {},
+      "audit_id": 55
+    },
+    {
+      "fixture": "invoice-056-en-layout-4",
+      "fault_type": "missing_po",
+      "seconds": 11.11021387501387,
+      "route": "needs_review",
+      "reasons": [
+        "missing_required_field:po_number",
+        "missing_po_number"
+      ],
+      "extraction_succeeded": true,
+      "mismatches": {},
+      "audit_id": 56
+    },
+    {
+      "fixture": "invoice-057-en-layout-1",
+      "fault_type": "unknown_po",
+      "seconds": 6.894450667023193,
+      "route": "needs_review",
+      "reasons": [
+        "unknown_po"
+      ],
+      "extraction_succeeded": true,
+      "mismatches": {},
+      "audit_id": 57
+    },
+    {
+      "fixture": "invoice-058-de-layout-2",
+      "fault_type": "unknown_po",
+      "seconds": 11.929853125009686,
+      "route": "needs_review",
+      "reasons": [
+        "unknown_po"
+      ],
+      "extraction_succeeded": true,
+      "mismatches": {},
+      "audit_id": 58
+    },
+    {
+      "fixture": "invoice-059-en-layout-3",
+      "fault_type": "duplicate_invoice_number",
+      "seconds": 5.52541708300123,
+      "route": "needs_review",
+      "reasons": [
+        "duplicate_invoice_number"
+      ],
+      "extraction_succeeded": true,
+      "mismatches": {},
+      "audit_id": 59
+    },
+    {
+      "fixture": "invoice-060-de-layout-4",
+      "fault_type": "duplicate_invoice_number",
+      "seconds": 11.39102791598998,
+      "route": "needs_review",
+      "reasons": [
+        "duplicate_invoice_number"
+      ],
+      "extraction_succeeded": true,
+      "mismatches": {},
+      "audit_id": 60
+    }
+  ]
+}
