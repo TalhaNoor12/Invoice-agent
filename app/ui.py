@@ -15,7 +15,7 @@ from pydantic import ValidationError
 from invoice_agent.audit import read_audit_log, record_human_approval
 from invoice_agent.extract import Invoice, LineItem, configured_invoice_model
 from invoice_agent.pipeline import process_invoice
-from invoice_agent.review import record_human_rejection, save_invoice_edit
+from invoice_agent.review import record_human_rejection, review_status, save_invoice_edit
 from invoice_agent.ui_formatting import (
     EMPTY, ROUTES, check_rows, format_date, format_money, format_quantity, format_reason, format_timestamp, label,
     ollama_unavailable,
@@ -263,14 +263,9 @@ def review_notice(saved: bool, success: str) -> None:
     st.rerun()
 
 
-def review_status(entry: sqlite3.Row, events: list[sqlite3.Row]) -> str:
-    if entry["route"] == "auto_approved":
-        return "—"
-    if entry["approved_by"]:
-        return "Approved"
-    if events and events[-1]["action"] == "rejected":
-        return "Rejected"
-    return "Pending"
+def entry_status(entry: sqlite3.Row, events: list[sqlite3.Row]) -> str:
+    latest_action = events[-1]["action"] if events else None
+    return review_status(entry["route"], entry["approved_by"], latest_action)
 
 
 def review_tab(entries: list[sqlite3.Row], by_invoice: dict[int, list[sqlite3.Row]]) -> None:
@@ -280,7 +275,7 @@ def review_tab(entries: list[sqlite3.Row], by_invoice: dict[int, list[sqlite3.Ro
         st.toast(message, icon="✅" if saved else "⚠️")
     pending = [
         entry for entry in entries
-        if review_status(entry, by_invoice[entry["id"]]) == "Pending"
+        if entry_status(entry, by_invoice[entry["id"]]) == "Pending"
     ]
     st.subheader(f"{len(pending)} waiting for review")
     if not pending:
@@ -338,7 +333,7 @@ def audit_tab(entries: list[sqlite3.Row], by_invoice: dict[int, list[sqlite3.Row
     rows = pd.DataFrame([
         {"ID": entry["id"], "Timestamp (UTC)": format_timestamp(entry["timestamp"]), "File": Path(entry["file"]).name,
          "Model": entry["model_name"], "Route": ROUTES[entry["route"]],
-         "Human review": review_status(entry, by_invoice[entry["id"]]), "Approved by": entry["approved_by"]}
+         "Human review": entry_status(entry, by_invoice[entry["id"]]), "Approved by": entry["approved_by"]}
         for entry in entries
     ])
     st.download_button("Download CSV", rows.to_csv(index=False), file_name="invoice-audit.csv",

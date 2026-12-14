@@ -10,14 +10,14 @@ MIN_TEXT_CHARACTERS = 20
 OCR_DPI = 300
 
 
-def parse_pdf(path: str | Path) -> tuple[str, bool]:
+def parse_pdf(path: str | Path | bytes) -> tuple[str, bool]:
     """Return text in page order and whether any page was sent to OCR.
 
     OCR requires Tesseract with the English and German language data installed.
     """
     pages: list[str] = []
     used_ocr = False
-    with pymupdf.open(path) as document:
+    with (pymupdf.open(stream=path, filetype="pdf") if isinstance(path, bytes) else pymupdf.open(path)) as document:
         for page in document:
             text = page.get_text(sort=True).strip()
             if sum(character.isalnum() for character in text) < MIN_TEXT_CHARACTERS:

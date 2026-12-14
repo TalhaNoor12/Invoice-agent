@@ -59,6 +59,12 @@ def audit_transaction(db_path: str | Path = DEFAULT_AUDIT_DB) -> Iterator[sqlite
         connection.execute("""
             CREATE INDEX IF NOT EXISTS invoice_review_events_audit_id ON invoice_review_events (audit_id, id)
         """)
+        for name in ("actor", "reason"):
+            if name not in columns:
+                connection.execute(f"ALTER TABLE invoice_audit ADD COLUMN {name} TEXT")
+        event_columns = connection.execute("PRAGMA table_info(invoice_review_events)")
+        if "reason" not in {row["name"] for row in event_columns}:
+            connection.execute("ALTER TABLE invoice_review_events ADD COLUMN reason TEXT")
         yield connection
 
 
@@ -88,12 +94,14 @@ def record_decision(
     *,
     checks: str | None = None,
     elapsed_seconds: float | None = None,
+    actor: str | None = None,
+    reason: str | None = None,
 ) -> int:
     cursor = connection.execute(
         """
         INSERT INTO invoice_audit (
-            timestamp, file, model_name, invoice_number, extracted_json, failures, route, checks, elapsed_seconds
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+            timestamp, file, model_name, invoice_number, extracted_json, failures, route, checks, elapsed_seconds, actor, reason
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         """,
         (
             datetime.now(UTC).isoformat(),
@@ -104,7 +112,7 @@ def record_decision(
             json.dumps(decision.reasons),
             decision.route,
             checks,
-            elapsed_seconds,
+            elapsed_seconds, actor, reason,
         ),
     )
     assert cursor.lastrowid is not None
@@ -116,9 +124,19 @@ def read_audit_log(
 ) -> tuple[list[sqlite3.Row], list[sqlite3.Row]]:
     """Read original decisions and their review events in a consistent snapshot."""
     with audit_transaction(db_path) as connection:
-        entries = connection.execute("SELECT * FROM invoice_audit ORDER BY id DESC").fetchall()
-        events = connection.execute("SELECT * FROM invoice_review_events ORDER BY id").fetchall()
-    return entries, events
+        return read_decisions(connection), read_events(connection)
+
+
+def read_decisions(connection: sqlite3.Connection, audit_id: int | None = None) -> list[sqlite3.Row]:
+    where = "" if audit_id is None else "WHERE id = ?"
+    return connection.execute(f"SELECT * FROM invoice_audit {where} ORDER BY id DESC",
+                              () if audit_id is None else (audit_id,)).fetchall()
+
+
+def read_events(connection: sqlite3.Connection, audit_id: int | None = None) -> list[sqlite3.Row]:
+    where = "" if audit_id is None else "WHERE audit_id = ?"
+    return connection.execute(f"SELECT * FROM invoice_review_events {where} ORDER BY id",
+                              () if audit_id is None else (audit_id,)).fetchall()
 
 
 def append_review_event(
@@ -128,6 +146,7 @@ def append_review_event(
     action: ReviewAction,
     *,
     expected_version: int | None,
+    reason: str | None = None,
     invoice: Invoice | None = None,
     checks: str | None = None,
 ) -> bool:
@@ -154,15 +173,15 @@ def append_review_event(
     connection.execute(
         """
         INSERT INTO invoice_review_events
-            (audit_id, timestamp, actor, action, before_json, after_json, invoice_number, checks)
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+            (audit_id, timestamp, actor, action, before_json, after_json, invoice_number, checks, reason)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
         """,
         (
             audit_id, datetime.now(UTC).isoformat(), actor, action,
             before if invoice is not None else None,
             invoice.model_dump_json() if invoice is not None else None,
             invoice.invoice_number if invoice is not None else None,
-            checks,
+            checks, reason,
         ),
     )
     if action == "approved":
@@ -176,9 +195,10 @@ def record_human_approval(
     *,
     db_path: str | Path = DEFAULT_AUDIT_DB,
     expected_version: int | None = None,
+    reason: str | None = None,
 ) -> bool:
     """Record the first human approval of a review decision."""
     with audit_transaction(db_path) as connection:
         return append_review_event(
-            connection, audit_id, approved_by, "approved", expected_version=expected_version
+            connection, audit_id, approved_by, "approved", expected_version=expected_version, reason=reason
         )

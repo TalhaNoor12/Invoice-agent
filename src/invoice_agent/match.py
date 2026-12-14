@@ -78,20 +78,25 @@ def load_purchase_orders(
         raise
 
 
+def get_purchase_order(connection: sqlite3.Connection, po_number: str) -> dict[str, str] | None:
+    row = connection.execute(
+        "SELECT po_number, vendor, currency, subtotal, tax, total FROM purchase_orders WHERE po_number = ?",
+        (po_number,),
+    ).fetchone()
+    return dict(zip(PO_COLUMNS, row, strict=True)) if row is not None else None
+
+
 def match_purchase_order(invoice: Invoice, connection: sqlite3.Connection) -> MatchResult:
     """Return whether the invoice matches its PO and any reasons it failed."""
     po_number = (invoice.po_number or "").strip()
     if not po_number:
         return MatchResult(False, ("missing_po_number",))
 
-    order = connection.execute(
-        "SELECT vendor, currency, total FROM purchase_orders WHERE po_number = ?",
-        (po_number,),
-    ).fetchone()
+    order = get_purchase_order(connection, po_number)
     if order is None:
         return MatchResult(False, ("unknown_po",))
 
-    po_vendor, po_currency, po_total = order
+    po_vendor, po_currency, po_total = order["vendor"], order["currency"], order["total"]
     reasons = []
     vendor = (invoice.vendor or "").strip()
     if not vendor:

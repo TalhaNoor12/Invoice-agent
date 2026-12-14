@@ -58,7 +58,7 @@ def check_invoice(
 
 
 def _extract_pdf(
-    path: str | Path, client: InvoiceLLMClient | None, model_name: str
+    path: str | Path | bytes, client: InvoiceLLMClient | None, model_name: str
 ) -> tuple[Invoice | None, list[str]]:
     try:
         text, _ = parse_pdf(path)
@@ -82,11 +82,14 @@ def process_invoice(
     db_path: str | Path = DEFAULT_AUDIT_DB,
     po_csv: str | Path = DEFAULT_PO_CSV,
     client: InvoiceLLMClient | None = None,
+    pdf_bytes: bytes | None = None,
+    actor: str | None = None,
+    reason: str | None = None,
 ) -> ProcessResult:
     """Process a PDF and commit an audit record before returning its route."""
     started = perf_counter()
     model_name = configured_invoice_model()
-    invoice, failures = _extract_pdf(path, client, model_name)
+    invoice, failures = _extract_pdf(pdf_bytes if pdf_bytes is not None else path, client, model_name)
 
     with audit_transaction(db_path) as connection:
         checks = check_invoice(invoice, connection, po_csv) if invoice is not None else None
@@ -95,7 +98,7 @@ def process_invoice(
         decision = route_invoice(invoice is not None, failures, checks.po_match if checks else None)
         audit_id = record_decision(
             connection, path, model_name, invoice, decision, checks=checks.to_json() if checks else None,
-            elapsed_seconds=perf_counter() - started,
+            elapsed_seconds=perf_counter() - started, actor=actor, reason=reason,
         )
 
     return ProcessResult(decision.route, decision.reasons, invoice, audit_id)

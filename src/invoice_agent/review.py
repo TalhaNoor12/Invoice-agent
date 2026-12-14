@@ -32,6 +32,17 @@ def record_human_rejection(
     *,
     expected_version: int,
     db_path: str | Path = DEFAULT_AUDIT_DB,
+    reason: str | None = None,
 ) -> bool:
     with audit_transaction(db_path) as connection:
-        return append_review_event(connection, audit_id, actor, "rejected", expected_version=expected_version)
+        return append_review_event(connection, audit_id, actor, "rejected", expected_version=expected_version, reason=reason)
+
+
+def review_status(route: str, approved_by: str | None, latest_action: str | None) -> str:
+    if route == "auto_approved":
+        return "—"
+    if approved_by:
+        return "Approved"
+    if latest_action == "rejected":
+        return "Rejected"
+    return "Pending"
