@@ -1,0 +1,5524 @@
+{
+  "timestamp": "2026-12-15T14:58:44.637202+00:00",
+  "set": "scans-heavy",
+  "label_fingerprint": "82af1f683d803827f552e7b8d5f3aeba8e49527d9dd039a2339dfa8cf9290254",
+  "ocr_used": 60,
+  "ocr_unknown": 0,
+  "errors_per_field": {
+    "vendor": {
+      "missing": 11,
+      "wrong_value": 6,
+      "format_drift": 1
+    },
+    "invoice_number": {
+      "missing": 16,
+      "wrong_value": 24,
+      "format_drift": 1
+    },
+    "invoice_date": {
+      "missing": 16,
+      "wrong_value": 6,
+      "format_drift": 0
+    },
+    "currency": {
+      "missing": 0,
+      "wrong_value": 1,
+      "format_drift": 0
+    },
+    "line_items": {
+      "missing": 8,
+      "wrong_value": 42,
+      "format_drift": 0
+    },
+    "subtotal": {
+      "missing": 4,
+      "wrong_value": 9,
+      "format_drift": 0
+    },
+    "tax": {
+      "missing": 6,
+      "wrong_value": 7,
+      "format_drift": 0
+    },
+    "total": {
+      "missing": 4,
+      "wrong_value": 7,
+      "format_drift": 0
+    },
+    "po_number": {
+      "missing": 14,
+      "wrong_value": 6,
+      "format_drift": 0
+    }
+  },
+  "errors_per_tier": {
+    "critical": 86,
+    "important": 81,
+    "minor": 22
+  },
+  "field_tiers": {
+    "critical": [
+      "total",
+      "tax",
+      "currency",
+      "po_number",
+      "invoice_number"
+    ],
+    "important": [
+      "vendor",
+      "subtotal",
+      "line_items"
+    ],
+    "minor": [
+      "invoice_date"
+    ]
+  },
+  "silent_critical_errors": 3,
+  "silent_critical_fixtures": [
+    "invoice-002-de-layout-2",
+    "invoice-009-en-layout-1",
+    "invoice-038-en-layout-2"
+  ],
+  "model": "gemma4:12b",
+  "scoring_version": 2,
+  "fixture_fingerprint": "a191673e1d30bd2c744cffa78331fd9509ea08197cb65d5c3b4f8a6a06fc47c0",
+  "sample": null,
+  "audit_database": "20261215T145844637202Z.sqlite3",
+  "invoices_processed": 60,
+  "invoices_resumed": 0,
+  "timed_invoices": 60,
+  "average_seconds_per_invoice": 11.12543212432065,
+  "auto_approved": 5,
+  "auto_approval_rate": 0.08333333333333333,
+  "faulty_invoices": 10,
+  "faulty_wrongly_auto_approved": 0,
+  "wrongly_auto_approved_fixtures": [],
+  "extraction_failures": 0,
+  "field_accuracy": {
+    "vendor": {
+      "correct": 42,
+      "total": 60,
+      "accuracy": 0.7
+    },
+    "invoice_number": {
+      "correct": 19,
+      "total": 60,
+      "accuracy": 0.31666666666666665
+    },
+    "invoice_date": {
+      "correct": 38,
+      "total": 60,
+      "accuracy": 0.6333333333333333
+    },
+    "currency": {
+      "correct": 59,
+      "total": 60,
+      "accuracy": 0.9833333333333333
+    },
+    "line_items": {
+      "correct": 10,
+      "total": 60,
+      "accuracy": 0.16666666666666666
+    },
+    "subtotal": {
+      "correct": 47,
+      "total": 60,
+      "accuracy": 0.7833333333333333
+    },
+    "tax": {
+      "correct": 47,
+      "total": 60,
+      "accuracy": 0.7833333333333333
+    },
+    "total": {
+      "correct": 49,
+      "total": 60,
+      "accuracy": 0.8166666666666667
+    },
+    "po_number": {
+      "correct": 40,
+      "total": 60,
+      "accuracy": 0.6666666666666666
+    }
+  },
+  "invoices": [
+    {
+      "fixture": "invoice-001-en-layout-1",
+      "fault_type": null,
+      "seconds": 13.105410290998407,
+      "ocr_used": true,
+      "route": "needs_review",
+      "reasons": [
+        "line_items_subtotal_mismatch"
+      ],
+      "extraction_succeeded": true,
+      "mismatches": {
+        "invoice_number": {
+          "expected": "INV-0001",
+          "extracted": "INV-QO01",
+          "type": "wrong_value"
+        },
+        "line_items": {
+          "expected": [
+            {
+              "description": "Shipping box",
+              "quantity": "11",
+              "unit_price": "246.20",
+              "amount": "2708.20"
+            },
+            {
+              "description": "Desk lamp",
+              "quantity": "15",
+              "unit_price": "182.20",
+              "amount": "2733.00"
+            },
+            {
+              "description": "Packing tape",
+              "quantity": "2",
+              "unit_price": "196.99",
+              "amount": "393.98"
+            },
+            {
+              "description": "Cable organizer",
+              "quantity": "7",
+              "unit_price": "13.91",
+              "amount": "97.37"
+            },
+            {
+              "description": "Clipboard",
+              "quantity": "1",
+              "unit_price": "34.20",
+              "amount": "34.20"
+            },
+            {
+              "description": "Storage bin",
+              "quantity": "4",
+              "unit_price": "79.73",
+              "amount": "318.92"
+            },
+            {
+              "description": "Label roll",
+              "quantity": "9",
+              "unit_price": "200.76",
+              "amount": "1806.84"
+            },
+            {
+              "description": "Document tray",
+              "quantity": "1",
+              "unit_price": "187.40",
+              "amount": "187.40"
+            }
+          ],
+          "extracted": [
+            {
+              "description": "Shipping box",
+              "quantity": "1",
+              "unit_price": "246.2",
+              "amount": "246.2"
+            },
+            {
+              "description": "Desk lamp",
+              "quantity": "15",
+              "unit_price": "182.2",
+              "amount": "2733"
+            },
+            {
+              "description": "Packıng tape",
+              "quantity": "2",
+              "unit_price": "196.99",
+              "amount": "393.98"
+            },
+            {
+              "description": "Cable organiter",
+              "quantity": "7",
+              "unit_price": "13.91",
+              "amount": "97.37"
+            },
+            {
+              "description": "Clipboard",
+              "quantity": "1",
+              "unit_price": "34.2",
+              "amount": "34.2"
+            },
+            {
+              "description": "Storage bin",
+              "quantity": "4",
+              "unit_price": "79.73",
+              "amount": "318.92"
+            },
+            {
+              "description": "Label roll",
+              "quantity": "9",
+              "unit_price": "200.76",
+              "amount": "1806.84"
+            },
+            {
+              "description": "Document tray",
+              "quantity": "1",
+              "unit_price": "187.4",
+              "amount": "187.4"
+            }
+          ],
+          "type": "wrong_value"
+        }
+      },
+      "audit_id": 1
+    },
+    {
+      "fixture": "invoice-002-de-layout-2",
+      "fault_type": null,
+      "seconds": 14.31674295902485,
+      "ocr_used": true,
+      "route": "auto_approved",
+      "reasons": [],
+      "extraction_succeeded": true,
+      "mismatches": {
+        "invoice_number": {
+          "expected": "INV-0002",
+          "extracted": "PO-0002",
+          "type": "wrong_value"
+        },
+        "line_items": {
+          "expected": [
+            {
+              "description": "Aufbewahrungsbox",
+              "quantity": "6",
+              "unit_price": "94.55",
+              "amount": "567.30"
+            },
+            {
+              "description": "Versandkarton",
+              "quantity": "3",
+              "unit_price": "74.05",
+              "amount": "222.15"
+            },
+            {
+              "description": "Ablagefach",
+              "quantity": "13",
+              "unit_price": "113.79",
+              "amount": "1479.27"
+            },
+            {
+              "description": "Etikettenrolle",
+              "quantity": "2",
+              "unit_price": "33.89",
+              "amount": "67.78"
+            },
+            {
+              "description": "Kabelhalter",
+              "quantity": "7",
+              "unit_price": "35.19",
+              "amount": "246.33"
+            },
+            {
+              "description": "Schreibtischlampe",
+              "quantity": "6",
+              "unit_price": "116.20",
+              "amount": "697.20"
+            },
+            {
+              "description": "Klebeband",
+              "quantity": "10",
+              "unit_price": "90.17",
+              "amount": "901.70"
+            },
+            {
+              "description": "Klemmbrett",
+              "quantity": "13",
+              "unit_price": "17.73",
+              "amount": "230.49"
+            }
+          ],
+          "extracted": [
+            {
+              "description": "Aufbewahrungsbox",
+              "quantity": "6",
+              "unit_price": "9.55",
+              "amount": "567.3"
+            },
+            {
+              "description": "Versandkarton",
+              "quantity": "3",
+              "unit_price": "74.05",
+              "amount": "222.15"
+            },
+            {
+              "description": "Ablagetach",
+              "quantity": "13",
+              "unit_price": "113.79",
+              "amount": "1479.27"
+            },
+            {
+              "description": "Etikettenrolle",
+              "quantity": "2",
+              "unit_price": "33.89",
+              "amount": "67.78"
+            },
+            {
+              "description": "Kabelhalter",
+              "quantity": "7",
+              "unit_price": "35.19",
+              "amount": "246.33"
+            },
+            {
+              "description": "Schreibtischlampe",
+              "quantity": "6",
+              "unit_price": "116.2",
+              "amount": "697.2"
+            },
+            {
+              "description": "Klebeband",
+              "quantity": "10",
+              "unit_price": "90.17",
+              "amount": "901.7"
+            },
+            {
+              "description": "Kiemmbrett",
+              "quantity": "13",
+              "unit_price": "17.73",
+              "amount": "230.49"
+            }
+          ],
+          "type": "wrong_value"
+        }
+      },
+      "audit_id": 2
+    },
+    {
+      "fixture": "invoice-003-en-layout-3",
+      "fault_type": null,
+      "seconds": 11.67216225003358,
+      "ocr_used": true,
+      "route": "needs_review",
+      "reasons": [
+        "line_items_subtotal_mismatch",
+        "total_mismatch"
+      ],
+      "extraction_succeeded": true,
+      "mismatches": {
+        "invoice_date": {
+          "expected": "2025-08-21",
+          "extracted": "2025-06-21",
+          "type": "wrong_value"
+        },
+        "line_items": {
+          "expected": [
+            {
+              "description": "Shipping box",
+              "quantity": "10",
+              "unit_price": "66.50",
+              "amount": "665.00"
+            },
+            {
+              "description": "Document tray",
+              "quantity": "12",
+              "unit_price": "26.29",
+              "amount": "315.48"
+            },
+            {
+              "description": "Desk lamp",
+              "quantity": "1",
+              "unit_price": "220.18",
+              "amount": "220.18"
+            },
+            {
+              "description": "Label roll",
+              "quantity": "4",
+              "unit_price": "98.32",
+              "amount": "393.28"
+            },
+            {
+              "description": "Cable organizer",
+              "quantity": "2",
+              "unit_price": "79.78",
+              "amount": "159.56"
+            },
+            {
+              "description": "Storage bin",
+              "quantity": "14",
+              "unit_price": "36.59",
+              "amount": "512.26"
+            },
+            {
+              "description": "Clipboard",
+              "quantity": "7",
+              "unit_price": "94.58",
+              "amount": "662.06"
+            }
+          ],
+          "extracted": [
+            {
+              "description": "Shipping box",
+              "quantity": "10",
+              "unit_price": "66.5",
+              "amount": "665"
+            },
+            {
+              "description": "Document tray",
+              "quantity": "12",
+              "unit_price": "26.29",
+              "amount": "315.48"
+            },
+            {
+              "description": "Desk lamp",
+              "quantity": "1",
+              "unit_price": "220.18",
+              "amount": "220.18"
+            },
+            {
+              "description": "Label roll",
+              "quantity": "4",
+              "unit_price": "98.32",
+              "amount": "393.28"
+            },
+            {
+              "description": "Cable organizer",
+              "quantity": "4",
+              "unit_price": "79.78",
+              "amount": "159.56"
+            },
+            {
+              "description": "Storage bin",
+              "quantity": "14",
+              "unit_price": "36.59",
+              "amount": "512.26"
+            },
+            {
+              "description": "Clipboard",
+              "quantity": "7",
+              "unit_price": "94.58",
+              "amount": "662.06"
+            }
+          ],
+          "type": "wrong_value"
+        },
+        "subtotal": {
+          "expected": "2927.82",
+          "extracted": "2927.68",
+          "type": "wrong_value"
+        }
+      },
+      "audit_id": 3
+    },
+    {
+      "fixture": "invoice-004-de-layout-4",
+      "fault_type": null,
+      "seconds": 14.88645379099762,
+      "ocr_used": true,
+      "route": "needs_review",
+      "reasons": [
+        "missing_required_field:invoice_number",
+        "missing_required_field:invoice_date",
+        "missing_required_field:po_number",
+        "total_mismatch",
+        "missing_po_number"
+      ],
+      "extraction_succeeded": true,
+      "mismatches": {
+        "invoice_number": {
+          "expected": "INV-0004",
+          "extracted": null,
+          "type": "missing"
+        },
+        "invoice_date": {
+          "expected": "2025-06-16",
+          "extracted": null,
+          "type": "missing"
+        },
+        "line_items": {
+          "expected": [
+            {
+              "description": "Klebeband",
+              "quantity": "10",
+              "unit_price": "211.56",
+              "amount": "2115.60"
+            },
+            {
+              "description": "Versandkarton",
+              "quantity": "3",
+              "unit_price": "178.52",
+              "amount": "535.56"
+            },
+            {
+              "description": "Kabelhalter",
+              "quantity": "12",
+              "unit_price": "83.71",
+              "amount": "1004.52"
+            },
+            {
+              "description": "Klemmbrett",
+              "quantity": "3",
+              "unit_price": "154.97",
+              "amount": "464.91"
+            },
+            {
+              "description": "Aufbewahrungsbox",
+              "quantity": "7",
+              "unit_price": "91.95",
+              "amount": "643.65"
+            },
+            {
+              "description": "Etikettenrolle",
+              "quantity": "15",
+              "unit_price": "213.21",
+              "amount": "3198.15"
+            },
+            {
+              "description": "Ablagefach",
+              "quantity": "12",
+              "unit_price": "186.00",
+              "amount": "2232.00"
+            },
+            {
+              "description": "Schreibtischlampe",
+              "quantity": "4",
+              "unit_price": "227.83",
+              "amount": "911.32"
+            }
+          ],
+          "extracted": [
+            {
+              "description": "Klebeband",
+              "quantity": "10",
+              "unit_price": "211.56",
+              "amount": "2115.6"
+            },
+            {
+              "description": "Versandkarton",
+              "quantity": "3",
+              "unit_price": "178.52",
+              "amount": "535.56"
+            },
+            {
+              "description": "Kabeihalter",
+              "quantity": "12",
+              "unit_price": "83.71",
+              "amount": "1004.52"
+            },
+            {
+              "description": "Klemmbrett",
+              "quantity": "3",
+              "unit_price": "154.97",
+              "amount": "464.91"
+            },
+            {
+              "description": "Aufbewährungsbox",
+              "quantity": "7",
+              "unit_price": "91.95",
+              "amount": "643.65"
+            },
+            {
+              "description": "Etikettenrolie",
+              "quantity": "15",
+              "unit_price": "213.21",
+              "amount": "3198.156"
+            },
+            {
+              "description": "Ablagetach",
+              "quantity": "12",
+              "unit_price": "186",
+              "amount": "2232"
+            },
+            {
+              "description": "Schreibtischiampe",
+              "quantity": "4",
+              "unit_price": "227.83",
+              "amount": "911.32"
+            }
+          ],
+          "type": "wrong_value"
+        },
+        "subtotal": {
+          "expected": "11105.71",
+          "extracted": "11105.711",
+          "type": "wrong_value"
+        },
+        "total": {
+          "expected": "13215.79",
+          "extracted": "13215.78",
+          "type": "wrong_value"
+        },
+        "po_number": {
+          "expected": "PO-0004",
+          "extracted": null,
+          "type": "missing"
+        }
+      },
+      "audit_id": 4
+    },
+    {
+      "fixture": "invoice-005-de-layout-1",
+      "fault_type": null,
+      "seconds": 9.853891499980818,
+      "ocr_used": true,
+      "route": "needs_review",
+      "reasons": [
+        "vendor_mismatch"
+      ],
+      "extraction_succeeded": true,
+      "mismatches": {
+        "invoice_number": {
+          "expected": "INV-0005",
+          "extracted": "INV OOS",
+          "type": "wrong_value"
+        },
+        "line_items": {
+          "expected": [
+            {
+              "description": "Ablagefach",
+              "quantity": "13",
+              "unit_price": "106.86",
+              "amount": "1389.18"
+            },
+            {
+              "description": "Aufbewahrungsbox",
+              "quantity": "7",
+              "unit_price": "91.23",
+              "amount": "638.61"
+            },
+            {
+              "description": "Schreibtischlampe",
+              "quantity": "2",
+              "unit_price": "72.63",
+              "amount": "145.26"
+            }
+          ],
+          "extracted": [
+            {
+              "description": "Abtagetach",
+              "quantity": "13",
+              "unit_price": "106.86",
+              "amount": "1389.18"
+            },
+            {
+              "description": "Autbewahrungsbox",
+              "quantity": "7",
+              "unit_price": "9123",
+              "amount": "638.61"
+            },
+            {
+              "description": "Schreibtischtampe",
+              "quantity": "2",
+              "unit_price": "72.63",
+              "amount": "145.26"
+            }
+          ],
+          "type": "wrong_value"
+        },
+        "po_number": {
+          "expected": "PO-0005",
+          "extracted": "PO-0004",
+          "type": "wrong_value"
+        }
+      },
+      "audit_id": 5
+    },
+    {
+      "fixture": "invoice-006-en-layout-2",
+      "fault_type": null,
+      "seconds": 14.598457624961156,
+      "ocr_used": true,
+      "route": "needs_review",
+      "reasons": [
+        "line_items_subtotal_mismatch",
+        "vendor_mismatch"
+      ],
+      "extraction_succeeded": true,
+      "mismatches": {
+        "vendor": {
+          "expected": "Demo Mcclain, Miller and Henderson",
+          "extracted": "Demo Mcciain, Miller and Henderson",
+          "type": "wrong_value"
+        },
+        "line_items": {
+          "expected": [
+            {
+              "description": "Packing tape",
+              "quantity": "5",
+              "unit_price": "49.25",
+              "amount": "246.25"
+            },
+            {
+              "description": "Shipping box",
+              "quantity": "4",
+              "unit_price": "247.61",
+              "amount": "990.44"
+            },
+            {
+              "description": "Clipboard",
+              "quantity": "9",
+              "unit_price": "180.11",
+              "amount": "1620.99"
+            },
+            {
+              "description": "Document tray",
+              "quantity": "5",
+              "unit_price": "248.28",
+              "amount": "1241.40"
+            },
+            {
+              "description": "Label roll",
+              "quantity": "10",
+              "unit_price": "143.88",
+              "amount": "1438.80"
+            },
+            {
+              "description": "Cable organizer",
+              "quantity": "15",
+              "unit_price": "194.71",
+              "amount": "2920.65"
+            },
+            {
+              "description": "Storage bin",
+              "quantity": "7",
+              "unit_price": "122.11",
+              "amount": "854.77"
+            },
+            {
+              "description": "Desk lamp",
+              "quantity": "4",
+              "unit_price": "48.82",
+              "amount": "195.28"
+            }
+          ],
+          "extracted": [
+            {
+              "description": "24761",
+              "quantity": null,
+              "unit_price": null,
+              "amount": "180.11"
+            },
+            {
+              "description": "143.88",
+              "quantity": null,
+              "unit_price": null,
+              "amount": "143.88"
+            },
+            {
+              "description": "194.71",
+              "quantity": null,
+              "unit_price": null,
+              "amount": "194.71"
+            },
+            {
+              "description": "122.11",
+              "quantity": null,
+              "unit_price": null,
+              "amount": "122.11"
+            },
+            {
+              "description": "246 25",
+              "quantity": null,
+              "unit_price": null,
+              "amount": "990.44"
+            },
+            {
+              "description": "1,620.99",
+              "quantity": null,
+              "unit_price": null,
+              "amount": "1620.99"
+            },
+            {
+              "description": "1,241.40",
+              "quantity": null,
+              "unit_price": null,
+              "amount": "1241.4"
+            },
+            {
+              "description": "1,438.60",
+              "quantity": null,
+              "unit_price": null,
+              "amount": "1438.6"
+            },
+            {
+              "description": "2.920.65",
+              "quantity": null,
+              "unit_price": null,
+              "amount": "2920.65"
+            },
+            {
+              "description": "854.77",
+              "quantity": null,
+              "unit_price": null,
+              "amount": "854.77"
+            },
+            {
+              "description": "195.28",
+              "quantity": null,
+              "unit_price": null,
+              "amount": "195.28"
+            }
+          ],
+          "type": "wrong_value"
+        }
+      },
+      "audit_id": 6
+    },
+    {
+      "fixture": "invoice-007-de-layout-3",
+      "fault_type": null,
+      "seconds": 6.590248666005209,
+      "ocr_used": true,
+      "route": "needs_review",
+      "reasons": [
+        "missing_required_field:vendor",
+        "missing_required_field:subtotal",
+        "missing_required_field:tax",
+        "missing_required_field:total",
+        "missing_vendor",
+        "missing_total"
+      ],
+      "extraction_succeeded": true,
+      "mismatches": {
+        "vendor": {
+          "expected": "Demo Dobes",
+          "extracted": null,
+          "type": "missing"
+        },
+        "line_items": {
+          "expected": [
+            {
+              "description": "Versandkarton",
+              "quantity": "3",
+              "unit_price": "226.48",
+              "amount": "679.44"
+            },
+            {
+              "description": "Aufbewahrungsbox",
+              "quantity": "7",
+              "unit_price": "198.93",
+              "amount": "1392.51"
+            },
+            {
+              "description": "Schreibtischlampe",
+              "quantity": "2",
+              "unit_price": "129.58",
+              "amount": "259.16"
+            },
+            {
+              "description": "Klebeband",
+              "quantity": "7",
+              "unit_price": "198.76",
+              "amount": "1391.32"
+            },
+            {
+              "description": "Klemmbrett",
+              "quantity": "8",
+              "unit_price": "176.88",
+              "amount": "1415.04"
+            },
+            {
+              "description": "Kabelhalter",
+              "quantity": "5",
+              "unit_price": "184.78",
+              "amount": "923.90"
+            }
+          ],
+          "extracted": [
+            {
+              "description": null,
+              "quantity": null,
+              "unit_price": null,
+              "amount": "198.76"
+            }
+          ],
+          "type": "missing"
+        },
+        "subtotal": {
+          "expected": "6061.37",
+          "extracted": null,
+          "type": "missing"
+        },
+        "tax": {
+          "expected": "1151.66",
+          "extracted": null,
+          "type": "missing"
+        },
+        "total": {
+          "expected": "7213.03",
+          "extracted": null,
+          "type": "missing"
+        }
+      },
+      "audit_id": 7
+    },
+    {
+      "fixture": "invoice-008-en-layout-4",
+      "fault_type": null,
+      "seconds": 15.116050999960862,
+      "ocr_used": true,
+      "route": "needs_review",
+      "reasons": [
+        "missing_required_field:invoice_number",
+        "missing_required_field:invoice_date",
+        "line_items_subtotal_mismatch",
+        "unknown_po"
+      ],
+      "extraction_succeeded": true,
+      "mismatches": {
+        "invoice_number": {
+          "expected": "INV-0008",
+          "extracted": null,
+          "type": "missing"
+        },
+        "invoice_date": {
+          "expected": "2025-09-17",
+          "extracted": null,
+          "type": "missing"
+        },
+        "line_items": {
+          "expected": [
+            {
+              "description": "Shipping box",
+              "quantity": "3",
+              "unit_price": "152.17",
+              "amount": "456.51"
+            },
+            {
+              "description": "Packing tape",
+              "quantity": "1",
+              "unit_price": "240.11",
+              "amount": "240.11"
+            },
+            {
+              "description": "Label roll",
+              "quantity": "15",
+              "unit_price": "239.32",
+              "amount": "3589.80"
+            },
+            {
+              "description": "Cable organizer",
+              "quantity": "5",
+              "unit_price": "167.53",
+              "amount": "837.65"
+            },
+            {
+              "description": "Storage bin",
+              "quantity": "13",
+              "unit_price": "62.04",
+              "amount": "806.52"
+            },
+            {
+              "description": "Desk lamp",
+              "quantity": "9",
+              "unit_price": "38.36",
+              "amount": "345.24"
+            },
+            {
+              "description": "Clipboard",
+              "quantity": "14",
+              "unit_price": "208.39",
+              "amount": "2917.46"
+            },
+            {
+              "description": "Document tray",
+              "quantity": "5",
+              "unit_price": "212.87",
+              "amount": "1064.35"
+            }
+          ],
+          "extracted": [
+            {
+              "description": "Shipping box",
+              "quantity": "3",
+              "unit_price": "152.17",
+              "amount": "456.51"
+            },
+            {
+              "description": "Packing tape",
+              "quantity": "1",
+              "unit_price": "240.11",
+              "amount": "240.11"
+            },
+            {
+              "description": "Labe! rofl",
+              "quantity": "15",
+              "unit_price": "239.32",
+              "amount": "3589.8"
+            },
+            {
+              "description": "Cable organizer",
+              "quantity": "5",
+              "unit_price": "167.53",
+              "amount": "837.65"
+            },
+            {
+              "description": "Storage bin",
+              "quantity": "13",
+              "unit_price": "62.04",
+              "amount": "806.52"
+            },
+            {
+              "description": "Desk iamp",
+              "quantity": "9",
+              "unit_price": "38.36",
+              "amount": "345.24"
+            },
+            {
+              "description": "Clipboard",
+              "quantity": "14",
+              "unit_price": "208.39",
+              "amount": "2917.48"
+            },
+            {
+              "description": "Document tray",
+              "quantity": "5",
+              "unit_price": "212.87",
+              "amount": "1064.365"
+            }
+          ],
+          "type": "wrong_value"
+        },
+        "po_number": {
+          "expected": "PO-0008",
+          "extracted": "POO",
+          "type": "wrong_value"
+        }
+      },
+      "audit_id": 8
+    },
+    {
+      "fixture": "invoice-009-en-layout-1",
+      "fault_type": null,
+      "seconds": 12.866465125000104,
+      "ocr_used": true,
+      "route": "auto_approved",
+      "reasons": [],
+      "extraction_succeeded": true,
+      "mismatches": {
+        "invoice_number": {
+          "expected": "INV-0009",
+          "extracted": "INW-O009",
+          "type": "wrong_value"
+        }
+      },
+      "audit_id": 9
+    },
+    {
+      "fixture": "invoice-010-de-layout-2",
+      "fault_type": null,
+      "seconds": 14.654571584018413,
+      "ocr_used": true,
+      "route": "needs_review",
+      "reasons": [
+        "missing_required_field:vendor",
+        "total_mismatch",
+        "missing_vendor"
+      ],
+      "extraction_succeeded": true,
+      "mismatches": {
+        "vendor": {
+          "expected": "Demo Weihmann",
+          "extracted": null,
+          "type": "missing"
+        },
+        "line_items": {
+          "expected": [
+            {
+              "description": "Kabelhalter",
+              "quantity": "4",
+              "unit_price": "180.21",
+              "amount": "720.84"
+            },
+            {
+              "description": "Versandkarton",
+              "quantity": "13",
+              "unit_price": "242.68",
+              "amount": "3154.84"
+            },
+            {
+              "description": "Klebeband",
+              "quantity": "12",
+              "unit_price": "69.41",
+              "amount": "832.92"
+            },
+            {
+              "description": "Ablagefach",
+              "quantity": "12",
+              "unit_price": "105.64",
+              "amount": "1267.68"
+            },
+            {
+              "description": "Aufbewahrungsbox",
+              "quantity": "7",
+              "unit_price": "223.59",
+              "amount": "1565.13"
+            },
+            {
+              "description": "Etikettenrolle",
+              "quantity": "11",
+              "unit_price": "125.86",
+              "amount": "1384.46"
+            },
+            {
+              "description": "Klemmbrett",
+              "quantity": "8",
+              "unit_price": "173.09",
+              "amount": "1384.72"
+            }
+          ],
+          "extracted": [
+            {
+              "description": "Kabethalter",
+              "quantity": "4",
+              "unit_price": "180.21",
+              "amount": "720.84"
+            },
+            {
+              "description": "Versandkarton",
+              "quantity": "13",
+              "unit_price": "242.68",
+              "amount": "3154.84"
+            },
+            {
+              "description": "Klebeband",
+              "quantity": "12",
+              "unit_price": "69.41",
+              "amount": "832.92"
+            },
+            {
+              "description": "Ablagelach",
+              "quantity": "12",
+              "unit_price": "105.64",
+              "amount": "1267.68"
+            },
+            {
+              "description": "Aufbewahrungsbox",
+              "quantity": null,
+              "unit_price": "223.59",
+              "amount": "1565.13"
+            },
+            {
+              "description": "Etikettenrolle",
+              "quantity": "11",
+              "unit_price": "125.86",
+              "amount": "1384.46"
+            },
+            {
+              "description": "Klemmbrett",
+              "quantity": "8",
+              "unit_price": "173.09",
+              "amount": "1384.72"
+            }
+          ],
+          "type": "missing"
+        },
+        "tax": {
+          "expected": "1959.01",
+          "extracted": "1958.01",
+          "type": "wrong_value"
+        }
+      },
+      "audit_id": 10
+    },
+    {
+      "fixture": "invoice-011-en-layout-3",
+      "fault_type": null,
+      "seconds": 8.045724749972578,
+      "ocr_used": true,
+      "route": "needs_review",
+      "reasons": [
+        "total_mismatch"
+      ],
+      "extraction_succeeded": true,
+      "mismatches": {
+        "invoice_number": {
+          "expected": "INV-0011",
+          "extracted": "INV-OOT1",
+          "type": "wrong_value"
+        },
+        "invoice_date": {
+          "expected": "2025-04-23",
+          "extracted": "2025-04-29",
+          "type": "wrong_value"
+        },
+        "total": {
+          "expected": "2899.94",
+          "extracted": "2699.94",
+          "type": "wrong_value"
+        }
+      },
+      "audit_id": 11
+    },
+    {
+      "fixture": "invoice-012-de-layout-4",
+      "fault_type": null,
+      "seconds": 9.262725458014756,
+      "ocr_used": true,
+      "route": "needs_review",
+      "reasons": [
+        "missing_required_field:subtotal",
+        "missing_required_field:tax",
+        "missing_required_field:total",
+        "unknown_po"
+      ],
+      "extraction_succeeded": true,
+      "mismatches": {
+        "invoice_number": {
+          "expected": "INV-0012",
+          "extracted": "HV-0012",
+          "type": "wrong_value"
+        },
+        "invoice_date": {
+          "expected": "2025-02-06",
+          "extracted": "2025-05-02",
+          "type": "wrong_value"
+        },
+        "line_items": {
+          "expected": [
+            {
+              "description": "Versandkarton",
+              "quantity": "1",
+              "unit_price": "78.51",
+              "amount": "78.51"
+            },
+            {
+              "description": "Klebeband",
+              "quantity": "2",
+              "unit_price": "13.79",
+              "amount": "27.58"
+            },
+            {
+              "description": "Aufbewahrungsbox",
+              "quantity": "14",
+              "unit_price": "111.77",
+              "amount": "1564.78"
+            }
+          ],
+          "extracted": [
+            {
+              "description": "Versandkanon",
+              "quantity": "1",
+              "unit_price": "78.51",
+              "amount": "78.51"
+            },
+            {
+              "description": "Klebeband",
+              "quantity": "2",
+              "unit_price": "13.79",
+              "amount": "27.58"
+            },
+            {
+              "description": "Aufbewahrungsbox",
+              "quantity": "14",
+              "unit_price": "111.77",
+              "amount": "1564.78"
+            }
+          ],
+          "type": "wrong_value"
+        },
+        "subtotal": {
+          "expected": "1670.87",
+          "extracted": null,
+          "type": "missing"
+        },
+        "tax": {
+          "expected": "317.47",
+          "extracted": null,
+          "type": "missing"
+        },
+        "total": {
+          "expected": "1988.34",
+          "extracted": null,
+          "type": "missing"
+        },
+        "po_number": {
+          "expected": "PO-0012",
+          "extracted": "PO-OO1l2",
+          "type": "wrong_value"
+        }
+      },
+      "audit_id": 12
+    },
+    {
+      "fixture": "invoice-013-de-layout-1",
+      "fault_type": null,
+      "seconds": 12.831728958000895,
+      "ocr_used": true,
+      "route": "auto_approved",
+      "reasons": [],
+      "extraction_succeeded": true,
+      "mismatches": {
+        "line_items": {
+          "expected": [
+            {
+              "description": "Ablagefach",
+              "quantity": "12",
+              "unit_price": "190.61",
+              "amount": "2287.32"
+            },
+            {
+              "description": "Kabelhalter",
+              "quantity": "10",
+              "unit_price": "158.38",
+              "amount": "1583.80"
+            },
+            {
+              "description": "Klebeband",
+              "quantity": "4",
+              "unit_price": "158.48",
+              "amount": "633.92"
+            },
+            {
+              "description": "Klemmbrett",
+              "quantity": "13",
+              "unit_price": "136.88",
+              "amount": "1779.44"
+            },
+            {
+              "description": "Versandkarton",
+              "quantity": "4",
+              "unit_price": "34.40",
+              "amount": "137.60"
+            },
+            {
+              "description": "Aufbewahrungsbox",
+              "quantity": "2",
+              "unit_price": "219.43",
+              "amount": "438.86"
+            },
+            {
+              "description": "Schreibtischlampe",
+              "quantity": "7",
+              "unit_price": "119.59",
+              "amount": "837.13"
+            }
+          ],
+          "extracted": [
+            {
+              "description": "Ablagetach",
+              "quantity": "12",
+              "unit_price": "190.61",
+              "amount": "2287.32"
+            },
+            {
+              "description": "Kabeihalter",
+              "quantity": "10",
+              "unit_price": "158.38",
+              "amount": "1583.8"
+            },
+            {
+              "description": "Klebeband",
+              "quantity": "4",
+              "unit_price": "158.48",
+              "amount": "633.92"
+            },
+            {
+              "description": "Klernmirett",
+              "quantity": "13",
+              "unit_price": "136.88",
+              "amount": "1779.44"
+            },
+            {
+              "description": "Versandkarion",
+              "quantity": "4",
+              "unit_price": "34.4",
+              "amount": "137.6"
+            },
+            {
+              "description": "Autbewahrungsbox",
+              "quantity": "2",
+              "unit_price": "219.43",
+              "amount": "438.86"
+            },
+            {
+              "description": "Schreibtischiampe",
+              "quantity": "7",
+              "unit_price": "119.59",
+              "amount": "837.13"
+            }
+          ],
+          "type": "wrong_value"
+        }
+      },
+      "audit_id": 13
+    },
+    {
+      "fixture": "invoice-014-en-layout-2",
+      "fault_type": null,
+      "seconds": 9.169022499991115,
+      "ocr_used": true,
+      "route": "needs_review",
+      "reasons": [
+        "missing_required_field:invoice_date",
+        "line_items_subtotal_mismatch"
+      ],
+      "extraction_succeeded": true,
+      "mismatches": {
+        "invoice_date": {
+          "expected": "2025-05-23",
+          "extracted": null,
+          "type": "missing"
+        },
+        "line_items": {
+          "expected": [
+            {
+              "description": "Clipboard",
+              "quantity": "7",
+              "unit_price": "242.12",
+              "amount": "1694.84"
+            },
+            {
+              "description": "Storage bin",
+              "quantity": "6",
+              "unit_price": "39.30",
+              "amount": "235.80"
+            },
+            {
+              "description": "Packing tape",
+              "quantity": "4",
+              "unit_price": "66.28",
+              "amount": "265.12"
+            },
+            {
+              "description": "Desk lamp",
+              "quantity": "4",
+              "unit_price": "179.23",
+              "amount": "716.92"
+            },
+            {
+              "description": "Label roll",
+              "quantity": "8",
+              "unit_price": "49.43",
+              "amount": "395.44"
+            },
+            {
+              "description": "Document tray",
+              "quantity": "7",
+              "unit_price": "63.62",
+              "amount": "445.34"
+            }
+          ],
+          "extracted": [
+            {
+              "description": "6",
+              "quantity": "6",
+              "unit_price": "39.3",
+              "amount": "235.8"
+            },
+            {
+              "description": "4",
+              "quantity": "4",
+              "unit_price": "66.28",
+              "amount": "265.12"
+            },
+            {
+              "description": "4",
+              "quantity": "4",
+              "unit_price": "179.23",
+              "amount": "716.92"
+            },
+            {
+              "description": "8",
+              "quantity": "8",
+              "unit_price": "49.43",
+              "amount": "395.44"
+            },
+            {
+              "description": "7",
+              "quantity": "7",
+              "unit_price": "63.62",
+              "amount": "445.34"
+            }
+          ],
+          "type": "missing"
+        }
+      },
+      "audit_id": 14
+    },
+    {
+      "fixture": "invoice-015-de-layout-3",
+      "fault_type": null,
+      "seconds": 13.17360804200871,
+      "ocr_used": true,
+      "route": "needs_review",
+      "reasons": [
+        "line_items_subtotal_mismatch",
+        "total_mismatch"
+      ],
+      "extraction_succeeded": true,
+      "mismatches": {
+        "line_items": {
+          "expected": [
+            {
+              "description": "Ablagefach",
+              "quantity": "11",
+              "unit_price": "180.63",
+              "amount": "1986.93"
+            },
+            {
+              "description": "Aufbewahrungsbox",
+              "quantity": "14",
+              "unit_price": "8.33",
+              "amount": "116.62"
+            },
+            {
+              "description": "Schreibtischlampe",
+              "quantity": "2",
+              "unit_price": "80.95",
+              "amount": "161.90"
+            },
+            {
+              "description": "Klemmbrett",
+              "quantity": "3",
+              "unit_price": "136.67",
+              "amount": "410.01"
+            },
+            {
+              "description": "Klebeband",
+              "quantity": "8",
+              "unit_price": "161.23",
+              "amount": "1289.84"
+            },
+            {
+              "description": "Etikettenrolle",
+              "quantity": "4",
+              "unit_price": "134.91",
+              "amount": "539.64"
+            }
+          ],
+          "extracted": [
+            {
+              "description": "Ablagetach",
+              "quantity": "11",
+              "unit_price": "180.63",
+              "amount": "1986.99"
+            },
+            {
+              "description": "Aulbewahrungsbox",
+              "quantity": "14",
+              "unit_price": "633.11662",
+              "amount": "116.62"
+            },
+            {
+              "description": "Schreibtischlampe",
+              "quantity": "2",
+              "unit_price": "80.95",
+              "amount": "161.9"
+            },
+            {
+              "description": "Klemmbrett",
+              "quantity": "3",
+              "unit_price": "136.67",
+              "amount": "410.01"
+            },
+            {
+              "description": "Klebeband",
+              "quantity": "8",
+              "unit_price": "161.23",
+              "amount": "1289.84"
+            },
+            {
+              "description": "Elikettenroile",
+              "quantity": "4",
+              "unit_price": "134.91",
+              "amount": "539.64"
+            }
+          ],
+          "type": "wrong_value"
+        },
+        "total": {
+          "expected": "5360.88",
+          "extracted": "5160.88",
+          "type": "wrong_value"
+        }
+      },
+      "audit_id": 15
+    },
+    {
+      "fixture": "invoice-016-en-layout-4",
+      "fault_type": null,
+      "seconds": 8.416326542035677,
+      "ocr_used": true,
+      "route": "needs_review",
+      "reasons": [
+        "missing_required_field:vendor",
+        "missing_required_field:invoice_number",
+        "missing_required_field:invoice_date",
+        "missing_required_field:po_number",
+        "line_items_subtotal_mismatch",
+        "missing_po_number"
+      ],
+      "extraction_succeeded": true,
+      "mismatches": {
+        "vendor": {
+          "expected": "Demo Henderson, Ramirez and Lewis",
+          "extracted": null,
+          "type": "missing"
+        },
+        "invoice_number": {
+          "expected": "INV-0016",
+          "extracted": null,
+          "type": "missing"
+        },
+        "invoice_date": {
+          "expected": "2025-12-05",
+          "extracted": null,
+          "type": "missing"
+        },
+        "line_items": {
+          "expected": [
+            {
+              "description": "Storage bin",
+              "quantity": "15",
+              "unit_price": "152.59",
+              "amount": "2288.85"
+            },
+            {
+              "description": "Desk lamp",
+              "quantity": "5",
+              "unit_price": "142.11",
+              "amount": "710.55"
+            },
+            {
+              "description": "Document tray",
+              "quantity": "12",
+              "unit_price": "242.87",
+              "amount": "2914.44"
+            },
+            {
+              "description": "Cable organizer",
+              "quantity": "13",
+              "unit_price": "185.61",
+              "amount": "2412.93"
+            }
+          ],
+          "extracted": [
+            {
+              "description": "Storage bin",
+              "quantity": "15",
+              "unit_price": "152.59",
+              "amount": "2288.85"
+            },
+            {
+              "description": "Desk lamp",
+              "quantity": "5",
+              "unit_price": "142.11",
+              "amount": "710.55"
+            },
+            {
+              "description": "Document tray",
+              "quantity": "12",
+              "unit_price": "242.87",
+              "amount": "2914.44"
+            },
+            {
+              "description": "Gable organizer",
+              "quantity": "13",
+              "unit_price": "185.61",
+              "amount": "2412.93"
+            }
+          ],
+          "type": "wrong_value"
+        },
+        "subtotal": {
+          "expected": "8326.77",
+          "extracted": "6326.77",
+          "type": "wrong_value"
+        },
+        "total": {
+          "expected": "8951.28",
+          "extracted": "6951.28",
+          "type": "wrong_value"
+        },
+        "po_number": {
+          "expected": "PO-0016",
+          "extracted": null,
+          "type": "missing"
+        }
+      },
+      "audit_id": 16
+    },
+    {
+      "fixture": "invoice-017-en-layout-1",
+      "fault_type": null,
+      "seconds": 12.226914791041054,
+      "ocr_used": true,
+      "route": "needs_review",
+      "reasons": [
+        "line_items_subtotal_mismatch"
+      ],
+      "extraction_succeeded": true,
+      "mismatches": {
+        "invoice_number": {
+          "expected": "INV-0017",
+          "extracted": "iNV-0017",
+          "type": "format_drift"
+        },
+        "line_items": {
+          "expected": [
+            {
+              "description": "Clipboard",
+              "quantity": "1",
+              "unit_price": "19.93",
+              "amount": "19.93"
+            },
+            {
+              "description": "Shipping box",
+              "quantity": "10",
+              "unit_price": "159.73",
+              "amount": "1597.30"
+            },
+            {
+              "description": "Storage bin",
+              "quantity": "9",
+              "unit_price": "177.53",
+              "amount": "1597.77"
+            },
+            {
+              "description": "Cable organizer",
+              "quantity": "3",
+              "unit_price": "22.13",
+              "amount": "66.39"
+            },
+            {
+              "description": "Packing tape",
+              "quantity": "9",
+              "unit_price": "29.75",
+              "amount": "267.75"
+            },
+            {
+              "description": "Desk lamp",
+              "quantity": "14",
+              "unit_price": "64.39",
+              "amount": "901.46"
+            },
+            {
+              "description": "Label roll",
+              "quantity": "2",
+              "unit_price": "198.48",
+              "amount": "396.96"
+            },
+            {
+              "description": "Document tray",
+              "quantity": "2",
+              "unit_price": "224.75",
+              "amount": "449.50"
+            }
+          ],
+          "extracted": [
+            {
+              "description": "1",
+              "quantity": "1",
+              "unit_price": "19.93",
+              "amount": "19.93"
+            },
+            {
+              "description": "Shipping box",
+              "quantity": "10",
+              "unit_price": "159.73",
+              "amount": "1597.3"
+            },
+            {
+              "description": "Storage bin",
+              "quantity": "9",
+              "unit_price": "177.53",
+              "amount": "1597.77"
+            },
+            {
+              "description": "Cable organizer",
+              "quantity": "3",
+              "unit_price": "22.13",
+              "amount": "66.99"
+            },
+            {
+              "description": "Packing tape",
+              "quantity": "9",
+              "unit_price": "29.75",
+              "amount": "267.75"
+            },
+            {
+              "description": "Desk lamp",
+              "quantity": "14",
+              "unit_price": "54.39",
+              "amount": "901.46"
+            },
+            {
+              "description": "Label roll",
+              "quantity": "2",
+              "unit_price": "198.48",
+              "amount": "396.96"
+            },
+            {
+              "description": "Document tray",
+              "quantity": "2",
+              "unit_price": "224.75",
+              "amount": "449.5"
+            }
+          ],
+          "type": "wrong_value"
+        }
+      },
+      "audit_id": 17
+    },
+    {
+      "fixture": "invoice-018-de-layout-2",
+      "fault_type": null,
+      "seconds": 8.054723625013139,
+      "ocr_used": true,
+      "route": "needs_review",
+      "reasons": [
+        "missing_required_field:vendor",
+        "missing_required_field:invoice_number",
+        "missing_required_field:invoice_date",
+        "missing_required_field:subtotal",
+        "missing_required_field:tax",
+        "missing_required_field:total",
+        "missing_required_field:po_number",
+        "missing_po_number"
+      ],
+      "extraction_succeeded": true,
+      "mismatches": {
+        "vendor": {
+          "expected": "Demo Heintze GmbH & Co. OHG",
+          "extracted": null,
+          "type": "missing"
+        },
+        "invoice_number": {
+          "expected": "INV-0018",
+          "extracted": null,
+          "type": "missing"
+        },
+        "invoice_date": {
+          "expected": "2025-05-03",
+          "extracted": null,
+          "type": "missing"
+        },
+        "line_items": {
+          "expected": [
+            {
+              "description": "Versandkarton",
+              "quantity": "2",
+              "unit_price": "140.87",
+              "amount": "281.74"
+            },
+            {
+              "description": "Etikettenrolle",
+              "quantity": "11",
+              "unit_price": "194.75",
+              "amount": "2142.25"
+            },
+            {
+              "description": "Klemmbrett",
+              "quantity": "10",
+              "unit_price": "174.80",
+              "amount": "1748.00"
+            },
+            {
+              "description": "Aufbewahrungsbox",
+              "quantity": "6",
+              "unit_price": "88.94",
+              "amount": "533.64"
+            },
+            {
+              "description": "Schreibtischlampe",
+              "quantity": "4",
+              "unit_price": "222.95",
+              "amount": "891.80"
+            },
+            {
+              "description": "Kabelhalter",
+              "quantity": "12",
+              "unit_price": "106.45",
+              "amount": "1277.40"
+            }
+          ],
+          "extracted": [
+            {
+              "description": null,
+              "quantity": null,
+              "unit_price": null,
+              "amount": "6874.83"
+            },
+            {
+              "description": null,
+              "quantity": null,
+              "unit_price": null,
+              "amount": "1306.22"
+            },
+            {
+              "description": null,
+              "quantity": null,
+              "unit_price": null,
+              "amount": "8181.05"
+            },
+            {
+              "description": null,
+              "quantity": null,
+              "unit_price": null,
+              "amount": "281.74"
+            },
+            {
+              "description": null,
+              "quantity": null,
+              "unit_price": null,
+              "amount": "2142.25"
+            }
+          ],
+          "type": "missing"
+        },
+        "subtotal": {
+          "expected": "6874.83",
+          "extracted": null,
+          "type": "missing"
+        },
+        "tax": {
+          "expected": "1306.22",
+          "extracted": null,
+          "type": "missing"
+        },
+        "total": {
+          "expected": "8181.05",
+          "extracted": null,
+          "type": "missing"
+        },
+        "po_number": {
+          "expected": "PO-0018",
+          "extracted": null,
+          "type": "missing"
+        }
+      },
+      "audit_id": 18
+    },
+    {
+      "fixture": "invoice-019-en-layout-3",
+      "fault_type": null,
+      "seconds": 9.391838791023474,
+      "ocr_used": true,
+      "route": "needs_review",
+      "reasons": [
+        "line_items_subtotal_mismatch"
+      ],
+      "extraction_succeeded": true,
+      "mismatches": {
+        "invoice_number": {
+          "expected": "INV-0019",
+          "extracted": "INV-0018",
+          "type": "wrong_value"
+        },
+        "line_items": {
+          "expected": [
+            {
+              "description": "Storage bin",
+              "quantity": "6",
+              "unit_price": "249.87",
+              "amount": "1499.22"
+            },
+            {
+              "description": "Shipping box",
+              "quantity": "15",
+              "unit_price": "27.27",
+              "amount": "409.05"
+            },
+            {
+              "description": "Packing tape",
+              "quantity": "1",
+              "unit_price": "153.67",
+              "amount": "153.67"
+            },
+            {
+              "description": "Cable organizer",
+              "quantity": "10",
+              "unit_price": "187.98",
+              "amount": "1879.80"
+            },
+            {
+              "description": "Document tray",
+              "quantity": "2",
+              "unit_price": "27.50",
+              "amount": "55.00"
+            }
+          ],
+          "extracted": [
+            {
+              "description": "Storage bin",
+              "quantity": "6",
+              "unit_price": "249.87",
+              "amount": "1499.22"
+            },
+            {
+              "description": "Shipping box",
+              "quantity": "15",
+              "unit_price": "2727",
+              "amount": "409.05"
+            },
+            {
+              "description": "Packing tape",
+              "quantity": "1",
+              "unit_price": "153.67",
+              "amount": "153.67"
+            },
+            {
+              "description": "Cable organizer",
+              "quantity": "10",
+              "unit_price": "187.58",
+              "amount": "1879.8"
+            },
+            {
+              "description": "Document tray",
+              "quantity": "2",
+              "unit_price": "27.5",
+              "amount": "5"
+            }
+          ],
+          "type": "wrong_value"
+        }
+      },
+      "audit_id": 19
+    },
+    {
+      "fixture": "invoice-020-de-layout-4",
+      "fault_type": null,
+      "seconds": 10.142438292037696,
+      "ocr_used": true,
+      "route": "needs_review",
+      "reasons": [
+        "missing_required_field:invoice_number",
+        "missing_required_field:invoice_date",
+        "missing_required_field:po_number",
+        "total_mismatch",
+        "missing_po_number"
+      ],
+      "extraction_succeeded": true,
+      "mismatches": {
+        "invoice_number": {
+          "expected": "INV-0020",
+          "extracted": null,
+          "type": "missing"
+        },
+        "invoice_date": {
+          "expected": "2025-12-27",
+          "extracted": null,
+          "type": "missing"
+        },
+        "line_items": {
+          "expected": [
+            {
+              "description": "Etikettenrolle",
+              "quantity": "15",
+              "unit_price": "83.54",
+              "amount": "1253.10"
+            },
+            {
+              "description": "Versandkarton",
+              "quantity": "6",
+              "unit_price": "96.88",
+              "amount": "581.28"
+            },
+            {
+              "description": "Kabelhalter",
+              "quantity": "3",
+              "unit_price": "147.08",
+              "amount": "441.24"
+            },
+            {
+              "description": "Schreibtischlampe",
+              "quantity": "14",
+              "unit_price": "181.50",
+              "amount": "2541.00"
+            }
+          ],
+          "extracted": [
+            {
+              "description": "Eiikettenrolle",
+              "quantity": "15",
+              "unit_price": "23.54",
+              "amount": "1253.1"
+            },
+            {
+              "description": "Versandkarton",
+              "quantity": "6",
+              "unit_price": "96.88",
+              "amount": "581.28"
+            },
+            {
+              "description": "Kabelhalter",
+              "quantity": "3",
+              "unit_price": "147.08",
+              "amount": "441.24"
+            },
+            {
+              "description": "Schreibtischlampe",
+              "quantity": "14",
+              "unit_price": "181.5",
+              "amount": "2541"
+            }
+          ],
+          "type": "wrong_value"
+        },
+        "tax": {
+          "expected": "915.16",
+          "extracted": "715.16",
+          "type": "wrong_value"
+        },
+        "po_number": {
+          "expected": "PO-0020",
+          "extracted": null,
+          "type": "missing"
+        }
+      },
+      "audit_id": 20
+    },
+    {
+      "fixture": "invoice-021-de-layout-1",
+      "fault_type": null,
+      "seconds": 11.659457458008546,
+      "ocr_used": true,
+      "route": "needs_review",
+      "reasons": [
+        "line_items_subtotal_mismatch"
+      ],
+      "extraction_succeeded": true,
+      "mismatches": {
+        "line_items": {
+          "expected": [
+            {
+              "description": "Schreibtischlampe",
+              "quantity": "15",
+              "unit_price": "47.50",
+              "amount": "712.50"
+            },
+            {
+              "description": "Klebeband",
+              "quantity": "5",
+              "unit_price": "41.32",
+              "amount": "206.60"
+            },
+            {
+              "description": "Etikettenrolle",
+              "quantity": "15",
+              "unit_price": "38.57",
+              "amount": "578.55"
+            },
+            {
+              "description": "Kabelhalter",
+              "quantity": "12",
+              "unit_price": "184.78",
+              "amount": "2217.36"
+            },
+            {
+              "description": "Klemmbrett",
+              "quantity": "3",
+              "unit_price": "92.74",
+              "amount": "278.22"
+            }
+          ],
+          "extracted": [
+            {
+              "description": "Schreibtischlampe",
+              "quantity": "15",
+              "unit_price": "47.5",
+              "amount": "712.5"
+            },
+            {
+              "description": "Klebeband",
+              "quantity": "5",
+              "unit_price": "41.32",
+              "amount": "206.6"
+            },
+            {
+              "description": "Etikettenrolie",
+              "quantity": "15",
+              "unit_price": "38.57",
+              "amount": "578.55"
+            },
+            {
+              "description": "Kabelhalter",
+              "quantity": "12",
+              "unit_price": "184.78",
+              "amount": "2217.38"
+            },
+            {
+              "description": "Klemmibrett",
+              "quantity": "3",
+              "unit_price": "92.74",
+              "amount": "278.22"
+            }
+          ],
+          "type": "wrong_value"
+        }
+      },
+      "audit_id": 21
+    },
+    {
+      "fixture": "invoice-022-en-layout-2",
+      "fault_type": null,
+      "seconds": 11.532950458000414,
+      "ocr_used": true,
+      "route": "needs_review",
+      "reasons": [
+        "missing_required_field:vendor",
+        "line_items_subtotal_mismatch",
+        "missing_vendor"
+      ],
+      "extraction_succeeded": true,
+      "mismatches": {
+        "vendor": {
+          "expected": "Demo Blair PLC",
+          "extracted": null,
+          "type": "missing"
+        },
+        "invoice_number": {
+          "expected": "INV-0022",
+          "extracted": "INV-0O022",
+          "type": "wrong_value"
+        },
+        "line_items": {
+          "expected": [
+            {
+              "description": "Document tray",
+              "quantity": "5",
+              "unit_price": "20.14",
+              "amount": "100.70"
+            },
+            {
+              "description": "Packing tape",
+              "quantity": "2",
+              "unit_price": "211.34",
+              "amount": "422.68"
+            },
+            {
+              "description": "Cable organizer",
+              "quantity": "7",
+              "unit_price": "94.16",
+              "amount": "659.12"
+            },
+            {
+              "description": "Shipping box",
+              "quantity": "1",
+              "unit_price": "4.66",
+              "amount": "4.66"
+            },
+            {
+              "description": "Storage bin",
+              "quantity": "6",
+              "unit_price": "46.36",
+              "amount": "278.16"
+            },
+            {
+              "description": "Clipboard",
+              "quantity": "11",
+              "unit_price": "89.33",
+              "amount": "982.63"
+            },
+            {
+              "description": "Label roll",
+              "quantity": "3",
+              "unit_price": "246.38",
+              "amount": "739.14"
+            }
+          ],
+          "extracted": [
+            {
+              "description": "Document tray",
+              "quantity": "5",
+              "unit_price": "20.14",
+              "amount": "100.7"
+            },
+            {
+              "description": "Packing tape",
+              "quantity": "2",
+              "unit_price": "21134",
+              "amount": "422.68"
+            },
+            {
+              "description": "Cable organizer",
+              "quantity": "7",
+              "unit_price": "94.16",
+              "amount": "659.12"
+            },
+            {
+              "description": "Shipping box",
+              "quantity": "1",
+              "unit_price": "4.66",
+              "amount": "4.66"
+            },
+            {
+              "description": "Storage bin",
+              "quantity": "6",
+              "unit_price": "46.36",
+              "amount": "278.16"
+            },
+            {
+              "description": "Clipboard",
+              "quantity": "1",
+              "unit_price": "89.33",
+              "amount": "982.63"
+            },
+            {
+              "description": "Label roll",
+              "quantity": "3",
+              "unit_price": "246.38",
+              "amount": "7239.14"
+            }
+          ],
+          "type": "wrong_value"
+        }
+      },
+      "audit_id": 22
+    },
+    {
+      "fixture": "invoice-023-de-layout-3",
+      "fault_type": null,
+      "seconds": 12.986494333017617,
+      "ocr_used": true,
+      "route": "needs_review",
+      "reasons": [
+        "missing_required_field:vendor",
+        "missing_required_field:line_items[6].amount",
+        "missing_vendor"
+      ],
+      "extraction_succeeded": true,
+      "mismatches": {
+        "vendor": {
+          "expected": "Demo Seip",
+          "extracted": null,
+          "type": "missing"
+        },
+        "invoice_number": {
+          "expected": "INV-0023",
+          "extracted": "INV-002Z3",
+          "type": "wrong_value"
+        },
+        "line_items": {
+          "expected": [
+            {
+              "description": "Aufbewahrungsbox",
+              "quantity": "9",
+              "unit_price": "15.30",
+              "amount": "137.70"
+            },
+            {
+              "description": "Etikettenrolle",
+              "quantity": "14",
+              "unit_price": "124.48",
+              "amount": "1742.72"
+            },
+            {
+              "description": "Schreibtischlampe",
+              "quantity": "10",
+              "unit_price": "184.55",
+              "amount": "1845.50"
+            },
+            {
+              "description": "Klebeband",
+              "quantity": "3",
+              "unit_price": "144.33",
+              "amount": "432.99"
+            },
+            {
+              "description": "Klemmbrett",
+              "quantity": "3",
+              "unit_price": "17.20",
+              "amount": "51.60"
+            },
+            {
+              "description": "Kabelhalter",
+              "quantity": "5",
+              "unit_price": "122.98",
+              "amount": "614.90"
+            },
+            {
+              "description": "Ablagefach",
+              "quantity": "15",
+              "unit_price": "16.57",
+              "amount": "248.55"
+            }
+          ],
+          "extracted": [
+            {
+              "description": "I tehsil a mn",
+              "quantity": "9",
+              "unit_price": "15.3",
+              "amount": "137.7"
+            },
+            {
+              "description": "Autbewahrungsbox",
+              "quantity": "14",
+              "unit_price": "124.48",
+              "amount": "1.74272"
+            },
+            {
+              "description": "Etiketrenrolie",
+              "quantity": "10",
+              "unit_price": "184.55",
+              "amount": "1.8455"
+            },
+            {
+              "description": null,
+              "quantity": "3",
+              "unit_price": "144.33",
+              "amount": "51.6"
+            },
+            {
+              "description": null,
+              "quantity": "3",
+              "unit_price": "1720",
+              "amount": "614.9"
+            },
+            {
+              "description": null,
+              "quantity": "5",
+              "unit_price": "122.98",
+              "amount": "248.55"
+            },
+            {
+              "description": null,
+              "quantity": "15",
+              "unit_price": "16.57",
+              "amount": null
+            }
+          ],
+          "type": "missing"
+        }
+      },
+      "audit_id": 23
+    },
+    {
+      "fixture": "invoice-024-en-layout-4",
+      "fault_type": null,
+      "seconds": 10.766761582985055,
+      "ocr_used": true,
+      "route": "needs_review",
+      "reasons": [
+        "missing_required_field:invoice_number",
+        "missing_required_field:invoice_date",
+        "missing_required_field:po_number",
+        "line_items_subtotal_mismatch",
+        "missing_po_number"
+      ],
+      "extraction_succeeded": true,
+      "mismatches": {
+        "invoice_number": {
+          "expected": "INV-0024",
+          "extracted": null,
+          "type": "missing"
+        },
+        "invoice_date": {
+          "expected": "2025-03-25",
+          "extracted": null,
+          "type": "missing"
+        },
+        "line_items": {
+          "expected": [
+            {
+              "description": "Document tray",
+              "quantity": "13",
+              "unit_price": "186.96",
+              "amount": "2430.48"
+            },
+            {
+              "description": "Packing tape",
+              "quantity": "15",
+              "unit_price": "136.66",
+              "amount": "2049.90"
+            },
+            {
+              "description": "Desk lamp",
+              "quantity": "10",
+              "unit_price": "249.08",
+              "amount": "2490.80"
+            },
+            {
+              "description": "Cable organizer",
+              "quantity": "3",
+              "unit_price": "81.07",
+              "amount": "243.21"
+            }
+          ],
+          "extracted": [
+            {
+              "description": "Document tray",
+              "quantity": "13",
+              "unit_price": "186.96",
+              "amount": "2430.48"
+            },
+            {
+              "description": "Packing tape",
+              "quantity": "15",
+              "unit_price": "136.66",
+              "amount": "2099.9"
+            },
+            {
+              "description": "Desk lamp",
+              "quantity": "10",
+              "unit_price": "249.08",
+              "amount": "2490.8"
+            },
+            {
+              "description": "Cable organizer",
+              "quantity": "3",
+              "unit_price": "81.07",
+              "amount": "243.21"
+            }
+          ],
+          "type": "wrong_value"
+        },
+        "po_number": {
+          "expected": "PO-0024",
+          "extracted": null,
+          "type": "missing"
+        }
+      },
+      "audit_id": 24
+    },
+    {
+      "fixture": "invoice-025-en-layout-1",
+      "fault_type": null,
+      "seconds": 10.467830209003296,
+      "ocr_used": true,
+      "route": "needs_review",
+      "reasons": [
+        "total_mismatch",
+        "vendor_mismatch"
+      ],
+      "extraction_succeeded": true,
+      "mismatches": {
+        "vendor": {
+          "expected": "Demo Arnold Ltd",
+          "extracted": "Demo Arnold Lid",
+          "type": "wrong_value"
+        },
+        "invoice_number": {
+          "expected": "INV-0025",
+          "extracted": "INV-OO25",
+          "type": "wrong_value"
+        },
+        "total": {
+          "expected": "9913.68",
+          "extracted": "9913.66",
+          "type": "wrong_value"
+        }
+      },
+      "audit_id": 25
+    },
+    {
+      "fixture": "invoice-026-de-layout-2",
+      "fault_type": null,
+      "seconds": 10.497390416974667,
+      "ocr_used": true,
+      "route": "needs_review",
+      "reasons": [
+        "missing_required_field:vendor",
+        "missing_required_field:invoice_date",
+        "line_items_subtotal_mismatch",
+        "missing_vendor"
+      ],
+      "extraction_succeeded": true,
+      "mismatches": {
+        "vendor": {
+          "expected": "Demo Ritter",
+          "extracted": null,
+          "type": "missing"
+        },
+        "invoice_number": {
+          "expected": "INV-0026",
+          "extracted": "PO-0026",
+          "type": "wrong_value"
+        },
+        "invoice_date": {
+          "expected": "2025-04-25",
+          "extracted": null,
+          "type": "missing"
+        },
+        "line_items": {
+          "expected": [
+            {
+              "description": "Versandkarton",
+              "quantity": "4",
+              "unit_price": "68.89",
+              "amount": "275.56"
+            },
+            {
+              "description": "Ablagefach",
+              "quantity": "14",
+              "unit_price": "154.33",
+              "amount": "2160.62"
+            },
+            {
+              "description": "Schreibtischlampe",
+              "quantity": "6",
+              "unit_price": "103.50",
+              "amount": "621.00"
+            },
+            {
+              "description": "Aufbewahrungsbox",
+              "quantity": "14",
+              "unit_price": "78.07",
+              "amount": "1092.98"
+            }
+          ],
+          "extracted": [
+            {
+              "description": "Versandkarton",
+              "quantity": "4",
+              "unit_price": "68.89",
+              "amount": "275.56"
+            },
+            {
+              "description": "Ablagefach",
+              "quantity": "14",
+              "unit_price": "154.39",
+              "amount": "2160.62"
+            },
+            {
+              "description": "Schreibtischlampe",
+              "quantity": "6",
+              "unit_price": "103.5",
+              "amount": "621"
+            },
+            {
+              "description": "Aufbewahrungsbox",
+              "quantity": "14",
+              "unit_price": "78.07",
+              "amount": "1092.936"
+            }
+          ],
+          "type": "wrong_value"
+        }
+      },
+      "audit_id": 26
+    },
+    {
+      "fixture": "invoice-027-en-layout-3",
+      "fault_type": null,
+      "seconds": 9.52297329105204,
+      "ocr_used": true,
+      "route": "needs_review",
+      "reasons": [
+        "missing_required_field:line_items[0].amount"
+      ],
+      "extraction_succeeded": true,
+      "mismatches": {
+        "invoice_number": {
+          "expected": "INV-0027",
+          "extracted": "INV-OO27",
+          "type": "wrong_value"
+        },
+        "line_items": {
+          "expected": [
+            {
+              "description": "Document tray",
+              "quantity": "5",
+              "unit_price": "26.24",
+              "amount": "131.20"
+            },
+            {
+              "description": "Clipboard",
+              "quantity": "13",
+              "unit_price": "94.96",
+              "amount": "1234.48"
+            },
+            {
+              "description": "Cable organizer",
+              "quantity": "6",
+              "unit_price": "213.70",
+              "amount": "1282.20"
+            }
+          ],
+          "extracted": [
+            {
+              "description": "F222 eee",
+              "quantity": null,
+              "unit_price": null,
+              "amount": null
+            },
+            {
+              "description": "Document tray",
+              "quantity": "5",
+              "unit_price": "26.24",
+              "amount": "131.2"
+            },
+            {
+              "description": "Clipboard",
+              "quantity": "13",
+              "unit_price": "94.96",
+              "amount": "1234.48"
+            },
+            {
+              "description": "Cable organizer",
+              "quantity": "6",
+              "unit_price": "213.7",
+              "amount": "1282.2"
+            }
+          ],
+          "type": "wrong_value"
+        }
+      },
+      "audit_id": 27
+    },
+    {
+      "fixture": "invoice-028-de-layout-4",
+      "fault_type": null,
+      "seconds": 11.785662291978952,
+      "ocr_used": true,
+      "route": "needs_review",
+      "reasons": [
+        "missing_required_field:invoice_number",
+        "missing_required_field:invoice_date",
+        "missing_required_field:po_number",
+        "missing_po_number"
+      ],
+      "extraction_succeeded": true,
+      "mismatches": {
+        "invoice_number": {
+          "expected": "INV-0028",
+          "extracted": null,
+          "type": "missing"
+        },
+        "invoice_date": {
+          "expected": "2025-07-17",
+          "extracted": null,
+          "type": "missing"
+        },
+        "line_items": {
+          "expected": [
+            {
+              "description": "Klebeband",
+              "quantity": "5",
+              "unit_price": "16.03",
+              "amount": "80.15"
+            },
+            {
+              "description": "Schreibtischlampe",
+              "quantity": "2",
+              "unit_price": "198.98",
+              "amount": "397.96"
+            },
+            {
+              "description": "Aufbewahrungsbox",
+              "quantity": "7",
+              "unit_price": "116.77",
+              "amount": "817.39"
+            },
+            {
+              "description": "Kabelhalter",
+              "quantity": "12",
+              "unit_price": "106.28",
+              "amount": "1275.36"
+            },
+            {
+              "description": "Versandkarton",
+              "quantity": "7",
+              "unit_price": "202.14",
+              "amount": "1414.98"
+            },
+            {
+              "description": "Etikettenrolle",
+              "quantity": "9",
+              "unit_price": "41.39",
+              "amount": "372.51"
+            }
+          ],
+          "extracted": [
+            {
+              "description": "Klebeband",
+              "quantity": "5",
+              "unit_price": "16.03",
+              "amount": "80.15"
+            },
+            {
+              "description": "Schreibtischlampe",
+              "quantity": "2",
+              "unit_price": "198.98",
+              "amount": "397.96"
+            },
+            {
+              "description": "Aufbewahrungsbos",
+              "quantity": "7",
+              "unit_price": "116.77",
+              "amount": "817.39"
+            },
+            {
+              "description": "Kabelhalter",
+              "quantity": "12",
+              "unit_price": "106.28",
+              "amount": "1275.36"
+            },
+            {
+              "description": "Versandkarton",
+              "quantity": "7",
+              "unit_price": "202.14",
+              "amount": "1414.98"
+            },
+            {
+              "description": "Etikettenrolle",
+              "quantity": "9",
+              "unit_price": "41.39",
+              "amount": "372.51"
+            }
+          ],
+          "type": "wrong_value"
+        },
+        "po_number": {
+          "expected": "PO-0028",
+          "extracted": null,
+          "type": "missing"
+        }
+      },
+      "audit_id": 28
+    },
+    {
+      "fixture": "invoice-029-de-layout-1",
+      "fault_type": null,
+      "seconds": 13.697504832991399,
+      "ocr_used": true,
+      "route": "needs_review",
+      "reasons": [
+        "line_items_subtotal_mismatch"
+      ],
+      "extraction_succeeded": true,
+      "mismatches": {
+        "line_items": {
+          "expected": [
+            {
+              "description": "Ablagefach",
+              "quantity": "6",
+              "unit_price": "144.82",
+              "amount": "868.92"
+            },
+            {
+              "description": "Kabelhalter",
+              "quantity": "2",
+              "unit_price": "221.15",
+              "amount": "442.30"
+            },
+            {
+              "description": "Schreibtischlampe",
+              "quantity": "15",
+              "unit_price": "111.69",
+              "amount": "1675.35"
+            },
+            {
+              "description": "Klemmbrett",
+              "quantity": "10",
+              "unit_price": "106.36",
+              "amount": "1063.60"
+            },
+            {
+              "description": "Klebeband",
+              "quantity": "11",
+              "unit_price": "44.33",
+              "amount": "487.63"
+            },
+            {
+              "description": "Aufbewahrungsbox",
+              "quantity": "12",
+              "unit_price": "101.90",
+              "amount": "1222.80"
+            },
+            {
+              "description": "Etikettenrolle",
+              "quantity": "9",
+              "unit_price": "104.84",
+              "amount": "943.56"
+            }
+          ],
+          "extracted": [
+            {
+              "description": "Ablagetach",
+              "quantity": "6",
+              "unit_price": "144.82",
+              "amount": "868.92"
+            },
+            {
+              "description": "Kabeihalter",
+              "quantity": "2",
+              "unit_price": "221.15",
+              "amount": "442.3"
+            },
+            {
+              "description": "Schreibtischlampe",
+              "quantity": "15",
+              "unit_price": "111.69",
+              "amount": "1575.35"
+            },
+            {
+              "description": "Klemmbreft",
+              "quantity": "0",
+              "unit_price": "106.36",
+              "amount": "1063.6"
+            },
+            {
+              "description": "Klebeband",
+              "quantity": "11",
+              "unit_price": "44.33",
+              "amount": "487.63"
+            },
+            {
+              "description": "Aulbewahrungsbox",
+              "quantity": "12",
+              "unit_price": "101.9",
+              "amount": "1222.86"
+            },
+            {
+              "description": "Etikeftenrolle",
+              "quantity": "9",
+              "unit_price": "104.84",
+              "amount": "943.56"
+            }
+          ],
+          "type": "wrong_value"
+        }
+      },
+      "audit_id": 29
+    },
+    {
+      "fixture": "invoice-030-en-layout-2",
+      "fault_type": null,
+      "seconds": 10.484988458978478,
+      "ocr_used": true,
+      "route": "needs_review",
+      "reasons": [
+        "missing_required_field:invoice_number"
+      ],
+      "extraction_succeeded": true,
+      "mismatches": {
+        "invoice_number": {
+          "expected": "INV-0030",
+          "extracted": null,
+          "type": "missing"
+        }
+      },
+      "audit_id": 30
+    },
+    {
+      "fixture": "invoice-031-de-layout-3",
+      "fault_type": null,
+      "seconds": 12.746134040993638,
+      "ocr_used": true,
+      "route": "needs_review",
+      "reasons": [
+        "vendor_mismatch"
+      ],
+      "extraction_succeeded": true,
+      "mismatches": {
+        "vendor": {
+          "expected": "Demo Thanel GmbH & Co. KG",
+          "extracted": "Demo Thane! GmbH & Co. KG",
+          "type": "wrong_value"
+        },
+        "line_items": {
+          "expected": [
+            {
+              "description": "Ablagefach",
+              "quantity": "8",
+              "unit_price": "148.26",
+              "amount": "1186.08"
+            },
+            {
+              "description": "Klemmbrett",
+              "quantity": "8",
+              "unit_price": "224.88",
+              "amount": "1799.04"
+            },
+            {
+              "description": "Etikettenrolle",
+              "quantity": "4",
+              "unit_price": "171.00",
+              "amount": "684.00"
+            },
+            {
+              "description": "Klebeband",
+              "quantity": "8",
+              "unit_price": "244.65",
+              "amount": "1957.20"
+            },
+            {
+              "description": "Kabelhalter",
+              "quantity": "3",
+              "unit_price": "219.39",
+              "amount": "658.17"
+            }
+          ],
+          "extracted": [
+            {
+              "description": "Ablagefach",
+              "quantity": "8",
+              "unit_price": "148.26",
+              "amount": "1186.08"
+            },
+            {
+              "description": "Klemmbrett",
+              "quantity": "8",
+              "unit_price": "224.88",
+              "amount": "1799.04"
+            },
+            {
+              "description": "Etikettenrolie",
+              "quantity": "4",
+              "unit_price": "171",
+              "amount": "684"
+            },
+            {
+              "description": "Kiebeband",
+              "quantity": "8",
+              "unit_price": "244.65",
+              "amount": "1957.2"
+            },
+            {
+              "description": "Kabeihalter",
+              "quantity": "3",
+              "unit_price": "219.39",
+              "amount": "658.17"
+            }
+          ],
+          "type": "wrong_value"
+        }
+      },
+      "audit_id": 31
+    },
+    {
+      "fixture": "invoice-032-en-layout-4",
+      "fault_type": null,
+      "seconds": 10.522042666969355,
+      "ocr_used": true,
+      "route": "needs_review",
+      "reasons": [
+        "missing_required_field:vendor",
+        "missing_required_field:invoice_number",
+        "missing_required_field:invoice_date",
+        "missing_required_field:po_number",
+        "line_items_subtotal_mismatch",
+        "missing_po_number"
+      ],
+      "extraction_succeeded": true,
+      "mismatches": {
+        "vendor": {
+          "expected": "Demo Galloway-Wyatt",
+          "extracted": null,
+          "type": "missing"
+        },
+        "invoice_number": {
+          "expected": "INV-0032",
+          "extracted": null,
+          "type": "missing"
+        },
+        "invoice_date": {
+          "expected": "2025-08-22",
+          "extracted": null,
+          "type": "missing"
+        },
+        "line_items": {
+          "expected": [
+            {
+              "description": "Packing tape",
+              "quantity": "13",
+              "unit_price": "68.75",
+              "amount": "893.75"
+            },
+            {
+              "description": "Desk lamp",
+              "quantity": "3",
+              "unit_price": "11.50",
+              "amount": "34.50"
+            },
+            {
+              "description": "Shipping box",
+              "quantity": "1",
+              "unit_price": "83.73",
+              "amount": "83.73"
+            },
+            {
+              "description": "Cable organizer",
+              "quantity": "8",
+              "unit_price": "203.80",
+              "amount": "1630.40"
+            },
+            {
+              "description": "Clipboard",
+              "quantity": "14",
+              "unit_price": "27.36",
+              "amount": "383.04"
+            }
+          ],
+          "extracted": [
+            {
+              "description": "Packing tape",
+              "quantity": "13",
+              "unit_price": "68.7",
+              "amount": "891.75"
+            },
+            {
+              "description": "Desk lamp",
+              "quantity": "1",
+              "unit_price": "11.5",
+              "amount": "34.5"
+            },
+            {
+              "description": "Stipping box",
+              "quantity": "1",
+              "unit_price": "83.73",
+              "amount": "83.73"
+            },
+            {
+              "description": "Cable organizer",
+              "quantity": "8",
+              "unit_price": "203.8",
+              "amount": "1630.4"
+            },
+            {
+              "description": "Clipboard",
+              "quantity": "14",
+              "unit_price": "27.36",
+              "amount": "383.04"
+            }
+          ],
+          "type": "wrong_value"
+        },
+        "po_number": {
+          "expected": "PO-0032",
+          "extracted": null,
+          "type": "missing"
+        }
+      },
+      "audit_id": 32
+    },
+    {
+      "fixture": "invoice-033-en-layout-1",
+      "fault_type": null,
+      "seconds": 10.987212834006641,
+      "ocr_used": true,
+      "route": "needs_review",
+      "reasons": [
+        "line_items_subtotal_mismatch"
+      ],
+      "extraction_succeeded": true,
+      "mismatches": {
+        "line_items": {
+          "expected": [
+            {
+              "description": "Document tray",
+              "quantity": "4",
+              "unit_price": "51.85",
+              "amount": "207.40"
+            },
+            {
+              "description": "Packing tape",
+              "quantity": "11",
+              "unit_price": "228.82",
+              "amount": "2517.02"
+            },
+            {
+              "description": "Storage bin",
+              "quantity": "1",
+              "unit_price": "249.57",
+              "amount": "249.57"
+            },
+            {
+              "description": "Clipboard",
+              "quantity": "14",
+              "unit_price": "38.42",
+              "amount": "537.88"
+            },
+            {
+              "description": "Label roll",
+              "quantity": "13",
+              "unit_price": "142.81",
+              "amount": "1856.53"
+            },
+            {
+              "description": "Shipping box",
+              "quantity": "4",
+              "unit_price": "61.13",
+              "amount": "244.52"
+            }
+          ],
+          "extracted": [
+            {
+              "description": "Document tray",
+              "quantity": "4",
+              "unit_price": "51.85",
+              "amount": "207.4"
+            },
+            {
+              "description": "Packing tape",
+              "quantity": "11",
+              "unit_price": "228.82",
+              "amount": "2517.02"
+            },
+            {
+              "description": "Storage bin",
+              "quantity": "1",
+              "unit_price": "249.57",
+              "amount": "249.57"
+            },
+            {
+              "description": "Clipboard",
+              "quantity": "14",
+              "unit_price": "38.42",
+              "amount": "537.88"
+            },
+            {
+              "description": "Labei roll",
+              "quantity": "13",
+              "unit_price": "142.81",
+              "amount": "1656.53"
+            },
+            {
+              "description": "Shipping box",
+              "quantity": "4",
+              "unit_price": "61.13",
+              "amount": "244.52"
+            }
+          ],
+          "type": "wrong_value"
+        }
+      },
+      "audit_id": 33
+    },
+    {
+      "fixture": "invoice-034-de-layout-2",
+      "fault_type": null,
+      "seconds": 13.975071291031782,
+      "ocr_used": true,
+      "route": "needs_review",
+      "reasons": [
+        "vendor_mismatch"
+      ],
+      "extraction_succeeded": true,
+      "mismatches": {
+        "vendor": {
+          "expected": "Demo Holsten Förster AG & Co. OHG",
+          "extracted": "Holsten Förster AG & Co. OHG",
+          "type": "wrong_value"
+        },
+        "line_items": {
+          "expected": [
+            {
+              "description": "Klemmbrett",
+              "quantity": "13",
+              "unit_price": "155.75",
+              "amount": "2024.75"
+            },
+            {
+              "description": "Schreibtischlampe",
+              "quantity": "11",
+              "unit_price": "177.54",
+              "amount": "1952.94"
+            },
+            {
+              "description": "Etikettenrolle",
+              "quantity": "9",
+              "unit_price": "198.61",
+              "amount": "1787.49"
+            },
+            {
+              "description": "Versandkarton",
+              "quantity": "6",
+              "unit_price": "148.52",
+              "amount": "891.12"
+            },
+            {
+              "description": "Aufbewahrungsbox",
+              "quantity": "10",
+              "unit_price": "239.19",
+              "amount": "2391.90"
+            },
+            {
+              "description": "Klebeband",
+              "quantity": "15",
+              "unit_price": "168.90",
+              "amount": "2533.50"
+            },
+            {
+              "description": "Ablagefach",
+              "quantity": "7",
+              "unit_price": "183.02",
+              "amount": "1281.14"
+            }
+          ],
+          "extracted": [
+            {
+              "description": "Klemmibrett",
+              "quantity": "13",
+              "unit_price": "155.75",
+              "amount": "2024.75"
+            },
+            {
+              "description": "Schreibtischiampe",
+              "quantity": "11",
+              "unit_price": "177.54",
+              "amount": "1952.94"
+            },
+            {
+              "description": "Etkettenrolle",
+              "quantity": "9",
+              "unit_price": "198.61",
+              "amount": "1787.49"
+            },
+            {
+              "description": "Versandkarton",
+              "quantity": "6",
+              "unit_price": "148.52",
+              "amount": "891.12"
+            },
+            {
+              "description": "Aulbewahrungsbox",
+              "quantity": "10",
+              "unit_price": "239.19",
+              "amount": "2391.9"
+            },
+            {
+              "description": "Klebeband",
+              "quantity": "15",
+              "unit_price": "168.9",
+              "amount": "2533.5"
+            },
+            {
+              "description": "Ablagetach",
+              "quantity": "7",
+              "unit_price": "183.02",
+              "amount": "1281.14"
+            }
+          ],
+          "type": "wrong_value"
+        }
+      },
+      "audit_id": 34
+    },
+    {
+      "fixture": "invoice-035-en-layout-3",
+      "fault_type": null,
+      "seconds": 9.121962792007253,
+      "ocr_used": true,
+      "route": "needs_review",
+      "reasons": [
+        "missing_required_field:invoice_number",
+        "missing_required_field:tax",
+        "line_items_subtotal_mismatch"
+      ],
+      "extraction_succeeded": true,
+      "mismatches": {
+        "invoice_number": {
+          "expected": "INV-0035",
+          "extracted": null,
+          "type": "missing"
+        },
+        "line_items": {
+          "expected": [
+            {
+              "description": "Clipboard",
+              "quantity": "14",
+              "unit_price": "212.44",
+              "amount": "2974.16"
+            },
+            {
+              "description": "Document tray",
+              "quantity": "5",
+              "unit_price": "174.31",
+              "amount": "871.55"
+            },
+            {
+              "description": "Cable organizer",
+              "quantity": "8",
+              "unit_price": "208.87",
+              "amount": "1670.96"
+            },
+            {
+              "description": "Shipping box",
+              "quantity": "4",
+              "unit_price": "93.48",
+              "amount": "373.92"
+            }
+          ],
+          "extracted": [
+            {
+              "description": "Clipboard",
+              "quantity": "14",
+              "unit_price": "212.44",
+              "amount": "2974.16"
+            },
+            {
+              "description": "Document tray",
+              "quantity": "5",
+              "unit_price": "174.31",
+              "amount": "871.55"
+            },
+            {
+              "description": "Cable organizer",
+              "quantity": "8",
+              "unit_price": "1.67",
+              "amount": "1336.8"
+            },
+            {
+              "description": "Shipping box",
+              "quantity": "4",
+              "unit_price": "373.92",
+              "amount": "1495.68"
+            }
+          ],
+          "type": "wrong_value"
+        },
+        "subtotal": {
+          "expected": "5890.59",
+          "extracted": "6332.38",
+          "type": "wrong_value"
+        },
+        "tax": {
+          "expected": "441.79",
+          "extracted": null,
+          "type": "missing"
+        }
+      },
+      "audit_id": 35
+    },
+    {
+      "fixture": "invoice-036-de-layout-4",
+      "fault_type": null,
+      "seconds": 8.7310020000441,
+      "ocr_used": true,
+      "route": "needs_review",
+      "reasons": [
+        "missing_required_field:invoice_number",
+        "missing_required_field:invoice_date",
+        "missing_required_field:po_number",
+        "line_items_subtotal_mismatch",
+        "total_mismatch",
+        "missing_po_number"
+      ],
+      "extraction_succeeded": true,
+      "mismatches": {
+        "invoice_number": {
+          "expected": "INV-0036",
+          "extracted": null,
+          "type": "missing"
+        },
+        "invoice_date": {
+          "expected": "2025-03-19",
+          "extracted": null,
+          "type": "missing"
+        },
+        "line_items": {
+          "expected": [
+            {
+              "description": "Etikettenrolle",
+              "quantity": "6",
+              "unit_price": "108.26",
+              "amount": "649.56"
+            },
+            {
+              "description": "Versandkarton",
+              "quantity": "15",
+              "unit_price": "180.49",
+              "amount": "2707.35"
+            },
+            {
+              "description": "Kabelhalter",
+              "quantity": "2",
+              "unit_price": "48.84",
+              "amount": "97.68"
+            }
+          ],
+          "extracted": [
+            {
+              "description": "Eikeftonrolis",
+              "quantity": "6",
+              "unit_price": "103.26",
+              "amount": "649.55"
+            },
+            {
+              "description": "Versandkarnon",
+              "quantity": "15",
+              "unit_price": "180.49",
+              "amount": "2.70735"
+            },
+            {
+              "description": "Kabelhalter",
+              "quantity": "2",
+              "unit_price": "48",
+              "amount": "97.68"
+            }
+          ],
+          "type": "wrong_value"
+        },
+        "subtotal": {
+          "expected": "3454.59",
+          "extracted": "454.59",
+          "type": "wrong_value"
+        },
+        "po_number": {
+          "expected": "PO-0036",
+          "extracted": null,
+          "type": "missing"
+        }
+      },
+      "audit_id": 36
+    },
+    {
+      "fixture": "invoice-037-de-layout-1",
+      "fault_type": null,
+      "seconds": 9.963530124980025,
+      "ocr_used": true,
+      "route": "needs_review",
+      "reasons": [
+        "line_items_subtotal_mismatch",
+        "total_mismatch",
+        "vendor_mismatch"
+      ],
+      "extraction_succeeded": true,
+      "mismatches": {
+        "vendor": {
+          "expected": "Demo Klemt GmbH",
+          "extracted": "Demo Kiemt GmbH",
+          "type": "wrong_value"
+        },
+        "subtotal": {
+          "expected": "2635.15",
+          "extracted": "3135.83",
+          "type": "wrong_value"
+        }
+      },
+      "audit_id": 37
+    },
+    {
+      "fixture": "invoice-038-en-layout-2",
+      "fault_type": null,
+      "seconds": 10.839112040994223,
+      "ocr_used": true,
+      "route": "auto_approved",
+      "reasons": [],
+      "extraction_succeeded": true,
+      "mismatches": {
+        "invoice_number": {
+          "expected": "INV-0038",
+          "extracted": "INY-O038",
+          "type": "wrong_value"
+        }
+      },
+      "audit_id": 38
+    },
+    {
+      "fixture": "invoice-039-de-layout-3",
+      "fault_type": null,
+      "seconds": 13.469097499968484,
+      "ocr_used": true,
+      "route": "needs_review",
+      "reasons": [
+        "missing_required_field:invoice_number",
+        "missing_required_field:po_number",
+        "line_items_subtotal_mismatch",
+        "total_mismatch",
+        "missing_po_number"
+      ],
+      "extraction_succeeded": true,
+      "mismatches": {
+        "invoice_number": {
+          "expected": "INV-0039",
+          "extracted": null,
+          "type": "missing"
+        },
+        "line_items": {
+          "expected": [
+            {
+              "description": "Ablagefach",
+              "quantity": "6",
+              "unit_price": "222.67",
+              "amount": "1336.02"
+            },
+            {
+              "description": "Kabelhalter",
+              "quantity": "11",
+              "unit_price": "135.98",
+              "amount": "1495.78"
+            },
+            {
+              "description": "Klemmbrett",
+              "quantity": "12",
+              "unit_price": "57.58",
+              "amount": "690.96"
+            },
+            {
+              "description": "Klebeband",
+              "quantity": "14",
+              "unit_price": "156.65",
+              "amount": "2193.10"
+            },
+            {
+              "description": "Schreibtischlampe",
+              "quantity": "15",
+              "unit_price": "45.32",
+              "amount": "679.80"
+            },
+            {
+              "description": "Versandkarton",
+              "quantity": "10",
+              "unit_price": "178.52",
+              "amount": "1785.20"
+            }
+          ],
+          "extracted": [
+            {
+              "description": "6",
+              "quantity": "6",
+              "unit_price": "222.67",
+              "amount": "1336.02"
+            },
+            {
+              "description": "11",
+              "quantity": "11",
+              "unit_price": "135.98",
+              "amount": "1495.78"
+            },
+            {
+              "description": "12",
+              "quantity": "12",
+              "unit_price": "575.8",
+              "amount": "6909.6"
+            },
+            {
+              "description": "14",
+              "quantity": "14",
+              "unit_price": "156.65",
+              "amount": "2193.1"
+            },
+            {
+              "description": "15",
+              "quantity": "15",
+              "unit_price": "45.32",
+              "amount": "679.8"
+            },
+            {
+              "description": "10",
+              "quantity": "10",
+              "unit_price": "178.52",
+              "amount": "1785.2"
+            }
+          ],
+          "type": "wrong_value"
+        },
+        "subtotal": {
+          "expected": "8180.86",
+          "extracted": "9.73522",
+          "type": "wrong_value"
+        },
+        "tax": {
+          "expected": "1554.36",
+          "extracted": "1.55436",
+          "type": "wrong_value"
+        },
+        "total": {
+          "expected": "9735.22",
+          "extracted": "8.18086",
+          "type": "wrong_value"
+        },
+        "po_number": {
+          "expected": "PO-0039",
+          "extracted": null,
+          "type": "missing"
+        }
+      },
+      "audit_id": 39
+    },
+    {
+      "fixture": "invoice-040-en-layout-4",
+      "fault_type": null,
+      "seconds": 11.513695834029932,
+      "ocr_used": true,
+      "route": "needs_review",
+      "reasons": [
+        "missing_required_field:line_items[3].amount",
+        "unknown_po"
+      ],
+      "extraction_succeeded": true,
+      "mismatches": {
+        "invoice_number": {
+          "expected": "INV-0040",
+          "extracted": "NvV-0040",
+          "type": "wrong_value"
+        },
+        "line_items": {
+          "expected": [
+            {
+              "description": "Desk lamp",
+              "quantity": "3",
+              "unit_price": "19.97",
+              "amount": "59.91"
+            },
+            {
+              "description": "Clipboard",
+              "quantity": "5",
+              "unit_price": "127.72",
+              "amount": "638.60"
+            },
+            {
+              "description": "Packing tape",
+              "quantity": "6",
+              "unit_price": "72.85",
+              "amount": "437.10"
+            },
+            {
+              "description": "Document tray",
+              "quantity": "8",
+              "unit_price": "110.60",
+              "amount": "884.80"
+            },
+            {
+              "description": "Shipping box",
+              "quantity": "6",
+              "unit_price": "127.73",
+              "amount": "766.38"
+            },
+            {
+              "description": "Label roll",
+              "quantity": "5",
+              "unit_price": "249.91",
+              "amount": "1249.55"
+            }
+          ],
+          "extracted": [
+            {
+              "description": "Desk lamp",
+              "quantity": "3",
+              "unit_price": "19.97",
+              "amount": "59.9"
+            },
+            {
+              "description": "Chipboard",
+              "quantity": "5",
+              "unit_price": "127.72",
+              "amount": "638.6"
+            },
+            {
+              "description": "Packing tape",
+              "quantity": "6",
+              "unit_price": "72.85",
+              "amount": "437.1"
+            },
+            {
+              "description": "Document tray",
+              "quantity": "8",
+              "unit_price": "110.6",
+              "amount": null
+            },
+            {
+              "description": "Shipping box",
+              "quantity": "6",
+              "unit_price": "127.73",
+              "amount": "766.38"
+            },
+            {
+              "description": "Labei roll",
+              "quantity": "5",
+              "unit_price": "249.91",
+              "amount": "1249.55"
+            }
+          ],
+          "type": "missing"
+        },
+        "po_number": {
+          "expected": "PO-0040",
+          "extracted": "D040",
+          "type": "wrong_value"
+        }
+      },
+      "audit_id": 40
+    },
+    {
+      "fixture": "invoice-041-en-layout-1",
+      "fault_type": null,
+      "seconds": 9.559012459008954,
+      "ocr_used": true,
+      "route": "needs_review",
+      "reasons": [
+        "missing_required_field:po_number",
+        "missing_po_number"
+      ],
+      "extraction_succeeded": true,
+      "mismatches": {
+        "invoice_number": {
+          "expected": "INV-0041",
+          "extracted": "INV-0D41",
+          "type": "wrong_value"
+        },
+        "line_items": {
+          "expected": [
+            {
+              "description": "Shipping box",
+              "quantity": "6",
+              "unit_price": "76.97",
+              "amount": "461.82"
+            },
+            {
+              "description": "Document tray",
+              "quantity": "11",
+              "unit_price": "25.98",
+              "amount": "285.78"
+            },
+            {
+              "description": "Desk lamp",
+              "quantity": "13",
+              "unit_price": "217.06",
+              "amount": "2821.78"
+            },
+            {
+              "description": "Label roll",
+              "quantity": "1",
+              "unit_price": "13.66",
+              "amount": "13.66"
+            },
+            {
+              "description": "Packing tape",
+              "quantity": "4",
+              "unit_price": "68.82",
+              "amount": "275.28"
+            }
+          ],
+          "extracted": [
+            {
+              "description": "Shipping box",
+              "quantity": "6",
+              "unit_price": "76.97",
+              "amount": "461.82"
+            },
+            {
+              "description": "Document tray",
+              "quantity": "11",
+              "unit_price": "25.98",
+              "amount": "285.78"
+            },
+            {
+              "description": "Desk lamp",
+              "quantity": "13",
+              "unit_price": "217.06",
+              "amount": "2821.78"
+            },
+            {
+              "description": "Label roll",
+              "quantity": "1",
+              "unit_price": "11.66",
+              "amount": "13.66"
+            },
+            {
+              "description": "Packing tape",
+              "quantity": "4",
+              "unit_price": "68.82",
+              "amount": "275.28"
+            }
+          ],
+          "type": "wrong_value"
+        },
+        "po_number": {
+          "expected": "PO-0041",
+          "extracted": null,
+          "type": "missing"
+        }
+      },
+      "audit_id": 41
+    },
+    {
+      "fixture": "invoice-042-de-layout-2",
+      "fault_type": null,
+      "seconds": 12.76106966700172,
+      "ocr_used": true,
+      "route": "needs_review",
+      "reasons": [
+        "missing_required_field:po_number",
+        "missing_po_number"
+      ],
+      "extraction_succeeded": true,
+      "mismatches": {
+        "line_items": {
+          "expected": [
+            {
+              "description": "Kabelhalter",
+              "quantity": "8",
+              "unit_price": "232.70",
+              "amount": "1861.60"
+            },
+            {
+              "description": "Versandkarton",
+              "quantity": "5",
+              "unit_price": "124.37",
+              "amount": "621.85"
+            },
+            {
+              "description": "Aufbewahrungsbox",
+              "quantity": "3",
+              "unit_price": "202.03",
+              "amount": "606.09"
+            },
+            {
+              "description": "Ablagefach",
+              "quantity": "10",
+              "unit_price": "248.58",
+              "amount": "2485.80"
+            },
+            {
+              "description": "Schreibtischlampe",
+              "quantity": "12",
+              "unit_price": "41.03",
+              "amount": "492.36"
+            },
+            {
+              "description": "Klemmbrett",
+              "quantity": "13",
+              "unit_price": "57.16",
+              "amount": "743.08"
+            },
+            {
+              "description": "Etikettenrolle",
+              "quantity": "5",
+              "unit_price": "38.92",
+              "amount": "194.60"
+            }
+          ],
+          "extracted": [
+            {
+              "description": "Kabelhaiter",
+              "quantity": "8",
+              "unit_price": "232.7",
+              "amount": "1861.6"
+            },
+            {
+              "description": "Versandkarton",
+              "quantity": "5",
+              "unit_price": "124.37",
+              "amount": "621.85"
+            },
+            {
+              "description": "Aufbewahrungsbox",
+              "quantity": "3",
+              "unit_price": "202.03",
+              "amount": "606.09"
+            },
+            {
+              "description": "Ablagetach",
+              "quantity": "10",
+              "unit_price": "248.58",
+              "amount": "2485.8"
+            },
+            {
+              "description": "Schreibtischlampe",
+              "quantity": "12",
+              "unit_price": "41.03",
+              "amount": "492.36"
+            },
+            {
+              "description": "Klemmibrett",
+              "quantity": "13",
+              "unit_price": "57.16",
+              "amount": "743.08"
+            },
+            {
+              "description": "Etiketterwolie",
+              "quantity": "5",
+              "unit_price": "38.92",
+              "amount": "194.6"
+            }
+          ],
+          "type": "wrong_value"
+        },
+        "po_number": {
+          "expected": "PO-0042",
+          "extracted": null,
+          "type": "missing"
+        }
+      },
+      "audit_id": 42
+    },
+    {
+      "fixture": "invoice-043-en-layout-3",
+      "fault_type": null,
+      "seconds": 7.509613125002943,
+      "ocr_used": true,
+      "route": "needs_review",
+      "reasons": [
+        "duplicate_invoice_number"
+      ],
+      "extraction_succeeded": true,
+      "mismatches": {
+        "invoice_number": {
+          "expected": "INV-0043",
+          "extracted": "INV-0042",
+          "type": "wrong_value"
+        },
+        "line_items": {
+          "expected": [
+            {
+              "description": "Label roll",
+              "quantity": "15",
+              "unit_price": "126.48",
+              "amount": "1897.20"
+            },
+            {
+              "description": "Clipboard",
+              "quantity": "7",
+              "unit_price": "237.79",
+              "amount": "1664.53"
+            },
+            {
+              "description": "Packing tape",
+              "quantity": "4",
+              "unit_price": "28.40",
+              "amount": "113.60"
+            }
+          ],
+          "extracted": [
+            {
+              "description": "Labe! roll",
+              "quantity": "15",
+              "unit_price": "126.48",
+              "amount": "1897.2"
+            },
+            {
+              "description": "Clipboard",
+              "quantity": "7",
+              "unit_price": "237.79",
+              "amount": "1664.53"
+            },
+            {
+              "description": "Packing tape",
+              "quantity": "4",
+              "unit_price": "28.4",
+              "amount": "113.6"
+            }
+          ],
+          "type": "wrong_value"
+        }
+      },
+      "audit_id": 43
+    },
+    {
+      "fixture": "invoice-044-de-layout-4",
+      "fault_type": null,
+      "seconds": 13.56190075003542,
+      "ocr_used": true,
+      "route": "needs_review",
+      "reasons": [
+        "missing_required_field:vendor",
+        "missing_required_field:invoice_date",
+        "line_items_subtotal_mismatch",
+        "missing_vendor"
+      ],
+      "extraction_succeeded": true,
+      "mismatches": {
+        "vendor": {
+          "expected": "Demo Ebert",
+          "extracted": null,
+          "type": "missing"
+        },
+        "invoice_number": {
+          "expected": "INV-0044",
+          "extracted": "PO-0044",
+          "type": "wrong_value"
+        },
+        "invoice_date": {
+          "expected": "2025-08-24",
+          "extracted": null,
+          "type": "missing"
+        },
+        "line_items": {
+          "expected": [
+            {
+              "description": "Ablagefach",
+              "quantity": "9",
+              "unit_price": "143.87",
+              "amount": "1294.83"
+            },
+            {
+              "description": "Schreibtischlampe",
+              "quantity": "11",
+              "unit_price": "124.92",
+              "amount": "1374.12"
+            },
+            {
+              "description": "Klebeband",
+              "quantity": "2",
+              "unit_price": "169.29",
+              "amount": "338.58"
+            },
+            {
+              "description": "Kabelhalter",
+              "quantity": "11",
+              "unit_price": "115.31",
+              "amount": "1268.41"
+            },
+            {
+              "description": "Aufbewahrungsbox",
+              "quantity": "1",
+              "unit_price": "141.14",
+              "amount": "141.14"
+            },
+            {
+              "description": "Etikettenrolle",
+              "quantity": "14",
+              "unit_price": "164.12",
+              "amount": "2297.68"
+            },
+            {
+              "description": "Klemmbrett",
+              "quantity": "2",
+              "unit_price": "145.55",
+              "amount": "291.10"
+            },
+            {
+              "description": "Versandkarton",
+              "quantity": "6",
+              "unit_price": "211.76",
+              "amount": "1270.56"
+            }
+          ],
+          "extracted": [
+            {
+              "description": "Ablagetach",
+              "quantity": "9",
+              "unit_price": "143.87",
+              "amount": "1294.89"
+            },
+            {
+              "description": "Schreibtischlampe",
+              "quantity": "1",
+              "unit_price": "124.92",
+              "amount": "1374.12"
+            },
+            {
+              "description": "Klebeband",
+              "quantity": "2",
+              "unit_price": "169.29",
+              "amount": "338.58"
+            },
+            {
+              "description": "Kabelhalter",
+              "quantity": "11",
+              "unit_price": "115.31",
+              "amount": "1268.41"
+            },
+            {
+              "description": "Aufbewahrungsbos",
+              "quantity": "1",
+              "unit_price": "141.14",
+              "amount": "141.14"
+            },
+            {
+              "description": "Etikeftenrolie",
+              "quantity": "14",
+              "unit_price": "164.12",
+              "amount": "2297.68"
+            },
+            {
+              "description": "Klemmbrett",
+              "quantity": "2",
+              "unit_price": "145.55",
+              "amount": "291.1"
+            },
+            {
+              "description": "Versandkarton",
+              "quantity": "6",
+              "unit_price": "211.76",
+              "amount": "1270.56"
+            }
+          ],
+          "type": "wrong_value"
+        }
+      },
+      "audit_id": 44
+    },
+    {
+      "fixture": "invoice-045-de-layout-1",
+      "fault_type": null,
+      "seconds": 13.642680582997855,
+      "ocr_used": true,
+      "route": "needs_review",
+      "reasons": [
+        "line_items_subtotal_mismatch",
+        "total_mismatch"
+      ],
+      "extraction_succeeded": true,
+      "mismatches": {
+        "line_items": {
+          "expected": [
+            {
+              "description": "Kabelhalter",
+              "quantity": "7",
+              "unit_price": "243.04",
+              "amount": "1701.28"
+            },
+            {
+              "description": "Ablagefach",
+              "quantity": "10",
+              "unit_price": "91.44",
+              "amount": "914.40"
+            },
+            {
+              "description": "Versandkarton",
+              "quantity": "6",
+              "unit_price": "83.94",
+              "amount": "503.64"
+            },
+            {
+              "description": "Etikettenrolle",
+              "quantity": "14",
+              "unit_price": "31.89",
+              "amount": "446.46"
+            },
+            {
+              "description": "Klemmbrett",
+              "quantity": "5",
+              "unit_price": "151.21",
+              "amount": "756.05"
+            },
+            {
+              "description": "Aufbewahrungsbox",
+              "quantity": "4",
+              "unit_price": "249.41",
+              "amount": "997.64"
+            },
+            {
+              "description": "Klebeband",
+              "quantity": "8",
+              "unit_price": "190.22",
+              "amount": "1521.76"
+            },
+            {
+              "description": "Schreibtischlampe",
+              "quantity": "10",
+              "unit_price": "222.45",
+              "amount": "2224.50"
+            }
+          ],
+          "extracted": [
+            {
+              "description": "Kabelhalter",
+              "quantity": "7",
+              "unit_price": "243.04",
+              "amount": "1701.28"
+            },
+            {
+              "description": "Ablagefach",
+              "quantity": "10",
+              "unit_price": "91.44",
+              "amount": "914.4"
+            },
+            {
+              "description": "Versandkarton",
+              "quantity": "6",
+              "unit_price": "83.94",
+              "amount": "503.64"
+            },
+            {
+              "description": "Etikettenrolle",
+              "quantity": "14",
+              "unit_price": "31.89",
+              "amount": "446.46"
+            },
+            {
+              "description": "Klemmbreti",
+              "quantity": "5",
+              "unit_price": "151.21",
+              "amount": "756.05"
+            },
+            {
+              "description": "Aufbewahrungsbox",
+              "quantity": "4",
+              "unit_price": "249.41",
+              "amount": "357.64"
+            },
+            {
+              "description": "Klebeband",
+              "quantity": "8",
+              "unit_price": "190.22",
+              "amount": "1521.76"
+            },
+            {
+              "description": "Schreibischiampe",
+              "quantity": "10",
+              "unit_price": "222.45",
+              "amount": "2224.5"
+            }
+          ],
+          "type": "wrong_value"
+        },
+        "tax": {
+          "expected": "1722.49",
+          "extracted": "1722.48",
+          "type": "wrong_value"
+        }
+      },
+      "audit_id": 45
+    },
+    {
+      "fixture": "invoice-046-en-layout-2",
+      "fault_type": null,
+      "seconds": 9.285103500005789,
+      "ocr_used": true,
+      "route": "needs_review",
+      "reasons": [
+        "unsupported_currency",
+        "vendor_mismatch",
+        "currency_mismatch"
+      ],
+      "extraction_succeeded": true,
+      "mismatches": {
+        "vendor": {
+          "expected": "Demo Perez Inc",
+          "extracted": "Demo Perez inc",
+          "type": "format_drift"
+        },
+        "invoice_number": {
+          "expected": "INV-0046",
+          "extracted": "INV-OO46",
+          "type": "wrong_value"
+        },
+        "currency": {
+          "expected": "USD",
+          "extracted": "USO",
+          "type": "wrong_value"
+        }
+      },
+      "audit_id": 46
+    },
+    {
+      "fixture": "invoice-047-de-layout-3",
+      "fault_type": null,
+      "seconds": 9.016563582990784,
+      "ocr_used": true,
+      "route": "auto_approved",
+      "reasons": [],
+      "extraction_succeeded": true,
+      "mismatches": {
+        "line_items": {
+          "expected": [
+            {
+              "description": "Ablagefach",
+              "quantity": "12",
+              "unit_price": "136.67",
+              "amount": "1640.04"
+            },
+            {
+              "description": "Schreibtischlampe",
+              "quantity": "8",
+              "unit_price": "185.42",
+              "amount": "1483.36"
+            },
+            {
+              "description": "Versandkarton",
+              "quantity": "13",
+              "unit_price": "82.24",
+              "amount": "1069.12"
+            }
+          ],
+          "extracted": [
+            {
+              "description": "Ablagetach",
+              "quantity": "12",
+              "unit_price": "136.67",
+              "amount": "1640.04"
+            },
+            {
+              "description": "Schreibtischiampe",
+              "quantity": "8",
+              "unit_price": "185.42",
+              "amount": "1483.36"
+            },
+            {
+              "description": "Versandkarton",
+              "quantity": "13",
+              "unit_price": "82.24",
+              "amount": "1069.12"
+            }
+          ],
+          "type": "wrong_value"
+        }
+      },
+      "audit_id": 47
+    },
+    {
+      "fixture": "invoice-048-en-layout-4",
+      "fault_type": null,
+      "seconds": 11.672179542016238,
+      "ocr_used": true,
+      "route": "needs_review",
+      "reasons": [
+        "missing_required_field:invoice_number",
+        "missing_required_field:invoice_date",
+        "missing_required_field:po_number",
+        "line_items_subtotal_mismatch",
+        "total_mismatch",
+        "missing_po_number"
+      ],
+      "extraction_succeeded": true,
+      "mismatches": {
+        "invoice_number": {
+          "expected": "INV-0048",
+          "extracted": null,
+          "type": "missing"
+        },
+        "invoice_date": {
+          "expected": "2025-10-09",
+          "extracted": null,
+          "type": "missing"
+        },
+        "line_items": {
+          "expected": [
+            {
+              "description": "Clipboard",
+              "quantity": "7",
+              "unit_price": "230.18",
+              "amount": "1611.26"
+            },
+            {
+              "description": "Document tray",
+              "quantity": "4",
+              "unit_price": "103.83",
+              "amount": "415.32"
+            },
+            {
+              "description": "Desk lamp",
+              "quantity": "11",
+              "unit_price": "194.06",
+              "amount": "2134.66"
+            },
+            {
+              "description": "Packing tape",
+              "quantity": "6",
+              "unit_price": "158.57",
+              "amount": "951.42"
+            },
+            {
+              "description": "Cable organizer",
+              "quantity": "9",
+              "unit_price": "177.47",
+              "amount": "1597.23"
+            },
+            {
+              "description": "Label roll",
+              "quantity": "6",
+              "unit_price": "142.92",
+              "amount": "857.52"
+            }
+          ],
+          "extracted": [
+            {
+              "description": "Clipboard",
+              "quantity": "7",
+              "unit_price": "230.18",
+              "amount": "1611.26"
+            },
+            {
+              "description": "Document! tray",
+              "quantity": "4",
+              "unit_price": "103.83",
+              "amount": "415.32"
+            },
+            {
+              "description": "Desk lamp",
+              "quantity": "1",
+              "unit_price": "194.06",
+              "amount": "194.06"
+            },
+            {
+              "description": "Packing tape",
+              "quantity": "6",
+              "unit_price": "158.57",
+              "amount": "951.42"
+            },
+            {
+              "description": "Cable organizer",
+              "quantity": "9",
+              "unit_price": "177.47",
+              "amount": "1597.23"
+            },
+            {
+              "description": "Label roll",
+              "quantity": "6",
+              "unit_price": "142.92",
+              "amount": "857.52"
+            }
+          ],
+          "type": "wrong_value"
+        },
+        "tax": {
+          "expected": "567.56",
+          "extracted": "967.56",
+          "type": "wrong_value"
+        },
+        "po_number": {
+          "expected": "PO-0048",
+          "extracted": null,
+          "type": "missing"
+        }
+      },
+      "audit_id": 48
+    },
+    {
+      "fixture": "invoice-049-en-layout-1",
+      "fault_type": null,
+      "seconds": 9.898763166973367,
+      "ocr_used": true,
+      "route": "needs_review",
+      "reasons": [
+        "total_mismatch"
+      ],
+      "extraction_succeeded": true,
+      "mismatches": {
+        "tax": {
+          "expected": "289.74",
+          "extracted": "283.74",
+          "type": "wrong_value"
+        }
+      },
+      "audit_id": 49
+    },
+    {
+      "fixture": "invoice-050-de-layout-2",
+      "fault_type": null,
+      "seconds": 9.163181209005415,
+      "ocr_used": true,
+      "route": "needs_review",
+      "reasons": [
+        "missing_required_field:vendor",
+        "missing_vendor"
+      ],
+      "extraction_succeeded": true,
+      "mismatches": {
+        "vendor": {
+          "expected": "Demo Rust Gröttner Stiftung & Co. KG",
+          "extracted": null,
+          "type": "missing"
+        },
+        "invoice_number": {
+          "expected": "INV-0050",
+          "extracted": "INV 0050",
+          "type": "wrong_value"
+        },
+        "line_items": {
+          "expected": [
+            {
+              "description": "Ablagefach",
+              "quantity": "12",
+              "unit_price": "196.69",
+              "amount": "2360.28"
+            },
+            {
+              "description": "Klebeband",
+              "quantity": "13",
+              "unit_price": "175.41",
+              "amount": "2280.33"
+            },
+            {
+              "description": "Klemmbrett",
+              "quantity": "10",
+              "unit_price": "96.23",
+              "amount": "962.30"
+            },
+            {
+              "description": "Kabelhalter",
+              "quantity": "2",
+              "unit_price": "67.10",
+              "amount": "134.20"
+            }
+          ],
+          "extracted": [
+            {
+              "description": "Ablagefach",
+              "quantity": "12",
+              "unit_price": "196.69",
+              "amount": "2360.28"
+            },
+            {
+              "description": "Klebeband",
+              "quantity": "13",
+              "unit_price": "175.41",
+              "amount": "2280.33"
+            },
+            {
+              "description": "Klemmbrett",
+              "quantity": "10",
+              "unit_price": "96.23",
+              "amount": "962.3"
+            },
+            {
+              "description": "Kabeihalter",
+              "quantity": "2",
+              "unit_price": "67.1",
+              "amount": "134.2"
+            }
+          ],
+          "type": "wrong_value"
+        }
+      },
+      "audit_id": 50
+    },
+    {
+      "fixture": "invoice-051-en-layout-3",
+      "fault_type": "wrong_total",
+      "seconds": 8.298631832993124,
+      "ocr_used": true,
+      "route": "needs_review",
+      "reasons": [
+        "total_mismatch",
+        "total_exceeds_po"
+      ],
+      "extraction_succeeded": true,
+      "mismatches": {
+        "invoice_date": {
+          "expected": "2025-08-14",
+          "extracted": "2025-06-14",
+          "type": "wrong_value"
+        }
+      },
+      "audit_id": 51
+    },
+    {
+      "fixture": "invoice-052-de-layout-4",
+      "fault_type": "wrong_total",
+      "seconds": 9.32417770900065,
+      "ocr_used": true,
+      "route": "needs_review",
+      "reasons": [
+        "missing_required_field:invoice_date",
+        "missing_required_field:po_number",
+        "missing_po_number"
+      ],
+      "extraction_succeeded": true,
+      "mismatches": {
+        "invoice_number": {
+          "expected": "INV-0052",
+          "extracted": "INV-O",
+          "type": "wrong_value"
+        },
+        "invoice_date": {
+          "expected": "2025-03-19",
+          "extracted": null,
+          "type": "missing"
+        },
+        "line_items": {
+          "expected": [
+            {
+              "description": "Etikettenrolle",
+              "quantity": "6",
+              "unit_price": "108.26",
+              "amount": "649.56"
+            },
+            {
+              "description": "Versandkarton",
+              "quantity": "15",
+              "unit_price": "180.49",
+              "amount": "2707.35"
+            },
+            {
+              "description": "Kabelhalter",
+              "quantity": "2",
+              "unit_price": "48.84",
+              "amount": "97.68"
+            }
+          ],
+          "extracted": [
+            {
+              "description": "Etikettenrolle",
+              "quantity": "6",
+              "unit_price": "108.26",
+              "amount": "649.56"
+            },
+            {
+              "description": "Versandkarion",
+              "quantity": "15",
+              "unit_price": "180.49",
+              "amount": "2707.35"
+            },
+            {
+              "description": "Kabeihalter",
+              "quantity": "2",
+              "unit_price": "48.84",
+              "amount": "97.68"
+            }
+          ],
+          "type": "wrong_value"
+        },
+        "total": {
+          "expected": "4120.96",
+          "extracted": "4110.96",
+          "type": "wrong_value"
+        },
+        "po_number": {
+          "expected": "PO-0036",
+          "extracted": null,
+          "type": "missing"
+        }
+      },
+      "audit_id": 52
+    },
+    {
+      "fixture": "invoice-053-de-layout-1",
+      "fault_type": "wrong_total",
+      "seconds": 9.73385658301413,
+      "ocr_used": true,
+      "route": "needs_review",
+      "reasons": [
+        "line_items_subtotal_mismatch",
+        "total_mismatch",
+        "total_exceeds_po"
+      ],
+      "extraction_succeeded": true,
+      "mismatches": {
+        "invoice_number": {
+          "expected": "INV-0053",
+          "extracted": "IN'Y-0053",
+          "type": "wrong_value"
+        },
+        "invoice_date": {
+          "expected": "2025-04-16",
+          "extracted": "2026-04-16",
+          "type": "wrong_value"
+        },
+        "line_items": {
+          "expected": [
+            {
+              "description": "Aufbewahrungsbox",
+              "quantity": "2",
+              "unit_price": "139.44",
+              "amount": "278.88"
+            },
+            {
+              "description": "Klebeband",
+              "quantity": "7",
+              "unit_price": "111.92",
+              "amount": "783.44"
+            },
+            {
+              "description": "Versandkarton",
+              "quantity": "9",
+              "unit_price": "156.17",
+              "amount": "1405.53"
+            },
+            {
+              "description": "Klemmbrett",
+              "quantity": "7",
+              "unit_price": "23.90",
+              "amount": "167.30"
+            }
+          ],
+          "extracted": [
+            {
+              "description": "Aufbewahrungsbox",
+              "quantity": "2",
+              "unit_price": "139.44",
+              "amount": "278.88"
+            },
+            {
+              "description": "Klebeband",
+              "quantity": "7",
+              "unit_price": "111.92",
+              "amount": "703.44"
+            },
+            {
+              "description": "Versandkarion",
+              "quantity": "9",
+              "unit_price": "156.17",
+              "amount": "1405.53"
+            },
+            {
+              "description": "Klemmbrett",
+              "quantity": "7",
+              "unit_price": "23.9",
+              "amount": "167.3"
+            }
+          ],
+          "type": "wrong_value"
+        },
+        "subtotal": {
+          "expected": "2635.15",
+          "extracted": "2535.15",
+          "type": "wrong_value"
+        }
+      },
+      "audit_id": 53
+    },
+    {
+      "fixture": "invoice-054-en-layout-2",
+      "fault_type": "missing_po",
+      "seconds": 11.772056250018068,
+      "ocr_used": true,
+      "route": "needs_review",
+      "reasons": [
+        "missing_required_field:po_number",
+        "missing_po_number"
+      ],
+      "extraction_succeeded": true,
+      "mismatches": {},
+      "audit_id": 54
+    },
+    {
+      "fixture": "invoice-055-de-layout-3",
+      "fault_type": "missing_po",
+      "seconds": 9.56914004200371,
+      "ocr_used": true,
+      "route": "needs_review",
+      "reasons": [
+        "missing_required_field:invoice_number",
+        "missing_required_field:tax",
+        "missing_required_field:po_number",
+        "missing_po_number"
+      ],
+      "extraction_succeeded": true,
+      "mismatches": {
+        "invoice_number": {
+          "expected": "INV-0055",
+          "extracted": null,
+          "type": "missing"
+        },
+        "line_items": {
+          "expected": [
+            {
+              "description": "Ablagefach",
+              "quantity": "3",
+              "unit_price": "82.09",
+              "amount": "246.27"
+            },
+            {
+              "description": "Kabelhalter",
+              "quantity": "3",
+              "unit_price": "184.37",
+              "amount": "553.11"
+            },
+            {
+              "description": "Klebeband",
+              "quantity": "2",
+              "unit_price": "54.79",
+              "amount": "109.58"
+            },
+            {
+              "description": "Schreibtischlampe",
+              "quantity": "1",
+              "unit_price": "137.36",
+              "amount": "137.36"
+            }
+          ],
+          "extracted": [
+            {
+              "description": "3",
+              "quantity": "3",
+              "unit_price": "82.09",
+              "amount": "246.27"
+            },
+            {
+              "description": "3",
+              "quantity": "3",
+              "unit_price": "184.37",
+              "amount": "553.11"
+            },
+            {
+              "description": "2",
+              "quantity": "2",
+              "unit_price": "54.79",
+              "amount": "109.58"
+            },
+            {
+              "description": "'",
+              "quantity": null,
+              "unit_price": "137.36",
+              "amount": "137.36"
+            }
+          ],
+          "type": "missing"
+        },
+        "tax": {
+          "expected": "198.80",
+          "extracted": null,
+          "type": "missing"
+        }
+      },
+      "audit_id": 55
+    },
+    {
+      "fixture": "invoice-056-en-layout-4",
+      "fault_type": "missing_po",
+      "seconds": 13.63339154201094,
+      "ocr_used": true,
+      "route": "needs_review",
+      "reasons": [
+        "missing_required_field:invoice_number",
+        "missing_required_field:invoice_date",
+        "missing_required_field:po_number",
+        "line_items_subtotal_mismatch",
+        "missing_po_number"
+      ],
+      "extraction_succeeded": true,
+      "mismatches": {
+        "vendor": {
+          "expected": "Demo Hoffman, Baker and Richards",
+          "extracted": "Demo Hoftman, Baker and Richards",
+          "type": "wrong_value"
+        },
+        "invoice_number": {
+          "expected": "INV-0056",
+          "extracted": null,
+          "type": "missing"
+        },
+        "invoice_date": {
+          "expected": "2025-05-17",
+          "extracted": null,
+          "type": "missing"
+        },
+        "line_items": {
+          "expected": [
+            {
+              "description": "Clipboard",
+              "quantity": "2",
+              "unit_price": "228.74",
+              "amount": "457.48"
+            },
+            {
+              "description": "Cable organizer",
+              "quantity": "4",
+              "unit_price": "90.18",
+              "amount": "360.72"
+            },
+            {
+              "description": "Desk lamp",
+              "quantity": "13",
+              "unit_price": "208.31",
+              "amount": "2708.03"
+            },
+            {
+              "description": "Shipping box",
+              "quantity": "10",
+              "unit_price": "220.15",
+              "amount": "2201.50"
+            },
+            {
+              "description": "Storage bin",
+              "quantity": "13",
+              "unit_price": "68.32",
+              "amount": "888.16"
+            },
+            {
+              "description": "Document tray",
+              "quantity": "7",
+              "unit_price": "41.10",
+              "amount": "287.70"
+            },
+            {
+              "description": "Label roll",
+              "quantity": "9",
+              "unit_price": "77.16",
+              "amount": "694.44"
+            },
+            {
+              "description": "Packing tape",
+              "quantity": "11",
+              "unit_price": "52.32",
+              "amount": "575.52"
+            }
+          ],
+          "extracted": [
+            {
+              "description": "Clipboard",
+              "quantity": "2",
+              "unit_price": "228.74",
+              "amount": "457.48"
+            },
+            {
+              "description": "Cable organizer",
+              "quantity": "4",
+              "unit_price": "90.18",
+              "amount": "360.72"
+            },
+            {
+              "description": "Desk lamp",
+              "quantity": "13",
+              "unit_price": "208.31",
+              "amount": "2708.03"
+            },
+            {
+              "description": "Shipping box",
+              "quantity": "10",
+              "unit_price": "220.15",
+              "amount": "2201.65"
+            },
+            {
+              "description": "Storage bin",
+              "quantity": "13",
+              "unit_price": "68.32",
+              "amount": "888.16"
+            },
+            {
+              "description": "Document tray",
+              "quantity": "7",
+              "unit_price": "41.1",
+              "amount": "287.7"
+            },
+            {
+              "description": "Label roll",
+              "quantity": "9",
+              "unit_price": "77.16",
+              "amount": "694.44"
+            },
+            {
+              "description": "Packing tape",
+              "quantity": "1",
+              "unit_price": "2.32",
+              "amount": "57552"
+            }
+          ],
+          "type": "wrong_value"
+        }
+      },
+      "audit_id": 56
+    },
+    {
+      "fixture": "invoice-057-en-layout-1",
+      "fault_type": "unknown_po",
+      "seconds": 9.355372624995653,
+      "ocr_used": true,
+      "route": "needs_review",
+      "reasons": [
+        "unknown_po"
+      ],
+      "extraction_succeeded": true,
+      "mismatches": {
+        "invoice_number": {
+          "expected": "INV-0057",
+          "extracted": "INV-OOST",
+          "type": "wrong_value"
+        },
+        "invoice_date": {
+          "expected": "2025-08-28",
+          "extracted": "2025-08-29",
+          "type": "wrong_value"
+        },
+        "line_items": {
+          "expected": [
+            {
+              "description": "Shipping box",
+              "quantity": "10",
+              "unit_price": "248.91",
+              "amount": "2489.10"
+            },
+            {
+              "description": "Desk lamp",
+              "quantity": "14",
+              "unit_price": "190.01",
+              "amount": "2660.14"
+            },
+            {
+              "description": "Clipboard",
+              "quantity": "15",
+              "unit_price": "98.07",
+              "amount": "1471.05"
+            },
+            {
+              "description": "Cable organizer",
+              "quantity": "8",
+              "unit_price": "44.24",
+              "amount": "353.92"
+            }
+          ],
+          "extracted": [
+            {
+              "description": "Shipping box",
+              "quantity": "10",
+              "unit_price": "248.91",
+              "amount": "2489.1"
+            },
+            {
+              "description": "Desk larnp",
+              "quantity": "14",
+              "unit_price": "190.01",
+              "amount": "2660.14"
+            },
+            {
+              "description": "Clipboard",
+              "quantity": "15",
+              "unit_price": "98.07",
+              "amount": "1471.05"
+            },
+            {
+              "description": "Gable organizer",
+              "quantity": "8",
+              "unit_price": "44.24",
+              "amount": "353.92"
+            }
+          ],
+          "type": "wrong_value"
+        },
+        "po_number": {
+          "expected": "UNKNOWN-PO-0057",
+          "extracted": "UNKNOWN PO-0057",
+          "type": "wrong_value"
+        }
+      },
+      "audit_id": 57
+    },
+    {
+      "fixture": "invoice-058-de-layout-2",
+      "fault_type": "unknown_po",
+      "seconds": 17.457074625010137,
+      "ocr_used": true,
+      "route": "needs_review",
+      "reasons": [
+        "missing_required_field:subtotal",
+        "missing_required_field:tax",
+        "missing_required_field:total",
+        "missing_required_field:line_items[3].amount",
+        "missing_required_field:line_items[4].amount",
+        "missing_required_field:line_items[5].amount",
+        "unknown_po"
+      ],
+      "extraction_succeeded": true,
+      "mismatches": {
+        "invoice_number": {
+          "expected": "INV-0058",
+          "extracted": "PO-0058",
+          "type": "wrong_value"
+        },
+        "line_items": {
+          "expected": [
+            {
+              "description": "Etikettenrolle",
+              "quantity": "15",
+              "unit_price": "145.06",
+              "amount": "2175.90"
+            },
+            {
+              "description": "Klebeband",
+              "quantity": "12",
+              "unit_price": "109.11",
+              "amount": "1309.32"
+            },
+            {
+              "description": "Ablagefach",
+              "quantity": "10",
+              "unit_price": "85.54",
+              "amount": "855.40"
+            },
+            {
+              "description": "Kabelhalter",
+              "quantity": "1",
+              "unit_price": "33.42",
+              "amount": "33.42"
+            },
+            {
+              "description": "Aufbewahrungsbox",
+              "quantity": "4",
+              "unit_price": "224.45",
+              "amount": "897.80"
+            },
+            {
+              "description": "Versandkarton",
+              "quantity": "14",
+              "unit_price": "191.98",
+              "amount": "2687.72"
+            },
+            {
+              "description": "Schreibtischlampe",
+              "quantity": "10",
+              "unit_price": "10.29",
+              "amount": "102.90"
+            },
+            {
+              "description": "Klemmbrett",
+              "quantity": "13",
+              "unit_price": "223.79",
+              "amount": "2909.27"
+            }
+          ],
+          "extracted": [
+            {
+              "description": "10.871,73 EUR",
+              "quantity": null,
+              "unit_price": null,
+              "amount": "10871.73"
+            },
+            {
+              "description": "2.084,63 EUR",
+              "quantity": null,
+              "unit_price": null,
+              "amount": "2084.63"
+            },
+            {
+              "description": "13.056,36 EUR",
+              "quantity": null,
+              "unit_price": null,
+              "amount": "13056.36"
+            },
+            {
+              "description": "14",
+              "quantity": null,
+              "unit_price": null,
+              "amount": null
+            },
+            {
+              "description": "10",
+              "quantity": null,
+              "unit_price": null,
+              "amount": null
+            },
+            {
+              "description": "13",
+              "quantity": null,
+              "unit_price": null,
+              "amount": null
+            },
+            {
+              "description": "145,06",
+              "quantity": null,
+              "unit_price": null,
+              "amount": "145.06"
+            },
+            {
+              "description": "109,11",
+              "quantity": null,
+              "unit_price": null,
+              "amount": "109.11"
+            },
+            {
+              "description": "85,54",
+              "quantity": null,
+              "unit_price": null,
+              "amount": "85.54"
+            },
+            {
+              "description": "33.42",
+              "quantity": null,
+              "unit_price": null,
+              "amount": "33.42"
+            },
+            {
+              "description": "224,45",
+              "quantity": null,
+              "unit_price": null,
+              "amount": "224.45"
+            },
+            {
+              "description": "191,98",
+              "quantity": null,
+              "unit_price": null,
+              "amount": "191.98"
+            },
+            {
+              "description": "10.29",
+              "quantity": null,
+              "unit_price": null,
+              "amount": "10.29"
+            }
+          ],
+          "type": "wrong_value"
+        },
+        "subtotal": {
+          "expected": "10971.73",
+          "extracted": null,
+          "type": "missing"
+        },
+        "tax": {
+          "expected": "2084.63",
+          "extracted": null,
+          "type": "missing"
+        },
+        "total": {
+          "expected": "13056.36",
+          "extracted": null,
+          "type": "missing"
+        },
+        "po_number": {
+          "expected": "UNKNOWN-PO-0058",
+          "extracted": "PO-0058",
+          "type": "wrong_value"
+        }
+      },
+      "audit_id": 58
+    },
+    {
+      "fixture": "invoice-059-en-layout-3",
+      "fault_type": "duplicate_invoice_number",
+      "seconds": 5.55006920802407,
+      "ocr_used": true,
+      "route": "needs_review",
+      "reasons": [
+        "total_mismatch"
+      ],
+      "extraction_succeeded": true,
+      "mismatches": {
+        "invoice_number": {
+          "expected": "INV-0043",
+          "extracted": "PO-0043",
+          "type": "wrong_value"
+        },
+        "line_items": {
+          "expected": [
+            {
+              "description": "Label roll",
+              "quantity": "15",
+              "unit_price": "126.48",
+              "amount": "1897.20"
+            },
+            {
+              "description": "Clipboard",
+              "quantity": "7",
+              "unit_price": "237.79",
+              "amount": "1664.53"
+            },
+            {
+              "description": "Packing tape",
+              "quantity": "4",
+              "unit_price": "28.40",
+              "amount": "113.60"
+            }
+          ],
+          "extracted": [
+            {
+              "description": "Label roll",
+              "quantity": "15",
+              "unit_price": "126.48",
+              "amount": "1897.2"
+            }
+          ],
+          "type": "missing"
+        },
+        "subtotal": {
+          "expected": "3675.33",
+          "extracted": "1897.2",
+          "type": "wrong_value"
+        },
+        "tax": {
+          "expected": "275.65",
+          "extracted": "113.6",
+          "type": "wrong_value"
+        }
+      },
+      "audit_id": 59
+    },
+    {
+      "fixture": "invoice-060-de-layout-4",
+      "fault_type": "duplicate_invoice_number",
+      "seconds": 13.11570845899405,
+      "ocr_used": true,
+      "route": "needs_review",
+      "reasons": [
+        "missing_required_field:vendor",
+        "missing_required_field:invoice_number",
+        "missing_required_field:invoice_date",
+        "missing_required_field:po_number",
+        "missing_po_number"
+      ],
+      "extraction_succeeded": true,
+      "mismatches": {
+        "vendor": {
+          "expected": "Demo Ebert",
+          "extracted": null,
+          "type": "missing"
+        },
+        "invoice_number": {
+          "expected": "INV-0044",
+          "extracted": null,
+          "type": "missing"
+        },
+        "invoice_date": {
+          "expected": "2025-08-24",
+          "extracted": null,
+          "type": "missing"
+        },
+        "line_items": {
+          "expected": [
+            {
+              "description": "Ablagefach",
+              "quantity": "9",
+              "unit_price": "143.87",
+              "amount": "1294.83"
+            },
+            {
+              "description": "Schreibtischlampe",
+              "quantity": "11",
+              "unit_price": "124.92",
+              "amount": "1374.12"
+            },
+            {
+              "description": "Klebeband",
+              "quantity": "2",
+              "unit_price": "169.29",
+              "amount": "338.58"
+            },
+            {
+              "description": "Kabelhalter",
+              "quantity": "11",
+              "unit_price": "115.31",
+              "amount": "1268.41"
+            },
+            {
+              "description": "Aufbewahrungsbox",
+              "quantity": "1",
+              "unit_price": "141.14",
+              "amount": "141.14"
+            },
+            {
+              "description": "Etikettenrolle",
+              "quantity": "14",
+              "unit_price": "164.12",
+              "amount": "2297.68"
+            },
+            {
+              "description": "Klemmbrett",
+              "quantity": "2",
+              "unit_price": "145.55",
+              "amount": "291.10"
+            },
+            {
+              "description": "Versandkarton",
+              "quantity": "6",
+              "unit_price": "211.76",
+              "amount": "1270.56"
+            }
+          ],
+          "extracted": [
+            {
+              "description": "Ablagetach",
+              "quantity": "9",
+              "unit_price": "143.87",
+              "amount": "1294.83"
+            },
+            {
+              "description": "Schreibtischiampe",
+              "quantity": "11",
+              "unit_price": "124.92",
+              "amount": "1374.12"
+            },
+            {
+              "description": "Klebeband",
+              "quantity": "2",
+              "unit_price": "169.29",
+              "amount": "338.58"
+            },
+            {
+              "description": "Kabelhalter",
+              "quantity": "11",
+              "unit_price": "115.31",
+              "amount": "1268.41"
+            },
+            {
+              "description": "Aufbewahrungsbox",
+              "quantity": "1",
+              "unit_price": "141.14",
+              "amount": "141.14"
+            },
+            {
+              "description": "Etikettenrolie",
+              "quantity": "14",
+              "unit_price": "164.12",
+              "amount": "2297.68"
+            },
+            {
+              "description": "Klemmbrett",
+              "quantity": "2",
+              "unit_price": "145.55",
+              "amount": "291.1"
+            },
+            {
+              "description": "Versandkarton",
+              "quantity": "6",
+              "unit_price": "211.76",
+              "amount": "1270.56"
+            }
+          ],
+          "type": "wrong_value"
+        },
+        "po_number": {
+          "expected": "PO-0044",
+          "extracted": null,
+          "type": "missing"
+        }
+      },
+      "audit_id": 60
+    }
+  ]
+}

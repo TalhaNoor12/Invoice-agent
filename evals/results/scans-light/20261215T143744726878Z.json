@@ -1,0 +1,1045 @@
+{
+  "timestamp": "2026-12-15T14:37:44.726878+00:00",
+  "set": "scans-light",
+  "label_fingerprint": "82af1f683d803827f552e7b8d5f3aeba8e49527d9dd039a2339dfa8cf9290254",
+  "ocr_used": 60,
+  "ocr_unknown": 0,
+  "errors_per_field": {
+    "vendor": {
+      "missing": 1,
+      "wrong_value": 7,
+      "format_drift": 0
+    },
+    "invoice_number": {
+      "missing": 0,
+      "wrong_value": 0,
+      "format_drift": 0
+    },
+    "invoice_date": {
+      "missing": 0,
+      "wrong_value": 0,
+      "format_drift": 0
+    },
+    "currency": {
+      "missing": 0,
+      "wrong_value": 0,
+      "format_drift": 0
+    },
+    "line_items": {
+      "missing": 2,
+      "wrong_value": 0,
+      "format_drift": 0
+    },
+    "subtotal": {
+      "missing": 0,
+      "wrong_value": 2,
+      "format_drift": 0
+    },
+    "tax": {
+      "missing": 0,
+      "wrong_value": 0,
+      "format_drift": 0
+    },
+    "total": {
+      "missing": 0,
+      "wrong_value": 2,
+      "format_drift": 0
+    },
+    "po_number": {
+      "missing": 0,
+      "wrong_value": 0,
+      "format_drift": 0
+    }
+  },
+  "errors_per_tier": {
+    "critical": 2,
+    "important": 12,
+    "minor": 0
+  },
+  "field_tiers": {
+    "critical": [
+      "total",
+      "tax",
+      "currency",
+      "po_number",
+      "invoice_number"
+    ],
+    "important": [
+      "vendor",
+      "subtotal",
+      "line_items"
+    ],
+    "minor": [
+      "invoice_date"
+    ]
+  },
+  "silent_critical_errors": 1,
+  "silent_critical_fixtures": [
+    "invoice-052-de-layout-4"
+  ],
+  "model": "gemma4:12b",
+  "scoring_version": 2,
+  "fixture_fingerprint": "927242db49124ae0a5fc64d762f33d9ce238b8f03653d013e8248ee22c81a449",
+  "sample": null,
+  "audit_database": "20261215T143744726878Z.sqlite3",
+  "invoices_processed": 60,
+  "invoices_resumed": 0,
+  "timed_invoices": 60,
+  "average_seconds_per_invoice": 10.06227528610228,
+  "auto_approved": 42,
+  "auto_approval_rate": 0.7,
+  "faulty_invoices": 10,
+  "faulty_wrongly_auto_approved": 1,
+  "wrongly_auto_approved_fixtures": [
+    "invoice-052-de-layout-4"
+  ],
+  "extraction_failures": 0,
+  "field_accuracy": {
+    "vendor": {
+      "correct": 52,
+      "total": 60,
+      "accuracy": 0.8666666666666667
+    },
+    "invoice_number": {
+      "correct": 60,
+      "total": 60,
+      "accuracy": 1.0
+    },
+    "invoice_date": {
+      "correct": 60,
+      "total": 60,
+      "accuracy": 1.0
+    },
+    "currency": {
+      "correct": 60,
+      "total": 60,
+      "accuracy": 1.0
+    },
+    "line_items": {
+      "correct": 58,
+      "total": 60,
+      "accuracy": 0.9666666666666667
+    },
+    "subtotal": {
+      "correct": 58,
+      "total": 60,
+      "accuracy": 0.9666666666666667
+    },
+    "tax": {
+      "correct": 60,
+      "total": 60,
+      "accuracy": 1.0
+    },
+    "total": {
+      "correct": 58,
+      "total": 60,
+      "accuracy": 0.9666666666666667
+    },
+    "po_number": {
+      "correct": 60,
+      "total": 60,
+      "accuracy": 1.0
+    }
+  },
+  "invoices": [
+    {
+      "fixture": "invoice-001-en-layout-1",
+      "fault_type": null,
+      "seconds": 10.647702375019435,
+      "ocr_used": true,
+      "route": "auto_approved",
+      "reasons": [],
+      "extraction_succeeded": true,
+      "mismatches": {},
+      "audit_id": 1
+    },
+    {
+      "fixture": "invoice-002-de-layout-2",
+      "fault_type": null,
+      "seconds": 12.008809834020212,
+      "ocr_used": true,
+      "route": "needs_review",
+      "reasons": [
+        "vendor_mismatch"
+      ],
+      "extraction_succeeded": true,
+      "mismatches": {
+        "vendor": {
+          "expected": "Demo Dowerg",
+          "extracted": "Demo Dowerg Rec h n u ng",
+          "type": "wrong_value"
+        }
+      },
+      "audit_id": 2
+    },
+    {
+      "fixture": "invoice-003-en-layout-3",
+      "fault_type": null,
+      "seconds": 10.056561000004876,
+      "ocr_used": true,
+      "route": "auto_approved",
+      "reasons": [],
+      "extraction_succeeded": true,
+      "mismatches": {},
+      "audit_id": 3
+    },
+    {
+      "fixture": "invoice-004-de-layout-4",
+      "fault_type": null,
+      "seconds": 12.627835540974047,
+      "ocr_used": true,
+      "route": "auto_approved",
+      "reasons": [],
+      "extraction_succeeded": true,
+      "mismatches": {},
+      "audit_id": 4
+    },
+    {
+      "fixture": "invoice-005-de-layout-1",
+      "fault_type": null,
+      "seconds": 7.855321749986615,
+      "ocr_used": true,
+      "route": "auto_approved",
+      "reasons": [],
+      "extraction_succeeded": true,
+      "mismatches": {},
+      "audit_id": 5
+    },
+    {
+      "fixture": "invoice-006-en-layout-2",
+      "fault_type": null,
+      "seconds": 11.535348166013137,
+      "ocr_used": true,
+      "route": "auto_approved",
+      "reasons": [],
+      "extraction_succeeded": true,
+      "mismatches": {},
+      "audit_id": 6
+    },
+    {
+      "fixture": "invoice-007-de-layout-3",
+      "fault_type": null,
+      "seconds": 10.604734707972966,
+      "ocr_used": true,
+      "route": "auto_approved",
+      "reasons": [],
+      "extraction_succeeded": true,
+      "mismatches": {},
+      "audit_id": 7
+    },
+    {
+      "fixture": "invoice-008-en-layout-4",
+      "fault_type": null,
+      "seconds": 11.085913375020027,
+      "ocr_used": true,
+      "route": "auto_approved",
+      "reasons": [],
+      "extraction_succeeded": true,
+      "mismatches": {},
+      "audit_id": 8
+    },
+    {
+      "fixture": "invoice-009-en-layout-1",
+      "fault_type": null,
+      "seconds": 10.57270774996141,
+      "ocr_used": true,
+      "route": "auto_approved",
+      "reasons": [],
+      "extraction_succeeded": true,
+      "mismatches": {},
+      "audit_id": 9
+    },
+    {
+      "fixture": "invoice-010-de-layout-2",
+      "fault_type": null,
+      "seconds": 12.190263625001535,
+      "ocr_used": true,
+      "route": "needs_review",
+      "reasons": [
+        "vendor_mismatch"
+      ],
+      "extraction_succeeded": true,
+      "mismatches": {
+        "vendor": {
+          "expected": "Demo Weihmann",
+          "extracted": "Demo Weihmann Rechnung",
+          "type": "wrong_value"
+        }
+      },
+      "audit_id": 10
+    },
+    {
+      "fixture": "invoice-011-en-layout-3",
+      "fault_type": null,
+      "seconds": 7.059103500039782,
+      "ocr_used": true,
+      "route": "auto_approved",
+      "reasons": [],
+      "extraction_succeeded": true,
+      "mismatches": {},
+      "audit_id": 11
+    },
+    {
+      "fixture": "invoice-012-de-layout-4",
+      "fault_type": null,
+      "seconds": 7.119374124973547,
+      "ocr_used": true,
+      "route": "needs_review",
+      "reasons": [
+        "line_items_subtotal_mismatch",
+        "total_mismatch"
+      ],
+      "extraction_succeeded": true,
+      "mismatches": {
+        "subtotal": {
+          "expected": "1670.87",
+          "extracted": "1564.78",
+          "type": "wrong_value"
+        }
+      },
+      "audit_id": 12
+    },
+    {
+      "fixture": "invoice-013-de-layout-1",
+      "fault_type": null,
+      "seconds": 12.279018834000453,
+      "ocr_used": true,
+      "route": "needs_review",
+      "reasons": [
+        "vendor_mismatch"
+      ],
+      "extraction_succeeded": true,
+      "mismatches": {
+        "vendor": {
+          "expected": "Demo Löchel",
+          "extracted": "Demo Lochel",
+          "type": "wrong_value"
+        }
+      },
+      "audit_id": 13
+    },
+    {
+      "fixture": "invoice-014-en-layout-2",
+      "fault_type": null,
+      "seconds": 9.404084915993735,
+      "ocr_used": true,
+      "route": "auto_approved",
+      "reasons": [],
+      "extraction_succeeded": true,
+      "mismatches": {},
+      "audit_id": 14
+    },
+    {
+      "fixture": "invoice-015-de-layout-3",
+      "fault_type": null,
+      "seconds": 10.74911274999613,
+      "ocr_used": true,
+      "route": "auto_approved",
+      "reasons": [],
+      "extraction_succeeded": true,
+      "mismatches": {},
+      "audit_id": 15
+    },
+    {
+      "fixture": "invoice-016-en-layout-4",
+      "fault_type": null,
+      "seconds": 7.396593750047032,
+      "ocr_used": true,
+      "route": "auto_approved",
+      "reasons": [],
+      "extraction_succeeded": true,
+      "mismatches": {},
+      "audit_id": 16
+    },
+    {
+      "fixture": "invoice-017-en-layout-1",
+      "fault_type": null,
+      "seconds": 11.98900370800402,
+      "ocr_used": true,
+      "route": "auto_approved",
+      "reasons": [],
+      "extraction_succeeded": true,
+      "mismatches": {},
+      "audit_id": 17
+    },
+    {
+      "fixture": "invoice-018-de-layout-2",
+      "fault_type": null,
+      "seconds": 11.36047574999975,
+      "ocr_used": true,
+      "route": "auto_approved",
+      "reasons": [],
+      "extraction_succeeded": true,
+      "mismatches": {},
+      "audit_id": 18
+    },
+    {
+      "fixture": "invoice-019-en-layout-3",
+      "fault_type": null,
+      "seconds": 9.619733959028963,
+      "ocr_used": true,
+      "route": "auto_approved",
+      "reasons": [],
+      "extraction_succeeded": true,
+      "mismatches": {},
+      "audit_id": 19
+    },
+    {
+      "fixture": "invoice-020-de-layout-4",
+      "fault_type": null,
+      "seconds": 9.447956875024829,
+      "ocr_used": true,
+      "route": "needs_review",
+      "reasons": [
+        "line_items_subtotal_mismatch",
+        "total_exceeds_po"
+      ],
+      "extraction_succeeded": true,
+      "mismatches": {
+        "subtotal": {
+          "expected": "4816.62",
+          "extracted": "5731.78",
+          "type": "wrong_value"
+        },
+        "total": {
+          "expected": "5731.78",
+          "extracted": "6646.94",
+          "type": "wrong_value"
+        }
+      },
+      "audit_id": 20
+    },
+    {
+      "fixture": "invoice-021-de-layout-1",
+      "fault_type": null,
+      "seconds": 10.276538499980234,
+      "ocr_used": true,
+      "route": "auto_approved",
+      "reasons": [],
+      "extraction_succeeded": true,
+      "mismatches": {},
+      "audit_id": 21
+    },
+    {
+      "fixture": "invoice-022-en-layout-2",
+      "fault_type": null,
+      "seconds": 11.632770041993354,
+      "ocr_used": true,
+      "route": "auto_approved",
+      "reasons": [],
+      "extraction_succeeded": true,
+      "mismatches": {},
+      "audit_id": 22
+    },
+    {
+      "fixture": "invoice-023-de-layout-3",
+      "fault_type": null,
+      "seconds": 12.48751791700488,
+      "ocr_used": true,
+      "route": "auto_approved",
+      "reasons": [],
+      "extraction_succeeded": true,
+      "mismatches": {},
+      "audit_id": 23
+    },
+    {
+      "fixture": "invoice-024-en-layout-4",
+      "fault_type": null,
+      "seconds": 8.055904916021973,
+      "ocr_used": true,
+      "route": "auto_approved",
+      "reasons": [],
+      "extraction_succeeded": true,
+      "mismatches": {},
+      "audit_id": 24
+    },
+    {
+      "fixture": "invoice-025-en-layout-1",
+      "fault_type": null,
+      "seconds": 7.0076720410143025,
+      "ocr_used": true,
+      "route": "auto_approved",
+      "reasons": [],
+      "extraction_succeeded": true,
+      "mismatches": {},
+      "audit_id": 25
+    },
+    {
+      "fixture": "invoice-026-de-layout-2",
+      "fault_type": null,
+      "seconds": 8.180885916983243,
+      "ocr_used": true,
+      "route": "needs_review",
+      "reasons": [
+        "missing_required_field:vendor",
+        "missing_vendor"
+      ],
+      "extraction_succeeded": true,
+      "mismatches": {
+        "vendor": {
+          "expected": "Demo Ritter",
+          "extracted": null,
+          "type": "missing"
+        }
+      },
+      "audit_id": 26
+    },
+    {
+      "fixture": "invoice-027-en-layout-3",
+      "fault_type": null,
+      "seconds": 7.351186667045113,
+      "ocr_used": true,
+      "route": "auto_approved",
+      "reasons": [],
+      "extraction_succeeded": true,
+      "mismatches": {},
+      "audit_id": 27
+    },
+    {
+      "fixture": "invoice-028-de-layout-4",
+      "fault_type": null,
+      "seconds": 11.387461957987398,
+      "ocr_used": true,
+      "route": "auto_approved",
+      "reasons": [],
+      "extraction_succeeded": true,
+      "mismatches": {},
+      "audit_id": 28
+    },
+    {
+      "fixture": "invoice-029-de-layout-1",
+      "fault_type": null,
+      "seconds": 12.030038249969948,
+      "ocr_used": true,
+      "route": "auto_approved",
+      "reasons": [],
+      "extraction_succeeded": true,
+      "mismatches": {},
+      "audit_id": 29
+    },
+    {
+      "fixture": "invoice-030-en-layout-2",
+      "fault_type": null,
+      "seconds": 9.411225125018973,
+      "ocr_used": true,
+      "route": "auto_approved",
+      "reasons": [],
+      "extraction_succeeded": true,
+      "mismatches": {},
+      "audit_id": 30
+    },
+    {
+      "fixture": "invoice-031-de-layout-3",
+      "fault_type": null,
+      "seconds": 9.540454541973304,
+      "ocr_used": true,
+      "route": "auto_approved",
+      "reasons": [],
+      "extraction_succeeded": true,
+      "mismatches": {},
+      "audit_id": 31
+    },
+    {
+      "fixture": "invoice-032-en-layout-4",
+      "fault_type": null,
+      "seconds": 8.713446500012651,
+      "ocr_used": true,
+      "route": "auto_approved",
+      "reasons": [],
+      "extraction_succeeded": true,
+      "mismatches": {},
+      "audit_id": 32
+    },
+    {
+      "fixture": "invoice-033-en-layout-1",
+      "fault_type": null,
+      "seconds": 10.236986084026285,
+      "ocr_used": true,
+      "route": "auto_approved",
+      "reasons": [],
+      "extraction_succeeded": true,
+      "mismatches": {},
+      "audit_id": 33
+    },
+    {
+      "fixture": "invoice-034-de-layout-2",
+      "fault_type": null,
+      "seconds": 12.813041874964256,
+      "ocr_used": true,
+      "route": "needs_review",
+      "reasons": [
+        "vendor_mismatch"
+      ],
+      "extraction_succeeded": true,
+      "mismatches": {
+        "vendor": {
+          "expected": "Demo Holsten Förster AG & Co. OHG",
+          "extracted": "Holsten Férster AG & Co. OHG",
+          "type": "wrong_value"
+        }
+      },
+      "audit_id": 34
+    },
+    {
+      "fixture": "invoice-035-en-layout-3",
+      "fault_type": null,
+      "seconds": 7.9189849169924855,
+      "ocr_used": true,
+      "route": "auto_approved",
+      "reasons": [],
+      "extraction_succeeded": true,
+      "mismatches": {},
+      "audit_id": 35
+    },
+    {
+      "fixture": "invoice-036-de-layout-4",
+      "fault_type": null,
+      "seconds": 7.9548160409904085,
+      "ocr_used": true,
+      "route": "auto_approved",
+      "reasons": [],
+      "extraction_succeeded": true,
+      "mismatches": {},
+      "audit_id": 36
+    },
+    {
+      "fixture": "invoice-037-de-layout-1",
+      "fault_type": null,
+      "seconds": 9.927732040989213,
+      "ocr_used": true,
+      "route": "auto_approved",
+      "reasons": [],
+      "extraction_succeeded": true,
+      "mismatches": {
+        "line_items": {
+          "expected": [
+            {
+              "description": "Aufbewahrungsbox",
+              "quantity": "2",
+              "unit_price": "139.44",
+              "amount": "278.88"
+            },
+            {
+              "description": "Klebeband",
+              "quantity": "7",
+              "unit_price": "111.92",
+              "amount": "783.44"
+            },
+            {
+              "description": "Versandkarton",
+              "quantity": "9",
+              "unit_price": "156.17",
+              "amount": "1405.53"
+            },
+            {
+              "description": "Klemmbrett",
+              "quantity": "7",
+              "unit_price": "23.90",
+              "amount": "167.30"
+            }
+          ],
+          "extracted": [
+            {
+              "description": "Aufbewahrungsbox",
+              "quantity": "2",
+              "unit_price": "139.44",
+              "amount": "278.88"
+            },
+            {
+              "description": "Klebeband",
+              "quantity": null,
+              "unit_price": "111.92",
+              "amount": "783.44"
+            },
+            {
+              "description": "Versandkarton",
+              "quantity": "9",
+              "unit_price": "156.17",
+              "amount": "1405.53"
+            },
+            {
+              "description": "Klemmbrett",
+              "quantity": "7",
+              "unit_price": "23.9",
+              "amount": "167.3"
+            }
+          ],
+          "type": "missing"
+        }
+      },
+      "audit_id": 37
+    },
+    {
+      "fixture": "invoice-038-en-layout-2",
+      "fault_type": null,
+      "seconds": 10.440548082988244,
+      "ocr_used": true,
+      "route": "auto_approved",
+      "reasons": [],
+      "extraction_succeeded": true,
+      "mismatches": {},
+      "audit_id": 38
+    },
+    {
+      "fixture": "invoice-039-de-layout-3",
+      "fault_type": null,
+      "seconds": 11.489707499975339,
+      "ocr_used": true,
+      "route": "auto_approved",
+      "reasons": [],
+      "extraction_succeeded": true,
+      "mismatches": {},
+      "audit_id": 39
+    },
+    {
+      "fixture": "invoice-040-en-layout-4",
+      "fault_type": null,
+      "seconds": 9.773030709009618,
+      "ocr_used": true,
+      "route": "auto_approved",
+      "reasons": [],
+      "extraction_succeeded": true,
+      "mismatches": {},
+      "audit_id": 40
+    },
+    {
+      "fixture": "invoice-041-en-layout-1",
+      "fault_type": null,
+      "seconds": 8.954657249967568,
+      "ocr_used": true,
+      "route": "auto_approved",
+      "reasons": [],
+      "extraction_succeeded": true,
+      "mismatches": {},
+      "audit_id": 41
+    },
+    {
+      "fixture": "invoice-042-de-layout-2",
+      "fault_type": null,
+      "seconds": 11.58192779199453,
+      "ocr_used": true,
+      "route": "auto_approved",
+      "reasons": [],
+      "extraction_succeeded": true,
+      "mismatches": {},
+      "audit_id": 42
+    },
+    {
+      "fixture": "invoice-043-en-layout-3",
+      "fault_type": null,
+      "seconds": 6.623711541004013,
+      "ocr_used": true,
+      "route": "auto_approved",
+      "reasons": [],
+      "extraction_succeeded": true,
+      "mismatches": {},
+      "audit_id": 43
+    },
+    {
+      "fixture": "invoice-044-de-layout-4",
+      "fault_type": null,
+      "seconds": 14.006940375023987,
+      "ocr_used": true,
+      "route": "auto_approved",
+      "reasons": [],
+      "extraction_succeeded": true,
+      "mismatches": {},
+      "audit_id": 44
+    },
+    {
+      "fixture": "invoice-045-de-layout-1",
+      "fault_type": null,
+      "seconds": 15.095578124979511,
+      "ocr_used": true,
+      "route": "auto_approved",
+      "reasons": [],
+      "extraction_succeeded": true,
+      "mismatches": {},
+      "audit_id": 45
+    },
+    {
+      "fixture": "invoice-046-en-layout-2",
+      "fault_type": null,
+      "seconds": 8.403890374989714,
+      "ocr_used": true,
+      "route": "auto_approved",
+      "reasons": [],
+      "extraction_succeeded": true,
+      "mismatches": {},
+      "audit_id": 46
+    },
+    {
+      "fixture": "invoice-047-de-layout-3",
+      "fault_type": null,
+      "seconds": 8.597464208956808,
+      "ocr_used": true,
+      "route": "needs_review",
+      "reasons": [
+        "vendor_mismatch"
+      ],
+      "extraction_succeeded": true,
+      "mismatches": {
+        "vendor": {
+          "expected": "Demo Schönland",
+          "extracted": "Demo Schonland",
+          "type": "wrong_value"
+        }
+      },
+      "audit_id": 47
+    },
+    {
+      "fixture": "invoice-048-en-layout-4",
+      "fault_type": null,
+      "seconds": 10.070684875012375,
+      "ocr_used": true,
+      "route": "auto_approved",
+      "reasons": [],
+      "extraction_succeeded": true,
+      "mismatches": {},
+      "audit_id": 48
+    },
+    {
+      "fixture": "invoice-049-en-layout-1",
+      "fault_type": null,
+      "seconds": 8.829908375046216,
+      "ocr_used": true,
+      "route": "auto_approved",
+      "reasons": [],
+      "extraction_succeeded": true,
+      "mismatches": {
+        "line_items": {
+          "expected": [
+            {
+              "description": "Packing tape",
+              "quantity": "5",
+              "unit_price": "79.04",
+              "amount": "395.20"
+            },
+            {
+              "description": "Clipboard",
+              "quantity": "2",
+              "unit_price": "239.85",
+              "amount": "479.70"
+            },
+            {
+              "description": "Document tray",
+              "quantity": "4",
+              "unit_price": "106.89",
+              "amount": "427.56"
+            },
+            {
+              "description": "Cable organizer",
+              "quantity": "2",
+              "unit_price": "246.92",
+              "amount": "493.84"
+            },
+            {
+              "description": "Label roll",
+              "quantity": "9",
+              "unit_price": "229.65",
+              "amount": "2066.85"
+            }
+          ],
+          "extracted": [
+            {
+              "description": "Packing tape",
+              "quantity": null,
+              "unit_price": "79.04",
+              "amount": "395.2"
+            },
+            {
+              "description": "Clipboard",
+              "quantity": null,
+              "unit_price": "239.85",
+              "amount": "479.7"
+            },
+            {
+              "description": "Document tray",
+              "quantity": null,
+              "unit_price": "106.89",
+              "amount": "427.56"
+            },
+            {
+              "description": "Cable organizer",
+              "quantity": null,
+              "unit_price": "246.92",
+              "amount": "493.84"
+            },
+            {
+              "description": "Label roll",
+              "quantity": null,
+              "unit_price": "229.65",
+              "amount": "2066.85"
+            }
+          ],
+          "type": "missing"
+        }
+      },
+      "audit_id": 49
+    },
+    {
+      "fixture": "invoice-050-de-layout-2",
+      "fault_type": null,
+      "seconds": 9.45201841701055,
+      "ocr_used": true,
+      "route": "needs_review",
+      "reasons": [
+        "vendor_mismatch"
+      ],
+      "extraction_succeeded": true,
+      "mismatches": {
+        "vendor": {
+          "expected": "Demo Rust Gröttner Stiftung & Co. KG",
+          "extracted": "Gröttner Stiftung & Co. KG",
+          "type": "wrong_value"
+        }
+      },
+      "audit_id": 50
+    },
+    {
+      "fixture": "invoice-051-en-layout-3",
+      "fault_type": "wrong_total",
+      "seconds": 7.92654150002636,
+      "ocr_used": true,
+      "route": "needs_review",
+      "reasons": [
+        "total_mismatch",
+        "total_exceeds_po"
+      ],
+      "extraction_succeeded": true,
+      "mismatches": {},
+      "audit_id": 51
+    },
+    {
+      "fixture": "invoice-052-de-layout-4",
+      "fault_type": "wrong_total",
+      "seconds": 7.858643332961947,
+      "ocr_used": true,
+      "route": "auto_approved",
+      "reasons": [],
+      "extraction_succeeded": true,
+      "mismatches": {
+        "total": {
+          "expected": "4120.96",
+          "extracted": "4110.96",
+          "type": "wrong_value"
+        }
+      },
+      "audit_id": 52
+    },
+    {
+      "fixture": "invoice-053-de-layout-1",
+      "fault_type": "wrong_total",
+      "seconds": 8.302548540988937,
+      "ocr_used": true,
+      "route": "needs_review",
+      "reasons": [
+        "total_mismatch",
+        "total_exceeds_po"
+      ],
+      "extraction_succeeded": true,
+      "mismatches": {},
+      "audit_id": 53
+    },
+    {
+      "fixture": "invoice-054-en-layout-2",
+      "fault_type": "missing_po",
+      "seconds": 12.272718084044755,
+      "ocr_used": true,
+      "route": "needs_review",
+      "reasons": [
+        "missing_required_field:po_number",
+        "missing_po_number"
+      ],
+      "extraction_succeeded": true,
+      "mismatches": {},
+      "audit_id": 54
+    },
+    {
+      "fixture": "invoice-055-de-layout-3",
+      "fault_type": "missing_po",
+      "seconds": 9.438092084019445,
+      "ocr_used": true,
+      "route": "needs_review",
+      "reasons": [
+        "missing_required_field:po_number",
+        "missing_po_number"
+      ],
+      "extraction_succeeded": true,
+      "mismatches": {},
+      "audit_id": 55
+    },
+    {
+      "fixture": "invoice-056-en-layout-4",
+      "fault_type": "missing_po",
+      "seconds": 12.266186708002351,
+      "ocr_used": true,
+      "route": "needs_review",
+      "reasons": [
+        "missing_required_field:po_number",
+        "missing_po_number"
+      ],
+      "extraction_succeeded": true,
+      "mismatches": {},
+      "audit_id": 56
+    },
+    {
+      "fixture": "invoice-057-en-layout-1",
+      "fault_type": "unknown_po",
+      "seconds": 8.267104750033468,
+      "ocr_used": true,
+      "route": "needs_review",
+      "reasons": [
+        "unknown_po"
+      ],
+      "extraction_succeeded": true,
+      "mismatches": {},
+      "audit_id": 57
+    },
+    {
+      "fixture": "invoice-058-de-layout-2",
+      "fault_type": "unknown_po",
+      "seconds": 14.566542084037792,
+      "ocr_used": true,
+      "route": "needs_review",
+      "reasons": [
+        "unknown_po"
+      ],
+      "extraction_succeeded": true,
+      "mismatches": {
+        "vendor": {
+          "expected": "Demo Holsten Metz KGaA",
+          "extracted": "Holsten Metz KGaA",
+          "type": "wrong_value"
+        }
+      },
+      "audit_id": 58
+    },
+    {
+      "fixture": "invoice-059-en-layout-3",
+      "fault_type": "duplicate_invoice_number",
+      "seconds": 6.4545902910176665,
+      "ocr_used": true,
+      "route": "needs_review",
+      "reasons": [
+        "duplicate_invoice_number"
+      ],
+      "extraction_succeeded": true,
+      "mismatches": {},
+      "audit_id": 59
+    },
+    {
+      "fixture": "invoice-060-de-layout-4",
+      "fault_type": "duplicate_invoice_number",
+      "seconds": 12.52716254099505,
+      "ocr_used": true,
+      "route": "needs_review",
+      "reasons": [
+        "duplicate_invoice_number"
+      ],
+      "extraction_succeeded": true,
+      "mismatches": {},
+      "audit_id": 60
+    }
+  ]
+}
