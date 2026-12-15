@@ -8,6 +8,8 @@ EMPTY = "—"
 CURRENCY_SYMBOLS = {"EUR": "€", "USD": "$"}
 ROUTES = {"auto_approved": "Auto-approved", "needs_review": "Needs review"}
 REASON_LABELS = {
+    "ungrounded_amount": "An extracted amount does not match the document",
+    "ambiguous_amount": "A labelled amount could not be identified unambiguously",
     "missing_po_number": "Missing PO number",
     "unknown_po": "Purchase order not found",
     "vendor_mismatch": "Vendor differs from the purchase order",

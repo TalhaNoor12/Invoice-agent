@@ -10,7 +10,7 @@ from time import perf_counter
 from .audit import DEFAULT_AUDIT_DB, audit_transaction, record_decision, seen_invoice_number
 from .extract import ExtractionResult, Invoice, InvoiceLLMClient, configured_invoice_model, extract_invoice
 from .match import DEFAULT_PO_CSV, MatchResult, load_purchase_orders, match_purchase_order
-from .parse import OCRFailure, parse_pdf
+from .parse import OCRFailure, ParsedPDF, read_pdf
 from .route import Route, route_invoice
 from .validate import validate_invoice
 
@@ -38,6 +38,7 @@ def check_invoice(
     po_csv: str | Path = DEFAULT_PO_CSV,
     *,
     exclude_audit_id: int = 0,
+    source: ParsedPDF | None = None,
 ) -> InvoiceChecks:
     number = invoice.invoice_number
     seen = (
@@ -45,7 +46,7 @@ def check_invoice(
         and seen_invoice_number(connection, number, exclude_audit_id=exclude_audit_id) else ()
     )
     try:
-        failures = validate_invoice(invoice, seen)
+        failures = validate_invoice(invoice, seen, source=source)
     except ArithmeticError as exc:
         failures = [f"validation_failed: {exc}"]
     try:
@@ -59,21 +60,21 @@ def check_invoice(
 
 def _extract_pdf(
     path: str | Path | bytes, client: InvoiceLLMClient | None, model_name: str
-) -> tuple[ExtractionResult, bool | None]:
+) -> tuple[ExtractionResult, ParsedPDF | None, bool | None]:
     try:
-        text, ocr_used = parse_pdf(path)
+        source = read_pdf(path)
     except Exception as exc:
-        return ExtractionResult(error=f"parse_failed: {exc}"), True if isinstance(exc, OCRFailure) else None
-    if not text.strip():
-        return ExtractionResult(error="parse_failed: PDF contains no text"), ocr_used
+        return ExtractionResult(error=f"parse_failed: {exc}"), None, True if isinstance(exc, OCRFailure) else None
+    if not source.text.strip():
+        return ExtractionResult(error="parse_failed: PDF contains no text"), source, source.used_ocr
     try:
-        result = extract_invoice(text, client, model=model_name)
+        result = extract_invoice(source.text, client, model=model_name)
     except Exception as exc:
         result = ExtractionResult(error=str(exc))
     if result.error is not None or result.invoice is None:
         result = ExtractionResult(error=f"extraction_failed: {result.error or 'No invoice returned'}",
                                   rejected_fields=result.rejected_fields)
-    return result, ocr_used
+    return result, source, source.used_ocr
 
 
 def process_invoice(
@@ -90,12 +91,12 @@ def process_invoice(
     """Process a PDF and commit an audit record before returning its route."""
     started = perf_counter()
     model_name = configured_invoice_model()
-    extraction, ocr_used = _extract_pdf(pdf_bytes if pdf_bytes is not None else path, client, model_name)
+    extraction, source, ocr_used = _extract_pdf(pdf_bytes if pdf_bytes is not None else path, client, model_name)
 
     invoice = extraction.invoice
     failures = [extraction.error] if extraction.error is not None else []
     with audit_transaction(db_path) as connection:
-        checks = check_invoice(invoice, connection, po_csv) if invoice is not None else None
+        checks = check_invoice(invoice, connection, po_csv, source=source) if invoice is not None else None
         if checks is not None:
             failures.extend(checks.validation_failures)
         decision = route_invoice(invoice is not None, failures, checks.po_match if checks else None)

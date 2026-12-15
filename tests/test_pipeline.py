@@ -128,13 +128,10 @@ def test_unavailable_po_csv_routes_to_review(tmp_path: Path) -> None:
     assert json.loads(row["failures"]) == list(result.reasons)
 
 
-def test_concurrent_submissions_cannot_both_auto_approve(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
-) -> None:
+def test_concurrent_submissions_cannot_both_auto_approve(tmp_path: Path) -> None:
     db_path = tmp_path / "audit.sqlite3"
     reply, _ = fixture_reply(VALID)
     ready = Barrier(2)
-    monkeypatch.setattr("invoice_agent.pipeline.parse_pdf", lambda _: ("Invoice INV-0001", False))
 
     class ConcurrentClient(FakeClient):
         def chat(self, **request: Any) -> ollama.ChatResponse:

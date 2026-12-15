@@ -13,7 +13,7 @@ dependencies = [
     "mcp[cli]>=1.25,<2",
     "ollama",
     "pymupdf",
-    "pytesseract",
+    "pytesseract>=0.3.13",
     "pillow",
     "faker",
     "reportlab",

@@ -1,10 +1,13 @@
 """Deterministic invoice checks before purchase-order matching."""
 
+import re
+from collections import defaultdict
 from collections.abc import Collection
 from datetime import date
 from decimal import Decimal
 
 from .extract import Invoice
+from .parse import ParsedPDF, Word
 
 SUBTOTAL_TOLERANCE = Decimal("0.01")
 SUPPORTED_CURRENCIES = frozenset({"EUR", "USD"})
@@ -68,8 +71,94 @@ def _date_failure(invoice_date: date | None, today: date) -> str | None:
     return None
 
 
+AMOUNT_LABELS = {
+    "total": "total", "gesamtbetrag": "total", "summe": "total",
+    "subtotal": "subtotal", "zwischensumme": "subtotal",
+    "tax": "tax", "mwst": "tax", "mehrwertsteuer": "tax",
+}
+# Match entire tokens, including the sign. Never use a substring of a date,
+# invoice number, larger amount, or percentage as evidence.
+AMOUNT_TOKEN = re.compile(
+    r"(?<![\w.,/+\-])[-+]?\d+(?:[.,]\d+|[ ]\d{3}(?!\d))*"
+    r"(?![\w.,/+\-]|[ \t]*%)"
+)
+MONEY_FORMAT = re.compile(
+    r"(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d{1,2})?\Z"
+)
+
+
+def _amounts(text: str) -> list[Decimal]:
+    text = text.replace("\u00a0", " ").replace("\u202f", " ").replace("−", "-")
+    # OCR sometimes inserts whitespace immediately beside a decimal separator.
+    text = re.sub(r"(?<=\d)[ ]*([.,])[ ]*(?=\d)", r"\1", text)
+    values = []
+    for token in AMOUNT_TOKEN.finditer(text):
+        raw = token.group().replace(" ", "")
+        for spelling in (raw, raw.translate(str.maketrans(".,", ",."))):
+            if MONEY_FORMAT.fullmatch(spelling.lstrip("+-")):
+                values.append(Decimal(spelling.replace(",", "")))
+                break
+    return values
+
+
+def _same_row(a: Word, b: Word) -> bool:
+    overlap = min(a.bottom, b.bottom) - max(a.top, b.top)
+    return overlap >= 0.5 * min(a.bottom - a.top, b.bottom - b.top)
+
+
+def _labelled_amounts(pages: list[list[Word]]) -> dict[str, list[list[Decimal]]]:
+    rows = defaultdict(list)
+    for words in pages:
+        for label in words:
+            field = AMOUNT_LABELS.get(label.text.casefold().rstrip(".:"))
+            if field is None:
+                continue
+            row = sorted((w for w in words if _same_row(label, w)), key=lambda w: w.left)
+            before = [w for w in row if w.right <= label.left]
+            after = [w for w in row if w.left >= label.right]
+            # Ignore a bare word in the middle of a sentence (e.g. a line
+            # description). An isolated label can have another column to its left.
+            height = label.bottom - label.top
+            if before and after and label.left - before[-1].right < height and after[0].left - label.right < height:
+                following = after[0].text.casefold().strip("():.")
+                if following.isalpha() and following not in {"eur", "usd", *AMOUNT_LABELS}:
+                    continue
+            if any(w is not label and w.text.casefold().rstrip(".:") in AMOUNT_LABELS for w in row):
+                rows[field].append([])  # Multiple summary labels compete for the same row.
+                continue
+            parts = []
+            previous = row[0]
+            for word in row:
+                # A column gap must not turn two numbers into one grouped amount.
+                gap = word.left - previous.right
+                parts.extend(("\t" if gap > label.bottom - label.top else " ", word.text))
+                previous = word
+            rows[field].append(_amounts("".join(parts)))
+    return rows
+
+
+def grounding_failures(invoice: Invoice, source: ParsedPDF) -> list[str]:
+    printed = set(_amounts(source.text))
+    labelled = _labelled_amounts(source.page_words)
+    failures = []
+    for field in ("total", "subtotal", "tax"):
+        amount = getattr(invoice, field)
+        if amount is None:
+            continue  # The required-field check handles unreadable amounts.
+        rows = labelled.get(field, [])
+        if amount not in printed:
+            failures.append("ungrounded_amount")
+        if rows:
+            if any(len(row) != 1 for row in rows) or len({row[0] for row in rows}) != 1:
+                failures.append("ambiguous_amount")
+            elif rows[0][0] != amount:
+                failures.append("ungrounded_amount")
+    return list(dict.fromkeys(failures))
+
+
 def validate_invoice(
-    invoice: Invoice, seen_invoice_numbers: Collection[str], *, today: date | None = None
+    invoice: Invoice, seen_invoice_numbers: Collection[str], *, today: date | None = None,
+    source: ParsedPDF | None = None,
 ) -> list[str]:
     """Return the failed checks without changing the invoice or invoice-number history."""
     failures = _missing_fields(invoice)
@@ -91,4 +180,6 @@ def validate_invoice(
     if number and number.strip() and number in seen_invoice_numbers:
         failures.append("duplicate_invoice_number")
 
+    if source is not None:
+        failures.extend(grounding_failures(invoice, source))
     return failures

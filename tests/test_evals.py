@@ -58,9 +58,10 @@ def test_eval_scores_and_highlights_false_approval(
     assert report["invoices_processed"] == 3
     assert report["extraction_failures"] == 1
     assert report["average_seconds_per_invoice"] > 0
-    assert report["auto_approval_rate"] == pytest.approx(2 / 3)
-    assert report["faulty_wrongly_auto_approved"] == 1
-    assert report["wrongly_auto_approved_fixtures"] == [WRONG_TOTAL]
+    assert report["auto_approval_rate"] == pytest.approx(1 / 3)
+    assert report["faulty_wrongly_auto_approved"] == 0
+    assert report["wrongly_auto_approved_fixtures"] == []
+    assert report["invoices"][1]["reasons"] == ["ungrounded_amount"]
     assert report["field_accuracy"]["total"] == {"correct": 1, "total": 3, "accuracy": 1 / 3}
     assert report["field_accuracy"]["po_number"] == {"correct": 2, "total": 3, "accuracy": 2 / 3}
     assert report["field_accuracy"]["line_items"]["correct"] == 2
@@ -72,7 +73,7 @@ def test_eval_scores_and_highlights_false_approval(
 
     run.print_report(report)
     first_line = capsys.readouterr().out.splitlines()[0]
-    assert first_line == "FAULTY INVOICES WRONGLY AUTO-APPROVED: 1 / 2 (target: 0)"
+    assert first_line == "FAULTY INVOICES WRONGLY AUTO-APPROVED: 0 / 2 (target: 0)"
 
 
 def test_model_flag_and_comparison_cli(
@@ -274,11 +275,11 @@ def test_scan_scoring_and_checkpoint_ocr(fixtures: Path, tmp_path: Path, monkeyp
     shutil.copyfile(pdf.with_suffix(".json"), scan / pdf.with_suffix(".json").name)
     languages = []
 
-    def fake_ocr(image, *, lang):
+    def fake_ocr(image, extensions, *, lang):
         languages.append(lang)
-        return "Synthetic OCR invoice"
+        return ["Synthetic OCR invoice", ""]
 
-    monkeypatch.setattr(parse.pytesseract, "image_to_string", fake_ocr)
+    monkeypatch.setattr(parse.pytesseract, "run_and_get_multiple_output", fake_ocr)
     raw = truth.model_dump(mode="json")
     raw["total"] = f"{truth.total:,.2f}"
     raw["vendor"] = None

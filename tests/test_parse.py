@@ -24,7 +24,7 @@ def test_parse_text_invoice(
     def unexpected_ocr(*args: object, **kwargs: object) -> str:
         pytest.fail("A text invoice should not be sent to OCR")
 
-    monkeypatch.setattr(parse.pytesseract, "image_to_string", unexpected_ocr)
+    monkeypatch.setattr(parse.pytesseract, "run_and_get_multiple_output", unexpected_ocr)
 
     text, used_ocr = parse.parse_pdf(invoice)
 
@@ -49,16 +49,16 @@ def test_parse_scanned_page(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, wit
 
     ocr_calls = 0
 
-    def fake_ocr(image: Image.Image, *, lang: str) -> str:
+    def fake_ocr(image: Image.Image, extensions: list[str], *, lang: str) -> list[str]:
         nonlocal ocr_calls
         ocr_calls += 1
         assert lang == "eng+deu"
         assert image.mode == "RGB"
         assert image.width >= 2_400 and image.height >= 3_400
         assert any(low < high for low, high in image.getextrema())
-        return "Rechnung aus OCR\n"
+        return ["Rechnung aus OCR\n", ""]
 
-    monkeypatch.setattr(parse.pytesseract, "image_to_string", fake_ocr)
+    monkeypatch.setattr(parse.pytesseract, "run_and_get_multiple_output", fake_ocr)
 
     text, used_ocr = parse.parse_pdf(scan)
 
