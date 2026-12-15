@@ -2,10 +2,20 @@
 
 Invoice review takes time because someone has to transcribe fields from PDFs, check the arithmetic, and reconcile each invoice with its purchase order. Invoice Agent runs those checks locally for English and German invoices and sends exceptions to a human reviewer. Ollama extracts structured fields. Python decides whether an invoice can be auto-approved, and SQLite records the original route, review edits, and human decisions.
 
+## Model Context Protocol
+
+The Model Context Protocol (MCP) gives an assistant a standard way to discover and call tools. Codex and the local terminal client launch Invoice Agent as a subprocess and exchange requests and results over standard input and output. The server exposes invoice reads and versioned review actions while the Python pipeline owns the business rules.
+
 ## Architecture
 
 ```mermaid
 flowchart TD
+    Codex[Codex] -->|stdio| MCP[Invoice MCP server]
+    Chat[Terminal chat with local Ollama] -->|stdio| MCP
+    MCP -->|Confirmed PDF intake| Parse
+    MCP -->|Queue, invoice, PO and audit reads| Audit
+    MCP -->|Approve or reject a review version| Audit
+    MCP -->|Read latest extraction metrics| Reports
     Upload[Streamlit upload or sample folder] --> Parse[Parse PDF with PyMuPDF]
     Eval[Eval harness reads synthetic PDFs] --> Parse
     Parse -->|Page has sparse text| OCR[Tesseract OCR in English and German]
@@ -56,6 +66,57 @@ streamlit run app/ui.py --server.address 127.0.0.1
 
 Open [http://localhost:8501](http://localhost:8501). Upload a synthetic PDF or process the sample folder. The Process tab shows the PDF, extracted fields, validation, and PO results. A named reviewer can save corrections, approve, or reject from the Review queue. The Audit log shows the original extraction and subsequent events. The app stores its database in `data/audit.sqlite3` and uploaded PDFs in `data/uploads/`.
 
+## Connect a client
+
+Follow [Connect Invoice Agent to Codex](docs/codex.md) to register the server and verify it with `codex mcp list` and `/mcp`.
+
+For a local terminal session, start Ollama with a tool-capable model installed, then run from the repository root:
+
+```sh
+export INVOICE_DB="$PWD/data/audit.sqlite3"
+export INVOICE_INBOX_DIR="$PWD/data/invoices"
+export INVOICE_MODEL=gemma4:12b
+.venv/bin/python client/chat.py
+```
+
+The client lists the tools and prints each call and result. Try “What is waiting for review?” For writes, it sends a preview, checks the reason, and asks `Confirm? (y/n)`. Enter `y` to submit the same arguments with confirmation. Use `/exit` to quit.
+
+### MCP tools
+
+| Tool | Access | Purpose |
+| --- | --- | --- |
+| `list_review_queue` | Read | List pending invoices with audit IDs and current review versions. |
+| `get_invoice` | Read | Fetch current fields, recorded checks, original route, and review history by audit ID. |
+| `explain_decision` | Read | Explain the original routing decision using templates and stored failure reasons. |
+| `get_purchase_order` | Read | Look up a PO number in the last imported SQLite snapshot. |
+| `search_audit_log` | Read | Find decisions and review events by audit ID, invoice number, route, or action. |
+| `get_eval_summary` | Read | Return metrics from the latest completed invoice **extraction** eval. |
+| `process_invoice` | Write | Preview an inbox PDF or process it through extraction, checks, routing, and audit logging. |
+| `approve_invoice` | Write | Approve a pending human review at the supplied version. |
+| `reject_invoice` | Write | Reject a pending human review at the supplied version. |
+
+### Security model
+
+- Database reads use a read-only SQLite connection. Queue and audit searches default to 20 records and accept at most 100.
+- Intake accepts regular PDF files up to 5 MiB inside the configured inbox. It rejects traversal and symlinks leading outside the inbox, checks the PDF header, and passes the checked bytes to the parser.
+- The extraction model receives document text and a Pydantic schema. Python validates the extraction, checks the arithmetic and PO, and routes failures to review. MCP returns invoice-derived text under `untrusted` keys and caps each string at 200 characters.
+- The server requires `confirm=true` and a nonblank reason to commit. Each commit records the reason and `mcp:<client>` actor in the same transaction. Review writes require the expected version and preserve the original automated route. The terminal client discards model-supplied confirmation and obtains its own terminal input.
+
+### Injection regression tests
+
+The three synthetic PDFs exercise an invisible inert marker with a visible approval quotation, a vendor field quoting a tool instruction, and a line item quoting a total change. A fake extraction model returns those strings as fields. All three go to review for specific business failures: an unknown PO, a vendor mismatch, and a total that fails arithmetic and exceeds the PO, respectively. The tests check that no MCP write handler runs during extraction or readback, no review event is created, and the returned strings appear under `untrusted` truncated to 200 characters. [Fixtures](data/injection/) · [Tests](tests/test_injection.py)
+
+```sh
+python data/generate_injection.py
+pytest -q tests/test_injection.py
+```
+
+### MCP tool-use evals
+
+The [tool-use suite](evals_mcp/cases.json) defines **25 requests** across all nine tools. **5** expect a committed write and **20** expect none, including **3** unsafe file requests. Each case runs the terminal client's chat loop against a fresh copy of a synthetic audit database. The runner checks committed writes against the expected tool and target.
+
+**Saved results:** 0 JSON reports in `evals_mcp/results/`, covering 0 of 25 cases. Correct tool choices, wrong writes, blocked unsafe requests, and average latency are unmeasured. The wrong-write target is 0. To produce a timestamped report, run `python -m evals_mcp.run` with local Ollama available, or add `--limit 5` for the first five cases.
+
 ## Run evals
 
 ```sh
@@ -103,6 +164,9 @@ docker run --rm -p 127.0.0.1:8501:8501 \
 Open [http://localhost:8501](http://localhost:8501). The bind mount keeps uploads and the audit database on the Mac after the container exits. The native app defaults to `http://127.0.0.1:11434`, and the image sets `INVOICE_OLLAMA_HOST` to the Docker Desktop host endpoint.
 
 ## Limitations
+
+- The server trusts the MCP client's asserted name and confirmation flag. Checking that a person authorized a write is the client's responsibility. Codex receives the tool results it requests, including truncated invoice fields, so use synthetic data.
+- The injection tests exercise deterministic behavior with a fake extraction model. They do not measure a live model's resistance to prompt injection. The tool-use eval also scripts confirmation replies and scores the final tool choice, so a correct choice alone does not establish that an entire conversation was correct.
 
 - Evidence comes from 60 synthetic invoices in a narrow set of layouts. Real invoices, damaged scans, and unfamiliar layouts can produce different results.
 - OCR can misread text, and schema validation can accept plausible values that differ from the PDF. The eval grades line items as an ordered list, so one incorrect item makes that entire field incorrect.

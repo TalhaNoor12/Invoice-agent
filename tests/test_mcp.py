@@ -129,3 +129,14 @@ def test_latest_completed_report(tools: InvoiceTools) -> None:
     summary = tools.get_eval_summary()
     assert summary.metrics.model == "latest"
     assert "invoices" not in summary.metrics.model_dump()
+
+
+def test_server_uses_configured_database(tmp_path: Path, monkeypatch) -> None:
+    from invoice_mcp.server import create_server
+
+    path = tmp_path / "selected.sqlite3"
+    with audit.audit_transaction(path) as connection:
+        audit.record_decision(connection, VALID, "test", None, RouteDecision("needs_review", ("parse_failed",)))
+    monkeypatch.setenv("INVOICE_DB", str(path))
+    _, output = asyncio.run(create_server().call_tool("list_review_queue", {}))
+    assert output["items"] == [{"audit_id": 1, "version": 0, "untrusted": {"invoice_number": None}}]
