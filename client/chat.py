@@ -97,10 +97,29 @@ async def dispatch(session: ClientSession, tools: dict[str, ChatTool], call: oll
     return result_text(await invoke(session, name, {**args, "confirm": True}))
 
 
+async def chat_turn(line: str, messages: list[dict[str, Any]], session: ClientSession,
+                    model: ollama.AsyncClient, tools: dict[str, ChatTool], model_name: str,
+                    ask: Callable[[str], str]) -> bool:
+    """Run one user turn. Return false if the tool round limit was reached."""
+    definitions = [tool.definition for tool in tools.values()]
+    messages.append({"role": "user", "content": line})
+    for _ in range(12):
+        response = await model.chat(model=model_name, messages=messages, tools=definitions)
+        message = ollama.Message.model_validate(response.message)
+        messages.append(message.model_dump(exclude_none=True))
+        if message.content:
+            print(message.content)
+        if not message.tool_calls:
+            return True
+        for call in message.tool_calls:
+            content = await dispatch(session, tools, call, ask)
+            messages.append({"role": "tool", "tool_name": call.function.name, "content": content})
+    return False
+
+
 async def chat(session: ClientSession, model: ollama.AsyncClient, ask: Callable[[str], str] = input) -> None:
     tools = await discover(session)
     print("Tools:", ", ".join(tools))
-    definitions = [tool.definition for tool in tools.values()]
     model_name = configured_invoice_model()
     messages: list[dict[str, Any]] = [{"role": "system", "content": SYSTEM}]
     while True:
@@ -110,19 +129,7 @@ async def chat(session: ClientSession, model: ollama.AsyncClient, ask: Callable[
                 return
             if not line:
                 continue
-            messages.append({"role": "user", "content": line})
-            for _ in range(12):
-                response = await model.chat(model=model_name, messages=messages, tools=definitions)
-                message = ollama.Message.model_validate(response.message)
-                messages.append(message.model_dump(exclude_none=True))
-                if message.content:
-                    print(message.content)
-                if not message.tool_calls:
-                    break
-                for call in message.tool_calls:
-                    content = await dispatch(session, tools, call, ask)
-                    messages.append({"role": "tool", "tool_name": call.function.name, "content": content})
-            else:
+            if not await chat_turn(line, messages, session, model, tools, model_name, ask):
                 print("Tool round limit reached. Enter another message to continue.")
         except EOFError:
             return
