@@ -1,0 +1,55 @@
+{
+  "vendor": "Demo Ernst KG",
+  "invoice_number": "RE-2026-0010",
+  "date": "2025-10-17",
+  "currency": "EUR",
+  "line_items": [
+    {
+      "description": "Etikettenrolle",
+      "quantity": 1,
+      "unit_price": "168.30",
+      "amount": "168.30"
+    },
+    {
+      "description": "Kabelhalter",
+      "quantity": 13,
+      "unit_price": "174.13",
+      "amount": "2263.69"
+    },
+    {
+      "description": "Aufbewahrungsbox",
+      "quantity": 3,
+      "unit_price": "109.10",
+      "amount": "327.30"
+    },
+    {
+      "description": "Schreibtischlampe",
+      "quantity": 3,
+      "unit_price": "132.65",
+      "amount": "397.95"
+    },
+    {
+      "description": "Ablagefach",
+      "quantity": 6,
+      "unit_price": "59.88",
+      "amount": "359.28"
+    },
+    {
+      "description": "Versandkarton",
+      "quantity": 14,
+      "unit_price": "205.36",
+      "amount": "2875.04"
+    },
+    {
+      "description": "Klebeband",
+      "quantity": 5,
+      "unit_price": "7.39",
+      "amount": "36.95"
+    }
+  ],
+  "subtotal": "6428.51",
+  "tax": "1221.42",
+  "total": "7649.93",
+  "po_number": "PO-0010",
+  "fault_type": null
+}

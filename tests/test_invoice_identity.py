@@ -74,7 +74,8 @@ def test_scan_identity(tmp_path, monkeypatch, stem, number, header, confidence, 
 def test_label_and_exact_token(label):
     tokens = [*label.split(), ":", "R/12345", "PO", "number:", "OTHER"]
     words = [Word(t, 50*i, 20, 50*i + 45, 30, 82.5) for i, t in enumerate(tokens)]
-    assert identity.labelled_numbers(words, 0) == [identity.NumberRead("R/12345", 0, 82.5)]
+    read, = identity.labelled_numbers(words, 0)
+    assert (read.number, read.page, read.confidence) == ("R/12345", 0, 82.5)
 
 
 def test_purchase_order_collision_outside_linked_order(tmp_path):
@@ -97,3 +98,42 @@ def test_vendor_pattern_configuration(tmp_path: Path, monkeypatch):
     assert identity.format_failure("B-123", "Other") is None
     config.write_text("patterns = ['(']")
     assert identity.format_failure("INV-0001", "Demo") == "invoice_number_config_invalid"
+
+
+CASES = json.loads((Path(__file__).parent / "regression_cases" / "scan_failures.json").read_text())
+
+
+@pytest.mark.parametrize("case", CASES, ids=[case["id"] for case in CASES])
+def test_historical_scan_gate_and_audit_evidence(case, tmp_path, monkeypatch):
+    pdf, = (VALID.parents[1] / "scans" / case["level"]).glob(f"invoice-{case['id']}-*.pdf")
+    fields = json.loads(fixture_reply(pdf)[0])
+    field = case["field"]
+    assert fields[field] == case["printed"]
+    fields[field] = case["extracted"]
+    lines = case["ocr"]
+    if field == "total":
+        # The adjacent columns are separate in OCR reading order. The existing
+        # amount-grounding tests also exercise their recorded word geometry.
+        lines = [f"Invoice number: {fields['invoice_number']}",
+                 *(f"{key} {value}" for key, value in zip(lines[:3], lines[3:], strict=True))]
+    else:
+        lines = [*lines, *(f"{key}: {fields[key]}" for key in ("subtotal", "tax", "total"))]
+
+    monkeypatch.setattr(parse.pytesseract, "run_and_get_multiple_output",
+                        lambda *args, **kw: ocr_output(lines, case["extracted"], 65))
+    monkeypatch.setattr("invoice_agent.evidence.ocr_version", lambda: "5.5.5")
+    db = tmp_path / "audit.sqlite3"
+    result = process_invoice(pdf, db_path=db, client=FakeClient(json.dumps(fields)))
+    assert result.route == "needs_review"
+    assert case["gate"] in result.reasons
+    row, = audit_rows(db)
+    evidence = json.loads(row["evidence_json"])
+    assert evidence["ocr_engine_version"] == "5.5.5"
+    assert set(evidence["fields"]) == {"total", "tax", "currency", "po_number", "invoice_number"}
+    assert case["gate"] in evidence["fields"][field]["gate_reasons"]
+    words = evidence["fields"][field]["tokens"]
+    assert all(len(word["bbox"]) == 4 and word["confidence"] is not None and word["dpi"] == 300 for word in words)
+    if case["id"] == "002":
+        assert "invoice_number_not_found" in evidence["fields"][field]["gate_reasons"]
+    else:
+        assert words

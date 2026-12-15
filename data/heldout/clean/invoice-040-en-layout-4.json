@@ -1,0 +1,37 @@
+{
+  "vendor": "Demo Villa, Cox and Palmer",
+  "invoice_number": "INV-0040",
+  "date": "2025-06-27",
+  "currency": "EUR",
+  "line_items": [
+    {
+      "description": "Clipboard",
+      "quantity": 14,
+      "unit_price": "123.78",
+      "amount": "1732.92"
+    },
+    {
+      "description": "Shipping box",
+      "quantity": 12,
+      "unit_price": "156.34",
+      "amount": "1876.08"
+    },
+    {
+      "description": "Packing tape",
+      "quantity": 3,
+      "unit_price": "208.98",
+      "amount": "626.94"
+    },
+    {
+      "description": "Document tray",
+      "quantity": 8,
+      "unit_price": "37.62",
+      "amount": "300.96"
+    }
+  ],
+  "subtotal": "4536.90",
+  "tax": "340.27",
+  "total": "4877.17",
+  "po_number": "PO-0040",
+  "fault_type": null
+}

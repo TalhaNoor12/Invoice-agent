@@ -1,0 +1,37 @@
+{
+  "vendor": "Demo Köster Peukert AG",
+  "invoice_number": "RE-2026-0055",
+  "date": "2025-12-17",
+  "currency": "EUR",
+  "line_items": [
+    {
+      "description": "Klemmbrett",
+      "quantity": 12,
+      "unit_price": "72.35",
+      "amount": "868.20"
+    },
+    {
+      "description": "Kabelhalter",
+      "quantity": 2,
+      "unit_price": "27.82",
+      "amount": "55.64"
+    },
+    {
+      "description": "Klebeband",
+      "quantity": 4,
+      "unit_price": "140.95",
+      "amount": "563.80"
+    },
+    {
+      "description": "Versandkarton",
+      "quantity": 2,
+      "unit_price": "48.59",
+      "amount": "97.18"
+    }
+  ],
+  "subtotal": "1584.82",
+  "tax": "301.12",
+  "total": "1885.94",
+  "po_number": null,
+  "fault_type": "missing_po"
+}

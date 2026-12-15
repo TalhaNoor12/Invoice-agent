@@ -1,0 +1,43 @@
+{
+  "vendor": "Demo Cole, Barry and Johnson",
+  "invoice_number": "INV-0049",
+  "date": "2025-11-05",
+  "currency": "EUR",
+  "line_items": [
+    {
+      "description": "Document tray",
+      "quantity": 15,
+      "unit_price": "35.67",
+      "amount": "535.05"
+    },
+    {
+      "description": "Label roll",
+      "quantity": 11,
+      "unit_price": "57.00",
+      "amount": "627.00"
+    },
+    {
+      "description": "Packing tape",
+      "quantity": 9,
+      "unit_price": "126.35",
+      "amount": "1137.15"
+    },
+    {
+      "description": "Storage bin",
+      "quantity": 8,
+      "unit_price": "238.65",
+      "amount": "1909.20"
+    },
+    {
+      "description": "Shipping box",
+      "quantity": 5,
+      "unit_price": "183.99",
+      "amount": "919.95"
+    }
+  ],
+  "subtotal": "5128.35",
+  "tax": "384.63",
+  "total": "5512.98",
+  "po_number": "PO-0049",
+  "fault_type": null
+}

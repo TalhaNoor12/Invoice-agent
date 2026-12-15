@@ -1,0 +1,31 @@
+{
+  "vendor": "Demo Bond-Green",
+  "invoice_number": "INV-0011",
+  "date": "2025-08-19",
+  "currency": "USD",
+  "line_items": [
+    {
+      "description": "Cable organizer",
+      "quantity": 1,
+      "unit_price": "172.76",
+      "amount": "172.76"
+    },
+    {
+      "description": "Document tray",
+      "quantity": 8,
+      "unit_price": "183.91",
+      "amount": "1471.28"
+    },
+    {
+      "description": "Packing tape",
+      "quantity": 7,
+      "unit_price": "221.24",
+      "amount": "1548.68"
+    }
+  ],
+  "subtotal": "3192.72",
+  "tax": "239.45",
+  "total": "3432.17",
+  "po_number": "PO-0011",
+  "fault_type": null
+}

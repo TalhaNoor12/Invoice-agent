@@ -1,0 +1,37 @@
+{
+  "vendor": "Demo Weiß",
+  "invoice_number": "RE-2026-0029",
+  "date": "2025-07-09",
+  "currency": "USD",
+  "line_items": [
+    {
+      "description": "Etikettenrolle",
+      "quantity": 3,
+      "unit_price": "143.11",
+      "amount": "429.33"
+    },
+    {
+      "description": "Klemmbrett",
+      "quantity": 4,
+      "unit_price": "139.23",
+      "amount": "556.92"
+    },
+    {
+      "description": "Kabelhalter",
+      "quantity": 2,
+      "unit_price": "60.24",
+      "amount": "120.48"
+    },
+    {
+      "description": "Versandkarton",
+      "quantity": 2,
+      "unit_price": "118.90",
+      "amount": "237.80"
+    }
+  ],
+  "subtotal": "1344.53",
+  "tax": "255.46",
+  "total": "1599.99",
+  "po_number": "PO-0029",
+  "fault_type": null
+}

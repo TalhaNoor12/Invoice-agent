@@ -1,0 +1,37 @@
+{
+  "vendor": "Demo Gutierrez Ltd",
+  "invoice_number": "INV-0030",
+  "date": "2025-02-11",
+  "currency": "USD",
+  "line_items": [
+    {
+      "description": "Document tray",
+      "quantity": 5,
+      "unit_price": "231.44",
+      "amount": "1157.20"
+    },
+    {
+      "description": "Packing tape",
+      "quantity": 7,
+      "unit_price": "233.54",
+      "amount": "1634.78"
+    },
+    {
+      "description": "Label roll",
+      "quantity": 10,
+      "unit_price": "50.50",
+      "amount": "505.00"
+    },
+    {
+      "description": "Clipboard",
+      "quantity": 1,
+      "unit_price": "237.11",
+      "amount": "237.11"
+    }
+  ],
+  "subtotal": "3534.09",
+  "tax": "265.06",
+  "total": "3799.15",
+  "po_number": "PO-0030",
+  "fault_type": null
+}

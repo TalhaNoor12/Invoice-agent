@@ -1,0 +1,55 @@
+{
+  "vendor": "Demo Walker Group",
+  "invoice_number": "INV-0056",
+  "date": "2025-01-10",
+  "currency": "EUR",
+  "line_items": [
+    {
+      "description": "Storage bin",
+      "quantity": 10,
+      "unit_price": "239.04",
+      "amount": "2390.40"
+    },
+    {
+      "description": "Cable organizer",
+      "quantity": 3,
+      "unit_price": "16.26",
+      "amount": "48.78"
+    },
+    {
+      "description": "Shipping box",
+      "quantity": 8,
+      "unit_price": "133.67",
+      "amount": "1069.36"
+    },
+    {
+      "description": "Label roll",
+      "quantity": 9,
+      "unit_price": "176.42",
+      "amount": "1587.78"
+    },
+    {
+      "description": "Document tray",
+      "quantity": 9,
+      "unit_price": "14.16",
+      "amount": "127.44"
+    },
+    {
+      "description": "Desk lamp",
+      "quantity": 2,
+      "unit_price": "134.79",
+      "amount": "269.58"
+    },
+    {
+      "description": "Clipboard",
+      "quantity": 8,
+      "unit_price": "64.39",
+      "amount": "515.12"
+    }
+  ],
+  "subtotal": "6008.46",
+  "tax": "450.63",
+  "total": "6459.09",
+  "po_number": null,
+  "fault_type": "missing_po"
+}

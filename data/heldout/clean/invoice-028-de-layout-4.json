@@ -1,0 +1,61 @@
+{
+  "vendor": "Demo Carsten",
+  "invoice_number": "RE-2026-0028",
+  "date": "2025-08-07",
+  "currency": "USD",
+  "line_items": [
+    {
+      "description": "Klemmbrett",
+      "quantity": 12,
+      "unit_price": "36.99",
+      "amount": "443.88"
+    },
+    {
+      "description": "Klebeband",
+      "quantity": 7,
+      "unit_price": "53.90",
+      "amount": "377.30"
+    },
+    {
+      "description": "Ablagefach",
+      "quantity": 10,
+      "unit_price": "125.90",
+      "amount": "1259.00"
+    },
+    {
+      "description": "Aufbewahrungsbox",
+      "quantity": 9,
+      "unit_price": "94.12",
+      "amount": "847.08"
+    },
+    {
+      "description": "Versandkarton",
+      "quantity": 6,
+      "unit_price": "15.43",
+      "amount": "92.58"
+    },
+    {
+      "description": "Kabelhalter",
+      "quantity": 5,
+      "unit_price": "184.97",
+      "amount": "924.85"
+    },
+    {
+      "description": "Etikettenrolle",
+      "quantity": 5,
+      "unit_price": "188.11",
+      "amount": "940.55"
+    },
+    {
+      "description": "Schreibtischlampe",
+      "quantity": 9,
+      "unit_price": "216.31",
+      "amount": "1946.79"
+    }
+  ],
+  "subtotal": "6832.03",
+  "tax": "1298.09",
+  "total": "8130.12",
+  "po_number": "PO-0028",
+  "fault_type": null
+}

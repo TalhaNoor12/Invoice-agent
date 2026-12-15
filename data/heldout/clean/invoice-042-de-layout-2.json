@@ -1,0 +1,61 @@
+{
+  "vendor": "Demo Eberhardt",
+  "invoice_number": "RE-2026-0042",
+  "date": "2025-04-04",
+  "currency": "EUR",
+  "line_items": [
+    {
+      "description": "Versandkarton",
+      "quantity": 5,
+      "unit_price": "232.86",
+      "amount": "1164.30"
+    },
+    {
+      "description": "Klemmbrett",
+      "quantity": 4,
+      "unit_price": "23.29",
+      "amount": "93.16"
+    },
+    {
+      "description": "Klebeband",
+      "quantity": 9,
+      "unit_price": "90.40",
+      "amount": "813.60"
+    },
+    {
+      "description": "Aufbewahrungsbox",
+      "quantity": 15,
+      "unit_price": "33.89",
+      "amount": "508.35"
+    },
+    {
+      "description": "Schreibtischlampe",
+      "quantity": 8,
+      "unit_price": "84.75",
+      "amount": "678.00"
+    },
+    {
+      "description": "Ablagefach",
+      "quantity": 1,
+      "unit_price": "139.81",
+      "amount": "139.81"
+    },
+    {
+      "description": "Kabelhalter",
+      "quantity": 2,
+      "unit_price": "124.01",
+      "amount": "248.02"
+    },
+    {
+      "description": "Etikettenrolle",
+      "quantity": 7,
+      "unit_price": "197.06",
+      "amount": "1379.42"
+    }
+  ],
+  "subtotal": "5024.66",
+  "tax": "954.69",
+  "total": "5979.35",
+  "po_number": "PO-0042",
+  "fault_type": null
+}

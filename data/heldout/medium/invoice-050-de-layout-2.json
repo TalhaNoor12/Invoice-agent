@@ -1,0 +1,37 @@
+{
+  "vendor": "Demo Rosenow",
+  "invoice_number": "RE-2026-0050",
+  "date": "2025-10-15",
+  "currency": "EUR",
+  "line_items": [
+    {
+      "description": "Ablagefach",
+      "quantity": 5,
+      "unit_price": "73.36",
+      "amount": "366.80"
+    },
+    {
+      "description": "Schreibtischlampe",
+      "quantity": 7,
+      "unit_price": "37.77",
+      "amount": "264.39"
+    },
+    {
+      "description": "Klebeband",
+      "quantity": 15,
+      "unit_price": "154.07",
+      "amount": "2311.05"
+    },
+    {
+      "description": "Kabelhalter",
+      "quantity": 9,
+      "unit_price": "216.66",
+      "amount": "1949.94"
+    }
+  ],
+  "subtotal": "4892.18",
+  "tax": "929.51",
+  "total": "5821.69",
+  "po_number": "PO-0050",
+  "fault_type": null
+}

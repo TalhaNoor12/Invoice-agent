@@ -1,5 +1,6 @@
 """Generate reproducible image-only copies of the synthetic invoice corpus."""
 
+import argparse
 from dataclasses import dataclass
 from io import BytesIO
 from pathlib import Path
@@ -11,6 +12,7 @@ from PIL import Image, ImageChops, ImageFilter
 
 DATA = Path(__file__).resolve().parent
 SEED = 42
+HELDOUT_SEED = 2026042
 
 
 @dataclass(frozen=True)
@@ -61,5 +63,17 @@ def generate(source: Path = DATA / "invoices", output: Path = DATA / "scans", se
             copyfile(label, folder / label.name)
 
 
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--profile", choices=("default", "heldout"), default="default")
+    parser.add_argument("--seed", type=int)
+    args = parser.parse_args()
+    if args.profile == "heldout":
+        root = DATA / "heldout"
+        generate(root / "clean", root, args.seed if args.seed is not None else HELDOUT_SEED)
+    else:
+        generate(seed=args.seed if args.seed is not None else SEED)
+
+
 if __name__ == "__main__":
-    generate()
+    main()

@@ -16,6 +16,8 @@ from reportlab.pdfgen.canvas import Canvas
 from reportlab.platypus import Table, TableStyle
 
 DEFAULT_SEED = 42
+HELDOUT_SEED = 2026042
+HELDOUT_OFFSETS = tuple(map(Decimal, ("25.50", "-3.00", "1200.00")))
 CENT = Decimal("0.01")
 MARGIN = 48
 PAGE_WIDTH, PAGE_HEIGHT = A4
@@ -98,12 +100,12 @@ def make_invoice(index: int, language: str, currency: str, fake: Faker, rng: Ran
     )
 
 
-def apply_fault(invoice: Invoice, matching_invoice: Invoice, fault: str) -> Invoice:
+def apply_fault(invoice: Invoice, matching_invoice: Invoice, fault: str, offset: Decimal = Decimal("10.00")) -> Invoice:
     if fault == "wrong_total":
         return replace(
             matching_invoice,
             invoice_number=invoice.invoice_number,
-            total=matching_invoice.total + Decimal("10.00"),
+            total=matching_invoice.total + offset,
             fault_type=fault,
         )
     if fault == "missing_po":
@@ -215,13 +217,13 @@ def write_pdf(path: Path, invoice: Invoice, language: str, layout: int) -> None:
     pdf.save()
 
 
-def generate(output_dir: Path, seed: int = DEFAULT_SEED) -> None:
+def generate(output_dir: Path, seed: int = DEFAULT_SEED, *, heldout: bool = False) -> None:
     rng = Random(seed)
     fakers = {"en": Faker("en_US"), "de": Faker("de_DE")}
     for fake in fakers.values():
         fake.seed_instance(seed)
 
-    invoice_dir = output_dir / "invoices"
+    invoice_dir = output_dir / ("clean" if heldout else "invoices")
     invoice_dir.mkdir(parents=True, exist_ok=True)
     valid_invoices: list[Invoice] = []
     for index in range(50 + len(FAULTS)):
@@ -229,12 +231,18 @@ def generate(output_dir: Path, seed: int = DEFAULT_SEED) -> None:
         language = ("en", "de")[(layout + batch) % 2]
         currency = ("EUR", "USD")[(layout // 2 + batch) % 2]
         invoice = make_invoice(index, language, currency, fakers[language], rng)
+        if heldout and language == "de":
+            invoice = replace(invoice, invoice_number=f"RE-2026-{index + 1:04d}")
         if index < 50:
             valid_invoices.append(invoice)
         else:
             # Four batches earlier is valid and has the same layout, language, and currency.
             matching_invoice = valid_invoices[index - 4 * len(ACCENTS)]
-            invoice = apply_fault(invoice, matching_invoice, FAULTS[index - 50])
+            fault = FAULTS[index - 50]
+            if heldout and fault == "wrong_total":
+                invoice = apply_fault(invoice, matching_invoice, fault, HELDOUT_OFFSETS[index - 50])
+            else:
+                invoice = apply_fault(invoice, matching_invoice, fault)
 
         fixture = invoice_dir / f"invoice-{index + 1:03d}-{language}-layout-{layout + 1}"
         write_pdf(fixture.with_suffix(".pdf"), invoice, language, layout)
@@ -246,13 +254,23 @@ def generate(output_dir: Path, seed: int = DEFAULT_SEED) -> None:
         writer.writeheader()
         writer.writerows({field: getattr(invoice, field) for field in PO_FIELDS} for invoice in valid_invoices)
 
+    if heldout:
+        (output_dir / "invoice_numbers.toml").write_text(
+            r"patterns = ['INV-\d{4}', 'RE-2026-\d{4}']" + "\n", encoding="utf-8"
+        )
+
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output-dir", type=Path, default=Path(__file__).resolve().parent)
-    parser.add_argument("--seed", type=int, default=DEFAULT_SEED)
+    parser.add_argument("--output-dir", type=Path)
+    parser.add_argument("--seed", type=int)
+    parser.add_argument("--profile", choices=("default", "heldout"), default="default")
     args = parser.parse_args()
-    generate(args.output_dir, args.seed)
+    data = Path(__file__).resolve().parent
+    heldout = args.profile == "heldout"
+    output = args.output_dir or (data / "heldout" if heldout else data)
+    seed = args.seed if args.seed is not None else (HELDOUT_SEED if heldout else DEFAULT_SEED)
+    generate(output, seed, heldout=heldout)
 
 
 if __name__ == "__main__":

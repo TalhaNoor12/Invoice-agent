@@ -1,0 +1,43 @@
+{
+  "vendor": "Demo Miller-Chapman",
+  "invoice_number": "INV-0001",
+  "date": "2025-09-30",
+  "currency": "EUR",
+  "line_items": [
+    {
+      "description": "Shipping box",
+      "quantity": 1,
+      "unit_price": "231.13",
+      "amount": "231.13"
+    },
+    {
+      "description": "Desk lamp",
+      "quantity": 13,
+      "unit_price": "217.22",
+      "amount": "2823.86"
+    },
+    {
+      "description": "Label roll",
+      "quantity": 3,
+      "unit_price": "50.94",
+      "amount": "152.82"
+    },
+    {
+      "description": "Cable organizer",
+      "quantity": 8,
+      "unit_price": "91.53",
+      "amount": "732.24"
+    },
+    {
+      "description": "Clipboard",
+      "quantity": 1,
+      "unit_price": "47.89",
+      "amount": "47.89"
+    }
+  ],
+  "subtotal": "3987.94",
+  "tax": "299.10",
+  "total": "4287.04",
+  "po_number": "PO-0001",
+  "fault_type": null
+}

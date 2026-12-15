@@ -1,0 +1,55 @@
+{
+  "vendor": "Demo Jacob KG",
+  "invoice_number": "RE-2026-0034",
+  "date": "2025-11-30",
+  "currency": "EUR",
+  "line_items": [
+    {
+      "description": "Schreibtischlampe",
+      "quantity": 11,
+      "unit_price": "141.67",
+      "amount": "1558.37"
+    },
+    {
+      "description": "Klemmbrett",
+      "quantity": 13,
+      "unit_price": "144.60",
+      "amount": "1879.80"
+    },
+    {
+      "description": "Kabelhalter",
+      "quantity": 6,
+      "unit_price": "182.28",
+      "amount": "1093.68"
+    },
+    {
+      "description": "Versandkarton",
+      "quantity": 9,
+      "unit_price": "10.71",
+      "amount": "96.39"
+    },
+    {
+      "description": "Etikettenrolle",
+      "quantity": 8,
+      "unit_price": "235.88",
+      "amount": "1887.04"
+    },
+    {
+      "description": "Klebeband",
+      "quantity": 8,
+      "unit_price": "157.87",
+      "amount": "1262.96"
+    },
+    {
+      "description": "Ablagefach",
+      "quantity": 11,
+      "unit_price": "162.00",
+      "amount": "1782.00"
+    }
+  ],
+  "subtotal": "9560.24",
+  "tax": "1816.45",
+  "total": "11376.69",
+  "po_number": "PO-0034",
+  "fault_type": null
+}

@@ -1,0 +1,43 @@
+{
+  "vendor": "Demo Wulff Textor GmbH",
+  "invoice_number": "RE-2026-0044",
+  "date": "2025-05-14",
+  "currency": "USD",
+  "line_items": [
+    {
+      "description": "Klebeband",
+      "quantity": 13,
+      "unit_price": "211.94",
+      "amount": "2755.22"
+    },
+    {
+      "description": "Klemmbrett",
+      "quantity": 4,
+      "unit_price": "180.47",
+      "amount": "721.88"
+    },
+    {
+      "description": "Schreibtischlampe",
+      "quantity": 11,
+      "unit_price": "207.96",
+      "amount": "2287.56"
+    },
+    {
+      "description": "Kabelhalter",
+      "quantity": 11,
+      "unit_price": "159.63",
+      "amount": "1755.93"
+    },
+    {
+      "description": "Etikettenrolle",
+      "quantity": 5,
+      "unit_price": "226.77",
+      "amount": "1133.85"
+    }
+  ],
+  "subtotal": "8654.44",
+  "tax": "1644.34",
+  "total": "10298.78",
+  "po_number": "PO-0044",
+  "fault_type": null
+}

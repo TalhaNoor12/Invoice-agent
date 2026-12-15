@@ -1,0 +1,61 @@
+{
+  "vendor": "Demo Foley-Woods",
+  "invoice_number": "INV-0048",
+  "date": "2025-04-22",
+  "currency": "EUR",
+  "line_items": [
+    {
+      "description": "Cable organizer",
+      "quantity": 15,
+      "unit_price": "211.13",
+      "amount": "3166.95"
+    },
+    {
+      "description": "Clipboard",
+      "quantity": 9,
+      "unit_price": "19.30",
+      "amount": "173.70"
+    },
+    {
+      "description": "Storage bin",
+      "quantity": 4,
+      "unit_price": "32.87",
+      "amount": "131.48"
+    },
+    {
+      "description": "Document tray",
+      "quantity": 13,
+      "unit_price": "235.38",
+      "amount": "3059.94"
+    },
+    {
+      "description": "Packing tape",
+      "quantity": 8,
+      "unit_price": "118.33",
+      "amount": "946.64"
+    },
+    {
+      "description": "Label roll",
+      "quantity": 7,
+      "unit_price": "51.68",
+      "amount": "361.76"
+    },
+    {
+      "description": "Shipping box",
+      "quantity": 15,
+      "unit_price": "198.47",
+      "amount": "2977.05"
+    },
+    {
+      "description": "Desk lamp",
+      "quantity": 14,
+      "unit_price": "201.27",
+      "amount": "2817.78"
+    }
+  ],
+  "subtotal": "13635.30",
+  "tax": "1022.65",
+  "total": "14657.95",
+  "po_number": "PO-0048",
+  "fault_type": null
+}

@@ -1,0 +1,55 @@
+{
+  "vendor": "Demo Schmidt Ltd",
+  "invoice_number": "INV-0008",
+  "date": "2025-11-12",
+  "currency": "EUR",
+  "line_items": [
+    {
+      "description": "Desk lamp",
+      "quantity": 4,
+      "unit_price": "171.22",
+      "amount": "684.88"
+    },
+    {
+      "description": "Shipping box",
+      "quantity": 1,
+      "unit_price": "235.32",
+      "amount": "235.32"
+    },
+    {
+      "description": "Document tray",
+      "quantity": 10,
+      "unit_price": "239.36",
+      "amount": "2393.60"
+    },
+    {
+      "description": "Cable organizer",
+      "quantity": 8,
+      "unit_price": "179.48",
+      "amount": "1435.84"
+    },
+    {
+      "description": "Packing tape",
+      "quantity": 6,
+      "unit_price": "119.18",
+      "amount": "715.08"
+    },
+    {
+      "description": "Storage bin",
+      "quantity": 12,
+      "unit_price": "239.99",
+      "amount": "2879.88"
+    },
+    {
+      "description": "Label roll",
+      "quantity": 13,
+      "unit_price": "107.46",
+      "amount": "1396.98"
+    }
+  ],
+  "subtotal": "9741.58",
+  "tax": "730.62",
+  "total": "10472.20",
+  "po_number": "PO-0008",
+  "fault_type": null
+}

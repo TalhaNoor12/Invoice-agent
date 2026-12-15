@@ -1,0 +1,31 @@
+{
+  "vendor": "Demo Gute Lehmann GmbH & Co. KG",
+  "invoice_number": "RE-2026-0039",
+  "date": "2025-10-16",
+  "currency": "EUR",
+  "line_items": [
+    {
+      "description": "Klemmbrett",
+      "quantity": 14,
+      "unit_price": "217.56",
+      "amount": "3045.84"
+    },
+    {
+      "description": "Kabelhalter",
+      "quantity": 14,
+      "unit_price": "60.17",
+      "amount": "842.38"
+    },
+    {
+      "description": "Versandkarton",
+      "quantity": 5,
+      "unit_price": "182.85",
+      "amount": "914.25"
+    }
+  ],
+  "subtotal": "4802.47",
+  "tax": "912.47",
+  "total": "5714.94",
+  "po_number": "PO-0039",
+  "fault_type": null
+}

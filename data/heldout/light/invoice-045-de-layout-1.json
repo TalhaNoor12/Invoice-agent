@@ -1,0 +1,55 @@
+{
+  "vendor": "Demo Häring Linke AG",
+  "invoice_number": "RE-2026-0045",
+  "date": "2025-04-10",
+  "currency": "USD",
+  "line_items": [
+    {
+      "description": "Aufbewahrungsbox",
+      "quantity": 3,
+      "unit_price": "212.81",
+      "amount": "638.43"
+    },
+    {
+      "description": "Etikettenrolle",
+      "quantity": 4,
+      "unit_price": "195.83",
+      "amount": "783.32"
+    },
+    {
+      "description": "Versandkarton",
+      "quantity": 1,
+      "unit_price": "224.29",
+      "amount": "224.29"
+    },
+    {
+      "description": "Klemmbrett",
+      "quantity": 10,
+      "unit_price": "64.99",
+      "amount": "649.90"
+    },
+    {
+      "description": "Kabelhalter",
+      "quantity": 10,
+      "unit_price": "54.49",
+      "amount": "544.90"
+    },
+    {
+      "description": "Klebeband",
+      "quantity": 15,
+      "unit_price": "31.18",
+      "amount": "467.70"
+    },
+    {
+      "description": "Ablagefach",
+      "quantity": 9,
+      "unit_price": "50.52",
+      "amount": "454.68"
+    }
+  ],
+  "subtotal": "3763.22",
+  "tax": "715.01",
+  "total": "4478.23",
+  "po_number": "PO-0045",
+  "fault_type": null
+}

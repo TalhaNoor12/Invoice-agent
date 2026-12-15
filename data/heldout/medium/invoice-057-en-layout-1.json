@@ -1,0 +1,43 @@
+{
+  "vendor": "Demo Elliott, Hooper and Harrison",
+  "invoice_number": "INV-0057",
+  "date": "2025-02-19",
+  "currency": "EUR",
+  "line_items": [
+    {
+      "description": "Clipboard",
+      "quantity": 14,
+      "unit_price": "204.58",
+      "amount": "2864.12"
+    },
+    {
+      "description": "Label roll",
+      "quantity": 12,
+      "unit_price": "23.41",
+      "amount": "280.92"
+    },
+    {
+      "description": "Document tray",
+      "quantity": 9,
+      "unit_price": "79.98",
+      "amount": "719.82"
+    },
+    {
+      "description": "Shipping box",
+      "quantity": 2,
+      "unit_price": "3.85",
+      "amount": "7.70"
+    },
+    {
+      "description": "Desk lamp",
+      "quantity": 4,
+      "unit_price": "87.64",
+      "amount": "350.56"
+    }
+  ],
+  "subtotal": "4223.12",
+  "tax": "316.73",
+  "total": "4539.85",
+  "po_number": "UNKNOWN-PO-0057",
+  "fault_type": "unknown_po"
+}

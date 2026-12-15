@@ -1,0 +1,61 @@
+{
+  "vendor": "Demo Perez, Evans and Peters",
+  "invoice_number": "INV-0025",
+  "date": "2025-12-16",
+  "currency": "EUR",
+  "line_items": [
+    {
+      "description": "Cable organizer",
+      "quantity": 7,
+      "unit_price": "157.53",
+      "amount": "1102.71"
+    },
+    {
+      "description": "Desk lamp",
+      "quantity": 6,
+      "unit_price": "114.65",
+      "amount": "687.90"
+    },
+    {
+      "description": "Document tray",
+      "quantity": 10,
+      "unit_price": "60.12",
+      "amount": "601.20"
+    },
+    {
+      "description": "Clipboard",
+      "quantity": 6,
+      "unit_price": "157.82",
+      "amount": "946.92"
+    },
+    {
+      "description": "Storage bin",
+      "quantity": 4,
+      "unit_price": "232.43",
+      "amount": "929.72"
+    },
+    {
+      "description": "Shipping box",
+      "quantity": 12,
+      "unit_price": "172.91",
+      "amount": "2074.92"
+    },
+    {
+      "description": "Packing tape",
+      "quantity": 12,
+      "unit_price": "38.62",
+      "amount": "463.44"
+    },
+    {
+      "description": "Label roll",
+      "quantity": 11,
+      "unit_price": "207.92",
+      "amount": "2287.12"
+    }
+  ],
+  "subtotal": "9093.93",
+  "tax": "682.04",
+  "total": "9775.97",
+  "po_number": "PO-0025",
+  "fault_type": null
+}

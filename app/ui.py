@@ -66,7 +66,9 @@ def show_pdf(file: str, key: str) -> None:
         st.info("The PDF preview is unavailable.")
 
 
-def show_checks(checks_json: str | None, failures_json: str, invoice_json: str | None) -> None:
+def show_checks(
+    checks_json: str | None, failures_json: str, invoice_json: str | None, evidence_json: str | None = None,
+) -> None:
     if checks_json is None:
         st.info("Validation and PO match results are unavailable for this decision.")
     checks = json.loads(checks_json or "{}")
@@ -84,6 +86,13 @@ def show_checks(checks_json: str | None, failures_json: str, invoice_json: str |
     reasons = (checks["validation_failures"] + match["reasons"]) if match is not None else json.loads(failures_json)
     for reason in reasons:
         st.text(reason)
+    evidence = json.loads(evidence_json) if evidence_json else {}
+    field_reasons = [
+        {"Field": field.replace("_", " ").title(), "Gate": reason, "Reason": format_reason(reason)}
+        for field, detail in evidence.get("fields", {}).items() for reason in detail["gate_reasons"]
+    ]
+    if field_reasons:
+        st.dataframe(field_reasons, hide_index=True, width="stretch")
 
 
 def show_invoice_details(entry: sqlite3.Row) -> None:
@@ -112,7 +121,7 @@ def show_invoice_details(entry: sqlite3.Row) -> None:
         else:
             st.info("No line items were extracted.")
     with checks_tab:
-        show_checks(entry["checks"], entry["failures"], entry["extracted_json"])
+        show_checks(entry["checks"], entry["failures"], entry["extracted_json"], dict(entry).get("evidence_json"))
 
 
 def process_files(paths: list[Path]) -> None:

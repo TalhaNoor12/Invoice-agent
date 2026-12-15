@@ -1,0 +1,37 @@
+{
+  "vendor": "Demo Bohnbach Löffler GbR",
+  "invoice_number": "RE-2026-0018",
+  "date": "2025-10-03",
+  "currency": "EUR",
+  "line_items": [
+    {
+      "description": "Ablagefach",
+      "quantity": 5,
+      "unit_price": "166.56",
+      "amount": "832.80"
+    },
+    {
+      "description": "Klemmbrett",
+      "quantity": 2,
+      "unit_price": "14.29",
+      "amount": "28.58"
+    },
+    {
+      "description": "Kabelhalter",
+      "quantity": 10,
+      "unit_price": "7.56",
+      "amount": "75.60"
+    },
+    {
+      "description": "Versandkarton",
+      "quantity": 6,
+      "unit_price": "215.50",
+      "amount": "1293.00"
+    }
+  ],
+  "subtotal": "2229.98",
+  "tax": "423.70",
+  "total": "2653.68",
+  "po_number": "PO-0018",
+  "fault_type": null
+}

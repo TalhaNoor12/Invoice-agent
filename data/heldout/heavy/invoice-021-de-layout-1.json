@@ -1,0 +1,49 @@
+{
+  "vendor": "Demo Hörle GmbH & Co. KG",
+  "invoice_number": "RE-2026-0021",
+  "date": "2025-03-03",
+  "currency": "USD",
+  "line_items": [
+    {
+      "description": "Ablagefach",
+      "quantity": 6,
+      "unit_price": "131.93",
+      "amount": "791.58"
+    },
+    {
+      "description": "Schreibtischlampe",
+      "quantity": 9,
+      "unit_price": "26.54",
+      "amount": "238.86"
+    },
+    {
+      "description": "Klemmbrett",
+      "quantity": 15,
+      "unit_price": "196.86",
+      "amount": "2952.90"
+    },
+    {
+      "description": "Aufbewahrungsbox",
+      "quantity": 9,
+      "unit_price": "44.64",
+      "amount": "401.76"
+    },
+    {
+      "description": "Klebeband",
+      "quantity": 8,
+      "unit_price": "52.19",
+      "amount": "417.52"
+    },
+    {
+      "description": "Etikettenrolle",
+      "quantity": 2,
+      "unit_price": "58.74",
+      "amount": "117.48"
+    }
+  ],
+  "subtotal": "4920.10",
+  "tax": "934.82",
+  "total": "5854.92",
+  "po_number": "PO-0021",
+  "fault_type": null
+}

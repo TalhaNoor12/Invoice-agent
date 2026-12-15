@@ -291,6 +291,8 @@ def test_scan_scoring_and_checkpoint_ocr(fixtures: Path, tmp_path: Path, monkeyp
     assert report["ocr_used"] == 1 and report["ocr_unknown"] == 0
     record, = report["invoices"]
     assert record["ocr_used"] is True and record["route"] == "needs_review"
+    assert record["decision_evidence"]["ocr_engine"] == "Tesseract"
+    assert record["decision_evidence"]["gate_reasons"] == record["reasons"]
     assert report["extraction_failures"] == 1
     assert report["errors_per_tier"] == {"critical": 1, "important": 1, "minor": 1}
     assert {k: v["type"] for k, v in record["mismatches"].items()} == {
@@ -309,6 +311,8 @@ def test_silent_errors_and_comparable_sets(fixtures: Path, tmp_path: Path) -> No
                                    client=FakeClient(json.dumps(reply)))
     assert report["faulty_wrongly_auto_approved"] == 0
     assert report["silent_critical_errors"] == 0 and report["silent_critical_fixtures"] == []
+    assert report["additional_correct_sent_to_review"] == 1
+    assert report["additional_correct_sent_to_review_fixtures"] == [VALID]
     assert set(report["invoices"][0]["reasons"]) == {"invoice_number_not_found", "invoice_number_format"}
     report_dir = tmp_path / "scans-medium"
     report_dir.mkdir()

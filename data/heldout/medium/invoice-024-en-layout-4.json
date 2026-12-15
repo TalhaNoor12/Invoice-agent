@@ -1,0 +1,55 @@
+{
+  "vendor": "Demo Lucas Inc",
+  "invoice_number": "INV-0024",
+  "date": "2025-05-01",
+  "currency": "EUR",
+  "line_items": [
+    {
+      "description": "Packing tape",
+      "quantity": 10,
+      "unit_price": "218.79",
+      "amount": "2187.90"
+    },
+    {
+      "description": "Shipping box",
+      "quantity": 3,
+      "unit_price": "243.73",
+      "amount": "731.19"
+    },
+    {
+      "description": "Cable organizer",
+      "quantity": 15,
+      "unit_price": "226.48",
+      "amount": "3397.20"
+    },
+    {
+      "description": "Label roll",
+      "quantity": 7,
+      "unit_price": "240.12",
+      "amount": "1680.84"
+    },
+    {
+      "description": "Clipboard",
+      "quantity": 14,
+      "unit_price": "41.57",
+      "amount": "581.98"
+    },
+    {
+      "description": "Storage bin",
+      "quantity": 8,
+      "unit_price": "193.10",
+      "amount": "1544.80"
+    },
+    {
+      "description": "Desk lamp",
+      "quantity": 6,
+      "unit_price": "177.04",
+      "amount": "1062.24"
+    }
+  ],
+  "subtotal": "11186.15",
+  "tax": "838.96",
+  "total": "12025.11",
+  "po_number": "PO-0024",
+  "fault_type": null
+}

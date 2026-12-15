@@ -1,0 +1,55 @@
+{
+  "vendor": "Demo Wagenknecht Kostolzin AG",
+  "invoice_number": "RE-2026-0012",
+  "date": "2025-08-15",
+  "currency": "USD",
+  "line_items": [
+    {
+      "description": "Etikettenrolle",
+      "quantity": 7,
+      "unit_price": "232.68",
+      "amount": "1628.76"
+    },
+    {
+      "description": "Versandkarton",
+      "quantity": 9,
+      "unit_price": "21.84",
+      "amount": "196.56"
+    },
+    {
+      "description": "Aufbewahrungsbox",
+      "quantity": 7,
+      "unit_price": "180.33",
+      "amount": "1262.31"
+    },
+    {
+      "description": "Klemmbrett",
+      "quantity": 6,
+      "unit_price": "116.51",
+      "amount": "699.06"
+    },
+    {
+      "description": "Schreibtischlampe",
+      "quantity": 10,
+      "unit_price": "54.59",
+      "amount": "545.90"
+    },
+    {
+      "description": "Klebeband",
+      "quantity": 5,
+      "unit_price": "93.17",
+      "amount": "465.85"
+    },
+    {
+      "description": "Kabelhalter",
+      "quantity": 15,
+      "unit_price": "246.11",
+      "amount": "3691.65"
+    }
+  ],
+  "subtotal": "8490.09",
+  "tax": "1613.12",
+  "total": "10103.21",
+  "po_number": "PO-0012",
+  "fault_type": null
+}

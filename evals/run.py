@@ -14,7 +14,7 @@ from random import Random
 from tempfile import TemporaryDirectory
 
 from evals.severity import field_mismatches, summarize
-from evals.set_comparison import DATASETS, comparison_table
+from evals.set_comparison import DATASETS, HELDOUT_SETS, comparison_table
 from invoice_agent.audit import audit_transaction
 from invoice_agent.extract import Invoice, InvoiceLLMClient, configured_invoice_model
 from invoice_agent.match import DEFAULT_PO_CSV, load_purchase_orders
@@ -23,7 +23,7 @@ from invoice_agent.pipeline import process_invoice
 ROOT = Path(__file__).resolve().parents[1]
 FIXTURES = ROOT / "data" / "invoices"
 RESULTS = ROOT / "evals" / "results"
-SCORING_VERSION = 2
+SCORING_VERSION = 3
 SAMPLE_SEED = 42
 LANGUAGES = ("en", "de")
 DUPLICATE_FAULT = "duplicate_invoice_number"
@@ -185,7 +185,7 @@ def run_evaluation(
     dataset: str = "clean",
     fixtures_dir: Path | None = None,
     results_dir: Path = RESULTS,
-    po_csv: Path = DEFAULT_PO_CSV,
+    po_csv: Path | None = None,
     client: InvoiceLLMClient | None = None,
     sample: int | None = None,
     limit: int | None = None,
@@ -196,8 +196,15 @@ def run_evaluation(
     model = configured_invoice_model()
     if dataset not in DATASETS:
         raise ValueError(f"Unknown evaluation set: {dataset}")
-    if fixtures_dir is None:
+    heldout = ROOT / "data" / "heldout"
+    number_config = None
+    if dataset in HELDOUT_SETS:
+        fixtures_dir = fixtures_dir or heldout / dataset.removeprefix("heldout-")
+        po_csv = po_csv or heldout / "purchase_orders.csv"
+        number_config = heldout / "invoice_numbers.toml"
+    elif fixtures_dir is None:
         fixtures_dir = FIXTURES if dataset == "clean" else ROOT / "data" / "scans" / dataset.removeprefix("scans-")
+    po_csv = po_csv or DEFAULT_PO_CSV
     if dataset != "clean":
         results_dir = results_dir / dataset
     fixtures = load_fixtures(fixtures_dir)
@@ -209,6 +216,8 @@ def run_evaluation(
         fixtures = select_sample(fixtures, sample)
     paths = [pdf.resolve() for pdf, _, _ in fixtures]
     selection = ("sample:" if sample is not None else "ordered:") + fixture_fingerprint(paths, po_csv)
+    if number_config is not None:
+        selection += ":" + hashlib.sha256(number_config.read_bytes()).hexdigest()
     fixtures = fixtures[:limit]
     fingerprint = fixture_fingerprint([pdf for pdf, _, _ in fixtures], po_csv)
     started = datetime.now(UTC)
@@ -254,7 +263,8 @@ def run_evaluation(
                 print(f"{prefix} starting", flush=True)
             with closing(sqlite3.connect(audit_path)) as db:
                 try:
-                    process_invoice(pdf, db_path=audit_path, po_csv=po_csv, client=client, keep_eval_diagnostics=True)
+                    process_invoice(pdf, db_path=audit_path, po_csv=po_csv, client=client,
+                                    keep_eval_diagnostics=True, number_config=number_config)
                 except sqlite3.IntegrityError:
                     if pdf not in read_progress(db, model):
                         raise
@@ -275,6 +285,7 @@ def run_evaluation(
             "fixture": pdf.stem,
             "fault_type": fault,
             "seconds": elapsed,
+            "decision_evidence": json.loads(row["evidence_json"]) if row["evidence_json"] else None,
             "ocr_used": bool(row["ocr_used"]) if row["ocr_used"] is not None else None,
             "route": row["route"],
             "reasons": json.loads(row["failures"]),
@@ -287,7 +298,15 @@ def run_evaluation(
     timings = [record["seconds"] for record in records if record["seconds"] is not None]
     auto_approved = [record for record in records if record["route"] == "auto_approved"]
     wrong_approvals = [record["fixture"] for record in auto_approved if record["fault_type"] is not None]
+    valid_reviews = [r for r in records if r["fault_type"] is None and r["route"] == "needs_review"]
+    new_gates = {"ungrounded_amount", "ambiguous_amount", "invoice_number_is_po", "invoice_number_not_found",
+                 "invoice_number_format", "invoice_number_config_invalid", "invoice_number_unstable"}
+    additional_reviews = [r["fixture"] for r in valid_reviews if r["reasons"] and set(r["reasons"]) <= new_gates]
     report = {
+        "correct_sent_to_review": len(valid_reviews),
+        "correct_sent_to_review_fixtures": [r["fixture"] for r in valid_reviews],
+        "additional_correct_sent_to_review": len(additional_reviews),
+        "additional_correct_sent_to_review_fixtures": additional_reviews,
         "timestamp": started.isoformat(),
         "set": dataset,
         "label_fingerprint": fixture_fingerprint([pdf for pdf, _, _ in fixtures], po_csv, include_pdf=False),
@@ -327,6 +346,10 @@ def print_report(report: dict) -> None:
     wrong = report["faulty_wrongly_auto_approved"]
     print(f"FAULTY INVOICES WRONGLY AUTO-APPROVED: {wrong} / {report['faulty_invoices']} (target: 0)")
     print(f"SILENT CRITICAL ERRORS: {report['silent_critical_errors']} / {report['auto_approved']} auto-approved")
+    print(f"CORRECT INVOICES SENT TO REVIEW: {report['correct_sent_to_review']} / "
+          f"{report['invoices_processed'] - report['faulty_invoices']}")
+    print(f"ADDITIONAL CORRECT REVIEWS FROM GROUNDING AND IDENTITY GATES: "
+          f"{report['additional_correct_sent_to_review']}")
     if report["silent_critical_fixtures"]:
         print("Silent critical fixtures: " + ", ".join(report["silent_critical_fixtures"]))
     if wrong:

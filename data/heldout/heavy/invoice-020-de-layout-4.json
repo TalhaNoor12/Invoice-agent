@@ -1,0 +1,49 @@
+{
+  "vendor": "Demo Kraushaar GmbH & Co. KGaA",
+  "invoice_number": "RE-2026-0020",
+  "date": "2025-08-27",
+  "currency": "USD",
+  "line_items": [
+    {
+      "description": "Ablagefach",
+      "quantity": 2,
+      "unit_price": "111.06",
+      "amount": "222.12"
+    },
+    {
+      "description": "Kabelhalter",
+      "quantity": 8,
+      "unit_price": "209.45",
+      "amount": "1675.60"
+    },
+    {
+      "description": "Aufbewahrungsbox",
+      "quantity": 11,
+      "unit_price": "137.66",
+      "amount": "1514.26"
+    },
+    {
+      "description": "Etikettenrolle",
+      "quantity": 3,
+      "unit_price": "80.50",
+      "amount": "241.50"
+    },
+    {
+      "description": "Schreibtischlampe",
+      "quantity": 7,
+      "unit_price": "98.01",
+      "amount": "686.07"
+    },
+    {
+      "description": "Klemmbrett",
+      "quantity": 6,
+      "unit_price": "225.63",
+      "amount": "1353.78"
+    }
+  ],
+  "subtotal": "5693.33",
+  "tax": "1081.73",
+  "total": "6775.06",
+  "po_number": "PO-0020",
+  "fault_type": null
+}

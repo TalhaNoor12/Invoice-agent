@@ -1,0 +1,55 @@
+{
+  "vendor": "Demo Trapp Bauer KG",
+  "invoice_number": "RE-2026-0053",
+  "date": "2025-10-19",
+  "currency": "USD",
+  "line_items": [
+    {
+      "description": "Etikettenrolle",
+      "quantity": 7,
+      "unit_price": "115.34",
+      "amount": "807.38"
+    },
+    {
+      "description": "Ablagefach",
+      "quantity": 2,
+      "unit_price": "170.56",
+      "amount": "341.12"
+    },
+    {
+      "description": "Versandkarton",
+      "quantity": 2,
+      "unit_price": "63.90",
+      "amount": "127.80"
+    },
+    {
+      "description": "Aufbewahrungsbox",
+      "quantity": 9,
+      "unit_price": "136.22",
+      "amount": "1225.98"
+    },
+    {
+      "description": "Klemmbrett",
+      "quantity": 3,
+      "unit_price": "163.12",
+      "amount": "489.36"
+    },
+    {
+      "description": "Klebeband",
+      "quantity": 13,
+      "unit_price": "219.05",
+      "amount": "2847.65"
+    },
+    {
+      "description": "Schreibtischlampe",
+      "quantity": 1,
+      "unit_price": "81.03",
+      "amount": "81.03"
+    }
+  ],
+  "subtotal": "5920.32",
+  "tax": "1124.86",
+  "total": "8245.18",
+  "po_number": "PO-0037",
+  "fault_type": "wrong_total"
+}

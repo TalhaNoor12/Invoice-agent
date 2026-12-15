@@ -1,0 +1,49 @@
+{
+  "vendor": "Demo Rädel GbR",
+  "invoice_number": "RE-2026-0031",
+  "date": "2025-01-25",
+  "currency": "EUR",
+  "line_items": [
+    {
+      "description": "Ablagefach",
+      "quantity": 2,
+      "unit_price": "225.07",
+      "amount": "450.14"
+    },
+    {
+      "description": "Aufbewahrungsbox",
+      "quantity": 15,
+      "unit_price": "164.94",
+      "amount": "2474.10"
+    },
+    {
+      "description": "Schreibtischlampe",
+      "quantity": 2,
+      "unit_price": "53.05",
+      "amount": "106.10"
+    },
+    {
+      "description": "Etikettenrolle",
+      "quantity": 9,
+      "unit_price": "220.64",
+      "amount": "1985.76"
+    },
+    {
+      "description": "Versandkarton",
+      "quantity": 11,
+      "unit_price": "179.04",
+      "amount": "1969.44"
+    },
+    {
+      "description": "Klebeband",
+      "quantity": 15,
+      "unit_price": "74.98",
+      "amount": "1124.70"
+    }
+  ],
+  "subtotal": "8110.24",
+  "tax": "1540.95",
+  "total": "9651.19",
+  "po_number": "PO-0031",
+  "fault_type": null
+}

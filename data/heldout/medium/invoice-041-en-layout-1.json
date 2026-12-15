@@ -1,0 +1,31 @@
+{
+  "vendor": "Demo Franklin, Smith and Williams",
+  "invoice_number": "INV-0041",
+  "date": "2025-06-22",
+  "currency": "EUR",
+  "line_items": [
+    {
+      "description": "Label roll",
+      "quantity": 9,
+      "unit_price": "193.77",
+      "amount": "1743.93"
+    },
+    {
+      "description": "Desk lamp",
+      "quantity": 6,
+      "unit_price": "120.74",
+      "amount": "724.44"
+    },
+    {
+      "description": "Storage bin",
+      "quantity": 11,
+      "unit_price": "153.65",
+      "amount": "1690.15"
+    }
+  ],
+  "subtotal": "4158.52",
+  "tax": "311.89",
+  "total": "4470.41",
+  "po_number": "PO-0041",
+  "fault_type": null
+}

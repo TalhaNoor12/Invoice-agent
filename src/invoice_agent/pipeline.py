@@ -8,6 +8,7 @@ from pathlib import Path
 from time import perf_counter
 
 from .audit import DEFAULT_AUDIT_DB, audit_transaction, record_decision, seen_invoice_number
+from .evidence import decision_evidence
 from .extract import ExtractionResult, Invoice, InvoiceLLMClient, configured_invoice_model, extract_invoice
 from .identity import LOW_CONFIDENCE, NumberRead, document_numbers, format_failure, header_reads_agree
 from .match import DEFAULT_PO_CSV, MatchResult, contains_purchase_order_value, load_purchase_orders, match_purchase_order
@@ -41,6 +42,7 @@ def check_invoice(
     exclude_audit_id: int = 0,
     source: ParsedPDF | None = None,
     number_reads: list[NumberRead] | None = None,
+    number_config: Path | None = None,
 ) -> InvoiceChecks:
     number = invoice.invoice_number
     seen = (
@@ -72,7 +74,7 @@ def check_invoice(
         if {r.number for r in reads} != {number}:
             failures.append("invoice_number_not_found")
     if number:
-        reason = format_failure(number, invoice.vendor)
+        reason = format_failure(number, invoice.vendor, number_config)
         if reason:
             failures.append(reason)
     return InvoiceChecks(tuple(failures), match)
@@ -105,6 +107,7 @@ def process_invoice(
     client: InvoiceLLMClient | None = None,
     pdf_bytes: bytes | None = None,
     keep_eval_diagnostics: bool = False,
+    number_config: Path | None = None,
     actor: str | None = None,
     reason: str | None = None,
 ) -> ProcessResult:
@@ -125,9 +128,11 @@ def process_invoice(
         r.page in source.ocr_pages and (r.confidence is None or r.confidence < LOW_CONFIDENCE) for r in reads
     )
     reread_stable = None
+    rereads = {}
     while True:
         with audit_transaction(db_path) as connection:
-            checks = check_invoice(invoice, connection, po_csv, source=source, number_reads=reads) if invoice else None
+            checks = check_invoice(invoice, connection, po_csv, source=source, number_reads=reads,
+                                   number_config=number_config) if invoice else None
             failures = list(checks.validation_failures) if checks else []
             if extraction.error:
                 failures.append(extraction.error)
@@ -141,6 +146,9 @@ def process_invoice(
                 audit_id = record_decision(
                     connection, path, model_name, invoice, decision, checks=checks.to_json() if checks else None,
                     elapsed_seconds=perf_counter() - started, actor=actor, reason=reason, ocr_used=ocr_used,
+                    evidence_json=json.dumps(decision_evidence(
+                        invoice, source, reads, rereads, decision.reasons, ocr_used, reread_stable
+                    )),
                     rejected_json=(json.dumps(extraction.rejected_fields) if keep_eval_diagnostics
                                    and extraction.rejected_fields is not None else None),
                 )
@@ -149,4 +157,4 @@ def process_invoice(
         # OCR can be slow. Release the write lock, then repeat the duplicate and
         # PO checks in the transaction that commits the decision.
         assert source is not None
-        reread_stable = header_reads_agree(pdf, reads, next(iter(source.ocr_pages), 0))
+        reread_stable = header_reads_agree(pdf, reads, next(iter(source.ocr_pages), 0), rereads)

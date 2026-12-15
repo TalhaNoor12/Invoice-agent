@@ -1,0 +1,49 @@
+{
+  "vendor": "Demo Caldwell-Ware",
+  "invoice_number": "INV-0022",
+  "date": "2025-04-29",
+  "currency": "USD",
+  "line_items": [
+    {
+      "description": "Cable organizer",
+      "quantity": 15,
+      "unit_price": "224.06",
+      "amount": "3360.90"
+    },
+    {
+      "description": "Clipboard",
+      "quantity": 1,
+      "unit_price": "165.03",
+      "amount": "165.03"
+    },
+    {
+      "description": "Desk lamp",
+      "quantity": 8,
+      "unit_price": "190.36",
+      "amount": "1522.88"
+    },
+    {
+      "description": "Shipping box",
+      "quantity": 7,
+      "unit_price": "233.07",
+      "amount": "1631.49"
+    },
+    {
+      "description": "Packing tape",
+      "quantity": 12,
+      "unit_price": "234.94",
+      "amount": "2819.28"
+    },
+    {
+      "description": "Document tray",
+      "quantity": 9,
+      "unit_price": "105.26",
+      "amount": "947.34"
+    }
+  ],
+  "subtotal": "10446.92",
+  "tax": "783.52",
+  "total": "11230.44",
+  "po_number": "PO-0022",
+  "fault_type": null
+}

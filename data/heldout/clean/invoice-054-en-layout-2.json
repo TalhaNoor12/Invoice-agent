@@ -1,0 +1,43 @@
+{
+  "vendor": "Demo Armstrong, Carter and Hill",
+  "invoice_number": "INV-0054",
+  "date": "2025-10-08",
+  "currency": "USD",
+  "line_items": [
+    {
+      "description": "Shipping box",
+      "quantity": 7,
+      "unit_price": "230.58",
+      "amount": "1614.06"
+    },
+    {
+      "description": "Cable organizer",
+      "quantity": 6,
+      "unit_price": "14.95",
+      "amount": "89.70"
+    },
+    {
+      "description": "Packing tape",
+      "quantity": 9,
+      "unit_price": "105.49",
+      "amount": "949.41"
+    },
+    {
+      "description": "Storage bin",
+      "quantity": 7,
+      "unit_price": "118.98",
+      "amount": "832.86"
+    },
+    {
+      "description": "Clipboard",
+      "quantity": 1,
+      "unit_price": "182.31",
+      "amount": "182.31"
+    }
+  ],
+  "subtotal": "3668.34",
+  "tax": "275.13",
+  "total": "3943.47",
+  "po_number": null,
+  "fault_type": "missing_po"
+}

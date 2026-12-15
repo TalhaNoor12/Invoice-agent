@@ -1,0 +1,49 @@
+{
+  "vendor": "Demo Mosemann GbR",
+  "invoice_number": "RE-2026-0007",
+  "date": "2025-08-16",
+  "currency": "EUR",
+  "line_items": [
+    {
+      "description": "Klemmbrett",
+      "quantity": 10,
+      "unit_price": "191.63",
+      "amount": "1916.30"
+    },
+    {
+      "description": "Aufbewahrungsbox",
+      "quantity": 12,
+      "unit_price": "191.12",
+      "amount": "2293.44"
+    },
+    {
+      "description": "Versandkarton",
+      "quantity": 14,
+      "unit_price": "99.32",
+      "amount": "1390.48"
+    },
+    {
+      "description": "Schreibtischlampe",
+      "quantity": 13,
+      "unit_price": "94.16",
+      "amount": "1224.08"
+    },
+    {
+      "description": "Kabelhalter",
+      "quantity": 4,
+      "unit_price": "43.17",
+      "amount": "172.68"
+    },
+    {
+      "description": "Etikettenrolle",
+      "quantity": 4,
+      "unit_price": "8.74",
+      "amount": "34.96"
+    }
+  ],
+  "subtotal": "7031.94",
+  "tax": "1336.07",
+  "total": "8368.01",
+  "po_number": "PO-0007",
+  "fault_type": null
+}

@@ -1,0 +1,61 @@
+{
+  "vendor": "Demo Köhler Fritsch e.V.",
+  "invoice_number": "RE-2026-0047",
+  "date": "2025-11-29",
+  "currency": "EUR",
+  "line_items": [
+    {
+      "description": "Ablagefach",
+      "quantity": 4,
+      "unit_price": "34.47",
+      "amount": "137.88"
+    },
+    {
+      "description": "Klebeband",
+      "quantity": 15,
+      "unit_price": "166.07",
+      "amount": "2491.05"
+    },
+    {
+      "description": "Klemmbrett",
+      "quantity": 6,
+      "unit_price": "79.45",
+      "amount": "476.70"
+    },
+    {
+      "description": "Schreibtischlampe",
+      "quantity": 4,
+      "unit_price": "182.53",
+      "amount": "730.12"
+    },
+    {
+      "description": "Etikettenrolle",
+      "quantity": 15,
+      "unit_price": "180.17",
+      "amount": "2702.55"
+    },
+    {
+      "description": "Versandkarton",
+      "quantity": 1,
+      "unit_price": "133.22",
+      "amount": "133.22"
+    },
+    {
+      "description": "Kabelhalter",
+      "quantity": 13,
+      "unit_price": "220.01",
+      "amount": "2860.13"
+    },
+    {
+      "description": "Aufbewahrungsbox",
+      "quantity": 4,
+      "unit_price": "44.91",
+      "amount": "179.64"
+    }
+  ],
+  "subtotal": "9711.29",
+  "tax": "1845.15",
+  "total": "11556.44",
+  "po_number": "PO-0047",
+  "fault_type": null
+}

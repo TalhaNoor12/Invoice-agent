@@ -16,8 +16,8 @@ LABEL = re.compile(
 )
 
 
-def format_failure(number: str, vendor: str | None) -> str | None:
-    path = Path(os.environ.get("INVOICE_NUMBER_CONFIG") or DEFAULT_CONFIG)
+def format_failure(number: str, vendor: str | None, config_path: Path | None = None) -> str | None:
+    path = config_path or Path(os.environ.get("INVOICE_NUMBER_CONFIG") or DEFAULT_CONFIG)
     try:
         with path.open("rb") as stream:
             config = tomllib.load(stream)
@@ -40,6 +40,7 @@ class NumberRead:
     number: str
     page: int
     confidence: float | None
+    words: tuple[Word, ...] = ()
 
 
 def labelled_numbers(words: list[Word], page: int) -> list[NumberRead]:
@@ -53,7 +54,7 @@ def labelled_numbers(words: list[Word], page: int) -> list[NumberRead]:
         match = LABEL.match(text)
         if match:
             index = text[:match.start("number")].count(" ")
-            reads.append(NumberRead(match["number"], page, row[index].confidence))
+            reads.append(NumberRead(match["number"], page, row[index].confidence, tuple(row[:index + 1])))
     return reads
 
 
@@ -61,7 +62,7 @@ def document_numbers(source: ParsedPDF) -> list[NumberRead]:
     return [read for page, words in enumerate(source.page_words) for read in labelled_numbers(words, page)]
 
 
-def header_reads_agree(pdf: bytes, reads: list[NumberRead], fallback_page: int) -> bool:
+def header_reads_agree(pdf: bytes, reads: list[NumberRead], fallback_page: int, rereads: dict[int, list[Word]]) -> bool:
     pages = sorted({read.page for read in reads}) or [fallback_page]
     for page in pages:
         first = {r.number for r in reads if r.page == page}
@@ -69,6 +70,7 @@ def header_reads_agree(pdf: bytes, reads: list[NumberRead], fallback_page: int) 
             words = reread_header(pdf, page)
         except (OSError, RuntimeError, ValueError):
             return False
+        rereads[page] = words
         second = {r.number for r in labelled_numbers(words, page)}
         if len(first) != 1 or first != second:
             return False

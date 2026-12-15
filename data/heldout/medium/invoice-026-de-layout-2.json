@@ -1,0 +1,49 @@
+{
+  "vendor": "Demo Jähn Staude GmbH",
+  "invoice_number": "RE-2026-0026",
+  "date": "2025-01-27",
+  "currency": "EUR",
+  "line_items": [
+    {
+      "description": "Klemmbrett",
+      "quantity": 9,
+      "unit_price": "97.95",
+      "amount": "881.55"
+    },
+    {
+      "description": "Etikettenrolle",
+      "quantity": 1,
+      "unit_price": "132.14",
+      "amount": "132.14"
+    },
+    {
+      "description": "Kabelhalter",
+      "quantity": 11,
+      "unit_price": "94.33",
+      "amount": "1037.63"
+    },
+    {
+      "description": "Aufbewahrungsbox",
+      "quantity": 10,
+      "unit_price": "50.87",
+      "amount": "508.70"
+    },
+    {
+      "description": "Klebeband",
+      "quantity": 8,
+      "unit_price": "15.91",
+      "amount": "127.28"
+    },
+    {
+      "description": "Schreibtischlampe",
+      "quantity": 15,
+      "unit_price": "159.47",
+      "amount": "2392.05"
+    }
+  ],
+  "subtotal": "5079.35",
+  "tax": "965.08",
+  "total": "6044.43",
+  "po_number": "PO-0026",
+  "fault_type": null
+}

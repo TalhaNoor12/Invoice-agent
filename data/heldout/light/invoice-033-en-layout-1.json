@@ -1,0 +1,61 @@
+{
+  "vendor": "Demo Benton-Bass",
+  "invoice_number": "INV-0033",
+  "date": "2025-05-28",
+  "currency": "EUR",
+  "line_items": [
+    {
+      "description": "Desk lamp",
+      "quantity": 9,
+      "unit_price": "241.48",
+      "amount": "2173.32"
+    },
+    {
+      "description": "Shipping box",
+      "quantity": 15,
+      "unit_price": "127.48",
+      "amount": "1912.20"
+    },
+    {
+      "description": "Packing tape",
+      "quantity": 5,
+      "unit_price": "106.51",
+      "amount": "532.55"
+    },
+    {
+      "description": "Cable organizer",
+      "quantity": 2,
+      "unit_price": "171.94",
+      "amount": "343.88"
+    },
+    {
+      "description": "Storage bin",
+      "quantity": 9,
+      "unit_price": "70.12",
+      "amount": "631.08"
+    },
+    {
+      "description": "Clipboard",
+      "quantity": 11,
+      "unit_price": "173.04",
+      "amount": "1903.44"
+    },
+    {
+      "description": "Label roll",
+      "quantity": 8,
+      "unit_price": "248.05",
+      "amount": "1984.40"
+    },
+    {
+      "description": "Document tray",
+      "quantity": 8,
+      "unit_price": "239.73",
+      "amount": "1917.84"
+    }
+  ],
+  "subtotal": "11398.71",
+  "tax": "854.90",
+  "total": "12253.61",
+  "po_number": "PO-0033",
+  "fault_type": null
+}

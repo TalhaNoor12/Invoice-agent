@@ -1,0 +1,49 @@
+{
+  "vendor": "Demo Buchholz Eberhardt KG",
+  "invoice_number": "RE-2026-0002",
+  "date": "2025-03-17",
+  "currency": "EUR",
+  "line_items": [
+    {
+      "description": "Aufbewahrungsbox",
+      "quantity": 14,
+      "unit_price": "37.27",
+      "amount": "521.78"
+    },
+    {
+      "description": "Schreibtischlampe",
+      "quantity": 5,
+      "unit_price": "238.35",
+      "amount": "1191.75"
+    },
+    {
+      "description": "Ablagefach",
+      "quantity": 14,
+      "unit_price": "144.63",
+      "amount": "2024.82"
+    },
+    {
+      "description": "Kabelhalter",
+      "quantity": 2,
+      "unit_price": "142.78",
+      "amount": "285.56"
+    },
+    {
+      "description": "Versandkarton",
+      "quantity": 4,
+      "unit_price": "25.70",
+      "amount": "102.80"
+    },
+    {
+      "description": "Klebeband",
+      "quantity": 7,
+      "unit_price": "165.96",
+      "amount": "1161.72"
+    }
+  ],
+  "subtotal": "5288.43",
+  "tax": "1004.80",
+  "total": "6293.23",
+  "po_number": "PO-0002",
+  "fault_type": null
+}

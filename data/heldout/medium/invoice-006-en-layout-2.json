@@ -1,0 +1,31 @@
+{
+  "vendor": "Demo Moore, Pace and Adams",
+  "invoice_number": "INV-0006",
+  "date": "2025-01-21",
+  "currency": "USD",
+  "line_items": [
+    {
+      "description": "Clipboard",
+      "quantity": 1,
+      "unit_price": "168.63",
+      "amount": "168.63"
+    },
+    {
+      "description": "Packing tape",
+      "quantity": 12,
+      "unit_price": "34.68",
+      "amount": "416.16"
+    },
+    {
+      "description": "Cable organizer",
+      "quantity": 13,
+      "unit_price": "102.29",
+      "amount": "1329.77"
+    }
+  ],
+  "subtotal": "1914.56",
+  "tax": "143.59",
+  "total": "2058.15",
+  "po_number": "PO-0006",
+  "fault_type": null
+}

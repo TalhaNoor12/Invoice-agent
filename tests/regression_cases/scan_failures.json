@@ -1,0 +1,7 @@
+[
+  {"id":"051","level":"medium","field":"total","printed":"6342.38","extracted":"6332.38","ocr":["Subtotal","Tax","Total","5,890.59 USD","441.79 USD","6,342.38 USD"],"gate":"ungrounded_amount"},
+  {"id":"052","level":"light","field":"total","printed":"4120.96","extracted":"4110.96","ocr":["Zwischensumme","MwSt.","Gesamtbetrag","3.454,59 USD","656,37 USD","4.120,96 USD"],"gate":"ungrounded_amount"},
+  {"id":"002","level":"heavy","field":"invoice_number","printed":"INV-0002","extracted":"PO-0002","ocr":["Bestellnummer: PO-0002"],"gate":"invoice_number_is_po"},
+  {"id":"009","level":"heavy","field":"invoice_number","printed":"INV-0009","extracted":"INW-O009","ocr":["Invoice number INW-O009"],"gate":"invoice_number_format"},
+  {"id":"038","level":"heavy","field":"invoice_number","printed":"INV-0038","extracted":"INY-O038","ocr":["invoice number: INY-O038"],"gate":"invoice_number_format"}
+]

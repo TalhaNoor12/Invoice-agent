@@ -1,0 +1,61 @@
+{
+  "vendor": "Demo Gehringer KGaA",
+  "invoice_number": "RE-2026-0023",
+  "date": "2025-12-30",
+  "currency": "EUR",
+  "line_items": [
+    {
+      "description": "Schreibtischlampe",
+      "quantity": 4,
+      "unit_price": "198.02",
+      "amount": "792.08"
+    },
+    {
+      "description": "Kabelhalter",
+      "quantity": 3,
+      "unit_price": "178.56",
+      "amount": "535.68"
+    },
+    {
+      "description": "Versandkarton",
+      "quantity": 12,
+      "unit_price": "161.52",
+      "amount": "1938.24"
+    },
+    {
+      "description": "Klemmbrett",
+      "quantity": 3,
+      "unit_price": "226.79",
+      "amount": "680.37"
+    },
+    {
+      "description": "Aufbewahrungsbox",
+      "quantity": 12,
+      "unit_price": "84.04",
+      "amount": "1008.48"
+    },
+    {
+      "description": "Etikettenrolle",
+      "quantity": 9,
+      "unit_price": "85.37",
+      "amount": "768.33"
+    },
+    {
+      "description": "Ablagefach",
+      "quantity": 10,
+      "unit_price": "90.10",
+      "amount": "901.00"
+    },
+    {
+      "description": "Klebeband",
+      "quantity": 11,
+      "unit_price": "245.96",
+      "amount": "2705.56"
+    }
+  ],
+  "subtotal": "9329.74",
+  "tax": "1772.65",
+  "total": "11102.39",
+  "po_number": "PO-0023",
+  "fault_type": null
+}

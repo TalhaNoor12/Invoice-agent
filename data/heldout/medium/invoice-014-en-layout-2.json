@@ -1,0 +1,31 @@
+{
+  "vendor": "Demo Jones-Coleman",
+  "invoice_number": "INV-0014",
+  "date": "2025-12-31",
+  "currency": "USD",
+  "line_items": [
+    {
+      "description": "Desk lamp",
+      "quantity": 11,
+      "unit_price": "35.08",
+      "amount": "385.88"
+    },
+    {
+      "description": "Clipboard",
+      "quantity": 3,
+      "unit_price": "242.20",
+      "amount": "726.60"
+    },
+    {
+      "description": "Packing tape",
+      "quantity": 1,
+      "unit_price": "40.92",
+      "amount": "40.92"
+    }
+  ],
+  "subtotal": "1153.40",
+  "tax": "86.51",
+  "total": "1239.91",
+  "po_number": "PO-0014",
+  "fault_type": null
+}

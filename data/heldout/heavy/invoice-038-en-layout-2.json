@@ -1,0 +1,31 @@
+{
+  "vendor": "Demo Knight, Shaffer and Howe",
+  "invoice_number": "INV-0038",
+  "date": "2025-02-04",
+  "currency": "USD",
+  "line_items": [
+    {
+      "description": "Desk lamp",
+      "quantity": 5,
+      "unit_price": "9.71",
+      "amount": "48.55"
+    },
+    {
+      "description": "Packing tape",
+      "quantity": 13,
+      "unit_price": "195.38",
+      "amount": "2539.94"
+    },
+    {
+      "description": "Label roll",
+      "quantity": 13,
+      "unit_price": "57.65",
+      "amount": "749.45"
+    }
+  ],
+  "subtotal": "3337.94",
+  "tax": "250.35",
+  "total": "3588.29",
+  "po_number": "PO-0038",
+  "fault_type": null
+}

@@ -1,0 +1,55 @@
+{
+  "vendor": "Demo Heser Stiftung & Co. KG",
+  "invoice_number": "RE-2026-0015",
+  "date": "2025-11-27",
+  "currency": "EUR",
+  "line_items": [
+    {
+      "description": "Aufbewahrungsbox",
+      "quantity": 5,
+      "unit_price": "192.08",
+      "amount": "960.40"
+    },
+    {
+      "description": "Klemmbrett",
+      "quantity": 7,
+      "unit_price": "183.68",
+      "amount": "1285.76"
+    },
+    {
+      "description": "Etikettenrolle",
+      "quantity": 9,
+      "unit_price": "211.10",
+      "amount": "1899.90"
+    },
+    {
+      "description": "Kabelhalter",
+      "quantity": 4,
+      "unit_price": "166.95",
+      "amount": "667.80"
+    },
+    {
+      "description": "Versandkarton",
+      "quantity": 9,
+      "unit_price": "24.85",
+      "amount": "223.65"
+    },
+    {
+      "description": "Ablagefach",
+      "quantity": 4,
+      "unit_price": "241.68",
+      "amount": "966.72"
+    },
+    {
+      "description": "Schreibtischlampe",
+      "quantity": 8,
+      "unit_price": "192.76",
+      "amount": "1542.08"
+    }
+  ],
+  "subtotal": "7546.31",
+  "tax": "1433.80",
+  "total": "8980.11",
+  "po_number": "PO-0015",
+  "fault_type": null
+}

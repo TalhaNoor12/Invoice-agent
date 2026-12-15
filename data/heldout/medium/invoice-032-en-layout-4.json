@@ -1,0 +1,43 @@
+{
+  "vendor": "Demo Nelson Ltd",
+  "invoice_number": "INV-0032",
+  "date": "2025-11-08",
+  "currency": "EUR",
+  "line_items": [
+    {
+      "description": "Clipboard",
+      "quantity": 15,
+      "unit_price": "136.72",
+      "amount": "2050.80"
+    },
+    {
+      "description": "Cable organizer",
+      "quantity": 11,
+      "unit_price": "180.61",
+      "amount": "1986.71"
+    },
+    {
+      "description": "Desk lamp",
+      "quantity": 7,
+      "unit_price": "229.72",
+      "amount": "1608.04"
+    },
+    {
+      "description": "Label roll",
+      "quantity": 4,
+      "unit_price": "45.49",
+      "amount": "181.96"
+    },
+    {
+      "description": "Shipping box",
+      "quantity": 12,
+      "unit_price": "71.98",
+      "amount": "863.76"
+    }
+  ],
+  "subtotal": "6691.27",
+  "tax": "501.85",
+  "total": "7193.12",
+  "po_number": "PO-0032",
+  "fault_type": null
+}

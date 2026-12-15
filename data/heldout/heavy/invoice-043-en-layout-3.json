@@ -1,0 +1,55 @@
+{
+  "vendor": "Demo Mcpherson-Collins",
+  "invoice_number": "INV-0043",
+  "date": "2025-05-12",
+  "currency": "USD",
+  "line_items": [
+    {
+      "description": "Shipping box",
+      "quantity": 8,
+      "unit_price": "199.49",
+      "amount": "1595.92"
+    },
+    {
+      "description": "Desk lamp",
+      "quantity": 4,
+      "unit_price": "214.93",
+      "amount": "859.72"
+    },
+    {
+      "description": "Document tray",
+      "quantity": 13,
+      "unit_price": "129.64",
+      "amount": "1685.32"
+    },
+    {
+      "description": "Label roll",
+      "quantity": 13,
+      "unit_price": "50.84",
+      "amount": "660.92"
+    },
+    {
+      "description": "Cable organizer",
+      "quantity": 10,
+      "unit_price": "74.18",
+      "amount": "741.80"
+    },
+    {
+      "description": "Storage bin",
+      "quantity": 10,
+      "unit_price": "20.05",
+      "amount": "200.50"
+    },
+    {
+      "description": "Clipboard",
+      "quantity": 3,
+      "unit_price": "207.98",
+      "amount": "623.94"
+    }
+  ],
+  "subtotal": "6368.12",
+  "tax": "477.61",
+  "total": "6845.73",
+  "po_number": "PO-0043",
+  "fault_type": null
+}

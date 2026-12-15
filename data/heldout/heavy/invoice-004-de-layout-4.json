@@ -1,0 +1,43 @@
+{
+  "vendor": "Demo Finke Berger Stiftung & Co. KG",
+  "invoice_number": "RE-2026-0004",
+  "date": "2025-04-18",
+  "currency": "USD",
+  "line_items": [
+    {
+      "description": "Etikettenrolle",
+      "quantity": 4,
+      "unit_price": "138.80",
+      "amount": "555.20"
+    },
+    {
+      "description": "Kabelhalter",
+      "quantity": 7,
+      "unit_price": "238.05",
+      "amount": "1666.35"
+    },
+    {
+      "description": "Klebeband",
+      "quantity": 15,
+      "unit_price": "43.54",
+      "amount": "653.10"
+    },
+    {
+      "description": "Schreibtischlampe",
+      "quantity": 5,
+      "unit_price": "231.81",
+      "amount": "1159.05"
+    },
+    {
+      "description": "Aufbewahrungsbox",
+      "quantity": 6,
+      "unit_price": "126.99",
+      "amount": "761.94"
+    }
+  ],
+  "subtotal": "4795.64",
+  "tax": "911.17",
+  "total": "5706.81",
+  "po_number": "PO-0004",
+  "fault_type": null
+}

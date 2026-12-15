@@ -1,0 +1,37 @@
+{
+  "vendor": "Demo Mccarthy-Lane",
+  "invoice_number": "INV-0027",
+  "date": "2025-05-23",
+  "currency": "USD",
+  "line_items": [
+    {
+      "description": "Shipping box",
+      "quantity": 9,
+      "unit_price": "196.64",
+      "amount": "1769.76"
+    },
+    {
+      "description": "Cable organizer",
+      "quantity": 8,
+      "unit_price": "208.53",
+      "amount": "1668.24"
+    },
+    {
+      "description": "Desk lamp",
+      "quantity": 5,
+      "unit_price": "179.82",
+      "amount": "899.10"
+    },
+    {
+      "description": "Packing tape",
+      "quantity": 6,
+      "unit_price": "161.54",
+      "amount": "969.24"
+    }
+  ],
+  "subtotal": "5306.34",
+  "tax": "397.98",
+  "total": "5704.32",
+  "po_number": "PO-0027",
+  "fault_type": null
+}

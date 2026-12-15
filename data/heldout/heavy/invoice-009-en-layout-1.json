@@ -1,0 +1,49 @@
+{
+  "vendor": "Demo Rodriguez-Mitchell",
+  "invoice_number": "INV-0009",
+  "date": "2025-08-23",
+  "currency": "EUR",
+  "line_items": [
+    {
+      "description": "Desk lamp",
+      "quantity": 6,
+      "unit_price": "38.88",
+      "amount": "233.28"
+    },
+    {
+      "description": "Clipboard",
+      "quantity": 15,
+      "unit_price": "113.08",
+      "amount": "1696.20"
+    },
+    {
+      "description": "Storage bin",
+      "quantity": 7,
+      "unit_price": "42.43",
+      "amount": "297.01"
+    },
+    {
+      "description": "Label roll",
+      "quantity": 10,
+      "unit_price": "101.16",
+      "amount": "1011.60"
+    },
+    {
+      "description": "Document tray",
+      "quantity": 15,
+      "unit_price": "241.38",
+      "amount": "3620.70"
+    },
+    {
+      "description": "Cable organizer",
+      "quantity": 13,
+      "unit_price": "8.84",
+      "amount": "114.92"
+    }
+  ],
+  "subtotal": "6973.71",
+  "tax": "523.03",
+  "total": "7496.74",
+  "po_number": "PO-0009",
+  "fault_type": null
+}

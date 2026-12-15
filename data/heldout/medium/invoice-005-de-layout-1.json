@@ -1,0 +1,49 @@
+{
+  "vendor": "Demo Fliegner",
+  "invoice_number": "RE-2026-0005",
+  "date": "2025-03-24",
+  "currency": "USD",
+  "line_items": [
+    {
+      "description": "Versandkarton",
+      "quantity": 13,
+      "unit_price": "205.00",
+      "amount": "2665.00"
+    },
+    {
+      "description": "Ablagefach",
+      "quantity": 15,
+      "unit_price": "188.15",
+      "amount": "2822.25"
+    },
+    {
+      "description": "Kabelhalter",
+      "quantity": 6,
+      "unit_price": "125.99",
+      "amount": "755.94"
+    },
+    {
+      "description": "Klemmbrett",
+      "quantity": 9,
+      "unit_price": "23.14",
+      "amount": "208.26"
+    },
+    {
+      "description": "Schreibtischlampe",
+      "quantity": 12,
+      "unit_price": "202.69",
+      "amount": "2432.28"
+    },
+    {
+      "description": "Aufbewahrungsbox",
+      "quantity": 8,
+      "unit_price": "7.53",
+      "amount": "60.24"
+    }
+  ],
+  "subtotal": "8943.97",
+  "tax": "1699.35",
+  "total": "10643.32",
+  "po_number": "PO-0005",
+  "fault_type": null
+}

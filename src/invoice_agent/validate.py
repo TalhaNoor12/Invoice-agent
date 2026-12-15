@@ -87,7 +87,7 @@ MONEY_FORMAT = re.compile(
 )
 
 
-def _amounts(text: str) -> list[Decimal]:
+def source_amounts(text: str) -> list[Decimal]:
     text = text.replace("\u00a0", " ").replace("\u202f", " ").replace("−", "-")
     # OCR sometimes inserts whitespace immediately beside a decimal separator.
     text = re.sub(r"(?<=\d)[ ]*([.,])[ ]*(?=\d)", r"\1", text)
@@ -101,54 +101,62 @@ def _amounts(text: str) -> list[Decimal]:
     return values
 
 
-def _labelled_amounts(pages: list[list[Word]]) -> dict[str, list[list[Decimal]]]:
+def labelled_amount_rows(words: list[Word]) -> dict[str, list[tuple[list[Word], list[Decimal]]]]:
     rows = defaultdict(list)
-    for words in pages:
-        for label in words:
-            field = AMOUNT_LABELS.get(label.text.casefold().rstrip(".:"))
-            if field is None:
+    for label in words:
+        field = AMOUNT_LABELS.get(label.text.casefold().rstrip(".:"))
+        if field is None:
+            continue
+        row = sorted((w for w in words if label.same_row(w)), key=lambda w: w.left)
+        before = [w for w in row if w.right <= label.left]
+        after = [w for w in row if w.left >= label.right]
+        # Ignore a bare word in the middle of a sentence (e.g. a line
+        # description). An isolated label can have another column to its left.
+        height = label.bottom - label.top
+        if before and after and label.left - before[-1].right < height and after[0].left - label.right < height:
+            following = after[0].text.casefold().strip("():.")
+            if following.isalpha() and following not in {"eur", "usd", *AMOUNT_LABELS}:
                 continue
-            row = sorted((w for w in words if label.same_row(w)), key=lambda w: w.left)
-            before = [w for w in row if w.right <= label.left]
-            after = [w for w in row if w.left >= label.right]
-            # Ignore a bare word in the middle of a sentence (e.g. a line
-            # description). An isolated label can have another column to its left.
-            height = label.bottom - label.top
-            if before and after and label.left - before[-1].right < height and after[0].left - label.right < height:
-                following = after[0].text.casefold().strip("():.")
-                if following.isalpha() and following not in {"eur", "usd", *AMOUNT_LABELS}:
-                    continue
-            if any(w is not label and w.text.casefold().rstrip(".:") in AMOUNT_LABELS for w in row):
-                rows[field].append([])  # Multiple summary labels compete for the same row.
-                continue
-            parts = []
-            previous = row[0]
-            for word in row:
-                # A column gap must not turn two numbers into one grouped amount.
-                gap = word.left - previous.right
-                parts.extend(("\t" if gap > label.bottom - label.top else " ", word.text))
-                previous = word
-            rows[field].append(_amounts("".join(parts)))
+        if any(w is not label and w.text.casefold().rstrip(".:") in AMOUNT_LABELS for w in row):
+            rows[field].append((row, []))  # Multiple summary labels compete for the same row.
+            continue
+        parts = []
+        previous = row[0]
+        for word in row:
+            # A column gap must not turn two numbers into one grouped amount.
+            gap = word.left - previous.right
+            parts.extend(("\t" if gap > label.bottom - label.top else " ", word.text))
+            previous = word
+        rows[field].append((row, source_amounts("".join(parts))))
     return rows
 
 
-def grounding_failures(invoice: Invoice, source: ParsedPDF) -> list[str]:
-    printed = set(_amounts(source.text))
-    labelled = _labelled_amounts(source.page_words)
-    failures = []
+def amount_gate_reasons(invoice: Invoice, source: ParsedPDF) -> dict[str, list[str]]:
+    printed = set(source_amounts(source.text))
+    labelled = defaultdict(list)
+    for words in source.page_words:
+        for field, rows in labelled_amount_rows(words).items():
+            labelled[field].extend(values for _, values in rows)
+    failures = {}
     for field in ("total", "subtotal", "tax"):
         amount = getattr(invoice, field)
         if amount is None:
-            continue  # The required-field check handles unreadable amounts.
-        rows = labelled.get(field, [])
+            continue
+        reasons = []
+        rows = labelled[field]
         if amount not in printed:
-            failures.append("ungrounded_amount")
+            reasons.append("ungrounded_amount")
         if rows:
             if any(len(row) != 1 for row in rows) or len({row[0] for row in rows}) != 1:
-                failures.append("ambiguous_amount")
-            elif rows[0][0] != amount:
-                failures.append("ungrounded_amount")
-    return list(dict.fromkeys(failures))
+                reasons.append("ambiguous_amount")
+            elif rows[0][0] != amount and not reasons:
+                reasons.append("ungrounded_amount")
+        failures[field] = reasons
+    return failures
+
+
+def grounding_failures(invoice: Invoice, source: ParsedPDF) -> list[str]:
+    return list(dict.fromkeys(reason for reasons in amount_gate_reasons(invoice, source).values() for reason in reasons))
 
 
 def validate_invoice(

@@ -209,3 +209,18 @@ Open [http://localhost:8501](http://localhost:8501). The bind mount keeps upload
 ## License
 
 [MIT](LICENSE)
+
+### Held-out scan corpus
+
+`data/heldout/` contains 60 clean synthetic invoices, their light, medium, and heavy scans, paired labels, and a separate PO snapshot. The held-out profile defaults to seed 2026042, uses both `INV-NNNN` and `RE-2026-NNNN`, and includes total offsets of +25.50, −3.00, and +1200.00. Regenerate it with the following commands. Both generators accept `--seed`.
+
+```sh
+python data/generate.py --profile heldout
+python data/generate_scans.py --profile heldout
+```
+
+Choose `heldout-clean`, `heldout-light`, `heldout-medium`, or `heldout-heavy` with `evals.run --set`. These sets use the held-out PO snapshot and invoice-number config.
+
+Each new audit decision and eval invoice record includes critical-field evidence with page numbers, word boxes, confidence, OCR engine version, and failed gates. OCR boxes use pixels at the recorded DPI. Native-text boxes use PDF points and have no OCR confidence. Historical rows may have no evidence. The UI Checks tab displays gate reasons.
+
+The reports count fault-free invoices sent to review and the subset whose only recorded failures were amount grounding or invoice-number identity gates. The comparison table also shows the net change in fault-free reviews from a comparable clean run when available.

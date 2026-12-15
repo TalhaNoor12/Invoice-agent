@@ -1,0 +1,49 @@
+{
+  "vendor": "Demo Hornich",
+  "invoice_number": "RE-2026-0052",
+  "date": "2025-09-23",
+  "currency": "USD",
+  "line_items": [
+    {
+      "description": "Klebeband",
+      "quantity": 14,
+      "unit_price": "165.20",
+      "amount": "2312.80"
+    },
+    {
+      "description": "Versandkarton",
+      "quantity": 7,
+      "unit_price": "146.13",
+      "amount": "1022.91"
+    },
+    {
+      "description": "Aufbewahrungsbox",
+      "quantity": 3,
+      "unit_price": "205.99",
+      "amount": "617.97"
+    },
+    {
+      "description": "Schreibtischlampe",
+      "quantity": 11,
+      "unit_price": "169.05",
+      "amount": "1859.55"
+    },
+    {
+      "description": "Ablagefach",
+      "quantity": 10,
+      "unit_price": "140.48",
+      "amount": "1404.80"
+    },
+    {
+      "description": "Etikettenrolle",
+      "quantity": 8,
+      "unit_price": "99.01",
+      "amount": "792.08"
+    }
+  ],
+  "subtotal": "8010.11",
+  "tax": "1521.92",
+  "total": "9529.03",
+  "po_number": "PO-0036",
+  "fault_type": "wrong_total"
+}

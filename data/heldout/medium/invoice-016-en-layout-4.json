@@ -1,0 +1,43 @@
+{
+  "vendor": "Demo Vang Group",
+  "invoice_number": "INV-0016",
+  "date": "2025-01-17",
+  "currency": "EUR",
+  "line_items": [
+    {
+      "description": "Packing tape",
+      "quantity": 11,
+      "unit_price": "128.69",
+      "amount": "1415.59"
+    },
+    {
+      "description": "Label roll",
+      "quantity": 11,
+      "unit_price": "60.09",
+      "amount": "660.99"
+    },
+    {
+      "description": "Clipboard",
+      "quantity": 3,
+      "unit_price": "94.41",
+      "amount": "283.23"
+    },
+    {
+      "description": "Shipping box",
+      "quantity": 1,
+      "unit_price": "236.28",
+      "amount": "236.28"
+    },
+    {
+      "description": "Desk lamp",
+      "quantity": 8,
+      "unit_price": "34.00",
+      "amount": "272.00"
+    }
+  ],
+  "subtotal": "2868.09",
+  "tax": "215.11",
+  "total": "3083.20",
+  "po_number": "PO-0016",
+  "fault_type": null
+}

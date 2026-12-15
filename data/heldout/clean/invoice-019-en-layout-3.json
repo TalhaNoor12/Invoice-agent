@@ -1,0 +1,31 @@
+{
+  "vendor": "Demo Schneider Group",
+  "invoice_number": "INV-0019",
+  "date": "2025-02-17",
+  "currency": "USD",
+  "line_items": [
+    {
+      "description": "Label roll",
+      "quantity": 7,
+      "unit_price": "243.03",
+      "amount": "1701.21"
+    },
+    {
+      "description": "Packing tape",
+      "quantity": 4,
+      "unit_price": "128.16",
+      "amount": "512.64"
+    },
+    {
+      "description": "Storage bin",
+      "quantity": 1,
+      "unit_price": "152.06",
+      "amount": "152.06"
+    }
+  ],
+  "subtotal": "2365.91",
+  "tax": "177.44",
+  "total": "2543.35",
+  "po_number": "PO-0019",
+  "fault_type": null
+}

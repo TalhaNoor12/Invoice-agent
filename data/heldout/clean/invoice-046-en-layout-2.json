@@ -1,0 +1,31 @@
+{
+  "vendor": "Demo Fitzgerald, Morton and Potter",
+  "invoice_number": "INV-0046",
+  "date": "2025-02-16",
+  "currency": "USD",
+  "line_items": [
+    {
+      "description": "Label roll",
+      "quantity": 12,
+      "unit_price": "9.11",
+      "amount": "109.32"
+    },
+    {
+      "description": "Cable organizer",
+      "quantity": 10,
+      "unit_price": "27.18",
+      "amount": "271.80"
+    },
+    {
+      "description": "Shipping box",
+      "quantity": 9,
+      "unit_price": "235.74",
+      "amount": "2121.66"
+    }
+  ],
+  "subtotal": "2502.78",
+  "tax": "187.71",
+  "total": "2690.49",
+  "po_number": "PO-0046",
+  "fault_type": null
+}

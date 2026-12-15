@@ -1,0 +1,43 @@
+{
+  "vendor": "Demo Hörle Häring GmbH",
+  "invoice_number": "RE-2026-0013",
+  "date": "2025-03-04",
+  "currency": "USD",
+  "line_items": [
+    {
+      "description": "Schreibtischlampe",
+      "quantity": 8,
+      "unit_price": "100.20",
+      "amount": "801.60"
+    },
+    {
+      "description": "Ablagefach",
+      "quantity": 1,
+      "unit_price": "23.33",
+      "amount": "23.33"
+    },
+    {
+      "description": "Versandkarton",
+      "quantity": 11,
+      "unit_price": "59.54",
+      "amount": "654.94"
+    },
+    {
+      "description": "Klemmbrett",
+      "quantity": 2,
+      "unit_price": "169.58",
+      "amount": "339.16"
+    },
+    {
+      "description": "Etikettenrolle",
+      "quantity": 3,
+      "unit_price": "83.37",
+      "amount": "250.11"
+    }
+  ],
+  "subtotal": "2069.14",
+  "tax": "393.14",
+  "total": "2462.28",
+  "po_number": "PO-0013",
+  "fault_type": null
+}
