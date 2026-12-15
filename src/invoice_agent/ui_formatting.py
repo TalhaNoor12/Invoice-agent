@@ -8,6 +8,11 @@ EMPTY = "—"
 CURRENCY_SYMBOLS = {"EUR": "€", "USD": "$"}
 ROUTES = {"auto_approved": "Auto-approved", "needs_review": "Needs review"}
 REASON_LABELS = {
+    "invoice_number_is_po": "Invoice number matches purchase-order data",
+    "invoice_number_not_found": "Invoice number could not be verified beside its label",
+    "invoice_number_format": "Invoice number does not match an allowed format",
+    "invoice_number_config_invalid": "Invoice number format configuration could not be loaded",
+    "invoice_number_unstable": "The two header reads could not confirm the same invoice number",
     "ungrounded_amount": "An extracted amount does not match the document",
     "ambiguous_amount": "A labelled amount could not be identified unambiguously",
     "missing_po_number": "Missing PO number",

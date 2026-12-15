@@ -1,0 +1,4 @@
+patterns = ['INV-\d{4}']
+
+# Optional overrides keyed by the exact vendor name.
+[vendors]

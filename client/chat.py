@@ -138,7 +138,7 @@ async def chat(session: ClientSession, model: ollama.AsyncClient, ask: Callable[
 
 
 async def main() -> None:
-    env = {key: os.environ[key] for key in ("INVOICE_MODEL", "INVOICE_DB", "INVOICE_INBOX_DIR", "INVOICE_OLLAMA_HOST")
+    env = {key: os.environ[key] for key in ("INVOICE_MODEL", "INVOICE_DB", "INVOICE_NUMBER_CONFIG", "INVOICE_INBOX_DIR", "INVOICE_OLLAMA_HOST")
            if key in os.environ}
     server = StdioServerParameters(command=sys.executable, args=["-m", "invoice_mcp"], env=env)
     async with stdio_client(server) as streams:

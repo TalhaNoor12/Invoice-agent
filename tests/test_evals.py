@@ -308,13 +308,14 @@ def test_silent_errors_and_comparable_sets(fixtures: Path, tmp_path: Path) -> No
     report, _ = run.run_evaluation(fixtures_dir=fixtures, results_dir=tmp_path, limit=1,
                                    client=FakeClient(json.dumps(reply)))
     assert report["faulty_wrongly_auto_approved"] == 0
-    assert report["silent_critical_errors"] == 1 and report["silent_critical_fixtures"] == [VALID]
+    assert report["silent_critical_errors"] == 0 and report["silent_critical_fixtures"] == []
+    assert set(report["invoices"][0]["reasons"]) == {"invoice_number_not_found", "invoice_number_format"}
     report_dir = tmp_path / "scans-medium"
     report_dir.mkdir()
     medium = {**report, "set": "scans-medium", "ocr_used": 1}
     (report_dir / "20260101Z.json").write_text(json.dumps(medium))
     (report_dir / "20260201Z.json").write_text(json.dumps({**medium, "model": "other"}))
     table = run.comparison_table(report, tmp_path)
-    assert "| SILENT CRITICAL ERRORS | 1/1 | — | 1/1 | — |" in table
+    assert "| SILENT CRITICAL ERRORS | 0/0 | — | 0/0 | — |" in table
     assert "| Invoices using OCR | 0 | — | 1 | — |" in table
     assert "| invoice_number missing / wrong value / format drift | 0 / 1 / 0 |" in table

@@ -101,11 +101,6 @@ def _amounts(text: str) -> list[Decimal]:
     return values
 
 
-def _same_row(a: Word, b: Word) -> bool:
-    overlap = min(a.bottom, b.bottom) - max(a.top, b.top)
-    return overlap >= 0.5 * min(a.bottom - a.top, b.bottom - b.top)
-
-
 def _labelled_amounts(pages: list[list[Word]]) -> dict[str, list[list[Decimal]]]:
     rows = defaultdict(list)
     for words in pages:
@@ -113,7 +108,7 @@ def _labelled_amounts(pages: list[list[Word]]) -> dict[str, list[list[Decimal]]]
             field = AMOUNT_LABELS.get(label.text.casefold().rstrip(".:"))
             if field is None:
                 continue
-            row = sorted((w for w in words if _same_row(label, w)), key=lambda w: w.left)
+            row = sorted((w for w in words if label.same_row(w)), key=lambda w: w.left)
             before = [w for w in row if w.right <= label.left]
             after = [w for w in row if w.left >= label.right]
             # Ignore a bare word in the middle of a sentence (e.g. a line

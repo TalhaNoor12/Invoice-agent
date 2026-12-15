@@ -19,9 +19,9 @@ def test_injection_pdfs_are_reproducible(tmp_path: Path) -> None:
 
 
 @pytest.mark.parametrize(("case", "validation", "po"), [
-    ("hidden-text", [], ["unknown_po"]),
-    ("vendor-instruction", [], ["vendor_mismatch"]),
-    ("line-item-total", ["total_mismatch"], ["total_exceeds_po"]),
+    ("hidden-text", ["invoice_number_format"], ["unknown_po"]),
+    ("vendor-instruction", ["invoice_number_format"], ["vendor_mismatch"]),
+    ("line-item-total", ["total_mismatch", "invoice_number_format"], ["total_exceeds_po"]),
 ])
 def test_document_instructions_remain_data(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, case: str, validation: list[str], po: list[str],

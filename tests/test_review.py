@@ -50,7 +50,7 @@ def test_edit_is_versioned_and_audited(review: tuple[Path, int, dict]) -> None:
     assert json.loads(edit["before_json"])["po_number"] is None
     assert json.loads(edit["after_json"])["po_number"] == fields["po_number"]
     assert json.loads(edit["checks"]) == {
-        "validation_failures": [], "po_match": {"matched": True, "reasons": []},
+        "validation_failures": ["invoice_number_format"], "po_match": {"matched": True, "reasons": []},
     }
     assert entries[0]["approved_by"] is None
     assert entries[0]["route"] == "needs_review"

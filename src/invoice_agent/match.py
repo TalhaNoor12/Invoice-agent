@@ -78,6 +78,14 @@ def load_purchase_orders(
         raise
 
 
+def contains_purchase_order_value(connection: sqlite3.Connection, value: str) -> bool:
+    """Check the imported PO snapshot, independently of the invoice's linked PO."""
+    return connection.execute(
+        "SELECT 1 FROM purchase_orders WHERE ? IN (po_number, vendor, currency, subtotal, tax, total) LIMIT 1",
+        (value,),
+    ).fetchone() is not None
+
+
 def get_purchase_order(connection: sqlite3.Connection, po_number: str) -> dict[str, str] | None:
     row = connection.execute(
         "SELECT po_number, vendor, currency, subtotal, tax, total FROM purchase_orders WHERE po_number = ?",

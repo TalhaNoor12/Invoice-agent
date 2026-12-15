@@ -102,6 +102,21 @@ The client lists the tools and prints each call and result. Try “What is waiti
 - The extraction model receives document text and a Pydantic schema. Python validates the extraction, checks the arithmetic and PO, and routes failures to review. MCP returns invoice-derived text under `untrusted` keys and caps each string at 200 characters.
 - The server requires `confirm=true` and a nonblank reason to commit. Each commit records the reason and `mcp:<client>` actor in the same transaction. Review writes require the expected version and preserve the original automated route. The terminal client discards model-supplied confirmation and obtains its own terminal input.
 
+### Invoice-number identity
+
+The number must be the value beside **Invoice number**, **Invoice No.**, **Rechnungsnummer**, or **Rechnung Nr.** A missing or conflicting labelled value gives `invoice_number_not_found`. A collision with the extracted PO number or a value in the imported purchase-order table gives `invoice_number_is_po`.
+
+The bundled full-match pattern `INV-\d{4}` **is specific to the synthetic data**. For real use, configure the accepted formats per vendor. Set `INVOICE_NUMBER_CONFIG` to the path of a TOML file (pass it as another `--env` when registering the MCP server). Each vendor entry replaces the fallback list. An empty list disables only the format check.
+
+```toml
+patterns = ['INV-\d{4}']
+
+[vendors]
+"Example Supplier" = ['R-\d{6}', 'FY\d{2}/\d{5}']
+```
+
+A format mismatch gives `invoice_number_format`. On OCR documents, a failed identity check or invoice-number token confidence below 80/100 (including unavailable confidence) triggers a second Tesseract read of the top third of the relevant page at 600 DPI. The two reads must identify the same unique labelled number. Disagreement or an unreadable header gives `invoice_number_unstable`. Agreement preserves any PO, source, or format failure. Digital text needs no OCR reread.
+
 ### Injection regression tests
 
 The three synthetic PDFs exercise an invisible inert marker with a visible approval quotation, a vendor field quoting a tool instruction, and a line item quoting a total change. A fake extraction model returns those strings as fields. All three go to review for specific business failures: an unknown PO, a vendor mismatch, and a total that fails arithmetic and exceeds the PO, respectively. The tests check that no MCP write handler runs during extraction or readback, no review event is created, and the returned strings appear under `untrusted` truncated to 200 characters. [Fixtures](data/injection/) · [Tests](tests/test_injection.py)

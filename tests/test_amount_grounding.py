@@ -30,6 +30,9 @@ def test_split_ocr_blocks_do_not_authorize_a_recalculated_total(
     tsv = "level\tleft\ttop\twidth\theight\ttext\n" + "\n".join(
         f"5\t{x}\t{y}\t{w}\t{h}\t{term}" for term, (x,y,w,h) in zip(terms, boxes, strict=True)
     )
+    number = "INV-" + stem.split("-")[1].zfill(4)
+    text = "Invoice number: " + number + "\n" + text
+    tsv += f"\n5\t10\t20\t35\t10\tInvoice\n5\t47\t20\t40\t10\tnumber:\n5\t90\t20\t60\t10\t{number}"
     monkeypatch.setattr(parse.pytesseract, "run_and_get_multiple_output", lambda *a, **kw: [text, tsv])
     pdf = VALID.parents[1] / "scans" / level / f"{stem}.pdf"
     fields = json.loads(fixture_reply(pdf)[0])
