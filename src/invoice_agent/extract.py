@@ -85,6 +85,16 @@ def _without_credentials(request: "Request") -> "Request":
     return request
 
 
+def local_ollama_client() -> ollama.AsyncClient:
+    host = os.environ.get("INVOICE_OLLAMA_HOST") or LOCAL_OLLAMA
+    if host not in (LOCAL_OLLAMA, DOCKER_HOST_OLLAMA):
+        raise ValueError("INVOICE_OLLAMA_HOST must point to loopback or the Docker host")
+    return ollama.AsyncClient(
+        host=host, trust_env=False, follow_redirects=False, auth=_without_credentials,
+        timeout=REQUEST_TIMEOUT_SECONDS,
+    )
+
+
 def configured_invoice_model() -> str:
     return os.environ.get("INVOICE_MODEL") or DEFAULT_MODEL
 
@@ -107,13 +117,11 @@ async def _extract_with_deadline(text: str, client: InvoiceLLMClient | None, mod
                 return client.chat(**request)
 
             return await _extract_with_client(text, chat, model)
-        host = os.environ.get("INVOICE_OLLAMA_HOST") or LOCAL_OLLAMA
-        if host not in (LOCAL_OLLAMA, DOCKER_HOST_OLLAMA):
-            return ExtractionResult(error="INVOICE_OLLAMA_HOST must point to loopback or the Docker host")
-        async with ollama.AsyncClient(
-            host=host, trust_env=False, follow_redirects=False, auth=_without_credentials,
-            timeout=REQUEST_TIMEOUT_SECONDS,
-        ) as local_client:
+        try:
+            client_context = local_ollama_client()
+        except ValueError as exc:
+            return ExtractionResult(error=str(exc))
+        async with client_context as local_client:
             return await _extract_with_client(text, local_client.chat, model)
 
 
