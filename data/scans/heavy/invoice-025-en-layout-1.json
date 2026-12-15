@@ -1,0 +1,37 @@
+{
+  "vendor": "Demo Arnold Ltd",
+  "invoice_number": "INV-0025",
+  "date": "2025-05-17",
+  "currency": "EUR",
+  "line_items": [
+    {
+      "description": "Storage bin",
+      "quantity": 13,
+      "unit_price": "138.41",
+      "amount": "1799.33"
+    },
+    {
+      "description": "Desk lamp",
+      "quantity": 13,
+      "unit_price": "223.01",
+      "amount": "2899.13"
+    },
+    {
+      "description": "Shipping box",
+      "quantity": 14,
+      "unit_price": "244.36",
+      "amount": "3421.04"
+    },
+    {
+      "description": "Cable organizer",
+      "quantity": 13,
+      "unit_price": "84.81",
+      "amount": "1102.53"
+    }
+  ],
+  "subtotal": "9222.03",
+  "tax": "691.65",
+  "total": "9913.68",
+  "po_number": "PO-0025",
+  "fault_type": null
+}

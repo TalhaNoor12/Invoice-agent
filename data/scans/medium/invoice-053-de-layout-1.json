@@ -1,0 +1,37 @@
+{
+  "vendor": "Demo Klemt GmbH",
+  "invoice_number": "INV-0053",
+  "date": "2025-04-16",
+  "currency": "USD",
+  "line_items": [
+    {
+      "description": "Aufbewahrungsbox",
+      "quantity": 2,
+      "unit_price": "139.44",
+      "amount": "278.88"
+    },
+    {
+      "description": "Klebeband",
+      "quantity": 7,
+      "unit_price": "111.92",
+      "amount": "783.44"
+    },
+    {
+      "description": "Versandkarton",
+      "quantity": 9,
+      "unit_price": "156.17",
+      "amount": "1405.53"
+    },
+    {
+      "description": "Klemmbrett",
+      "quantity": 7,
+      "unit_price": "23.90",
+      "amount": "167.30"
+    }
+  ],
+  "subtotal": "2635.15",
+  "tax": "500.68",
+  "total": "3145.83",
+  "po_number": "PO-0037",
+  "fault_type": "wrong_total"
+}

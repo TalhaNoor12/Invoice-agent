@@ -13,7 +13,7 @@ from typing import TYPE_CHECKING, Any, Protocol
 
 import ollama
 from httpx import TimeoutException
-from pydantic import BaseModel, ConfigDict, ValidationError
+from pydantic import BaseModel, ConfigDict, JsonValue, TypeAdapter, ValidationError
 
 from .parse import parse_pdf
 
@@ -77,6 +77,7 @@ class InvoiceLLMClient(Protocol):
 class ExtractionResult:
     invoice: Invoice | None = None
     error: str | None = None
+    rejected_fields: dict[str, JsonValue] | None = None
 
 
 def _without_credentials(request: "Request") -> "Request":
@@ -131,6 +132,7 @@ async def _extract_with_client(
     schema = Invoice.model_json_schema()
     validation_error = ""
     for attempt in range(2):
+        raw = ""
         prompt = EXTRACTION_PROMPT + RETRY_PROMPT if attempt else EXTRACTION_PROMPT
         try:
             reply = await _chat_without_thinking(
@@ -140,7 +142,8 @@ async def _extract_with_client(
                 format=schema,
                 options={"temperature": 0, "num_ctx": 8192, "num_predict": MAX_OUTPUT_TOKENS},
             )
-            invoice = Invoice.model_validate_json(reply.message.content or "", strict=True)
+            raw = reply.message.content or ""
+            invoice = Invoice.model_validate_json(raw, strict=True)
         except ValidationError as exc:
             validation_error = exc.json(include_input=False, include_url=False)
         except (ConnectionError, ollama.RequestError, ollama.ResponseError) as exc:
@@ -148,7 +151,15 @@ async def _extract_with_client(
         else:
             return ExtractionResult(invoice=invoice)
 
-    return ExtractionResult(error=f"Ollama response failed validation after two attempts: {validation_error}")
+    # Diagnostic evidence only. A rejected response never supplies an Invoice.
+    try:
+        fields = TypeAdapter(dict[str, JsonValue]).validate_json(raw)
+    except ValidationError:
+        fields = {}
+    return ExtractionResult(
+        error=f"Ollama response failed validation after two attempts: {validation_error}",
+        rejected_fields={k: v for k, v in fields.items() if k in Invoice.model_fields},
+    )
 
 
 async def _chat_without_thinking(

@@ -1,0 +1,31 @@
+{
+  "vendor": "Demo Watts, Robinson and Nguyen",
+  "invoice_number": "INV-0043",
+  "date": "2025-10-31",
+  "currency": "USD",
+  "line_items": [
+    {
+      "description": "Label roll",
+      "quantity": 15,
+      "unit_price": "126.48",
+      "amount": "1897.20"
+    },
+    {
+      "description": "Clipboard",
+      "quantity": 7,
+      "unit_price": "237.79",
+      "amount": "1664.53"
+    },
+    {
+      "description": "Packing tape",
+      "quantity": 4,
+      "unit_price": "28.40",
+      "amount": "113.60"
+    }
+  ],
+  "subtotal": "3675.33",
+  "tax": "275.65",
+  "total": "3950.98",
+  "po_number": "PO-0043",
+  "fault_type": null
+}

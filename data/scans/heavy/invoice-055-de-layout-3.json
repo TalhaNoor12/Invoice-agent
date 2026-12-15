@@ -1,0 +1,37 @@
+{
+  "vendor": "Demo Heintze AG",
+  "invoice_number": "INV-0055",
+  "date": "2025-08-19",
+  "currency": "EUR",
+  "line_items": [
+    {
+      "description": "Ablagefach",
+      "quantity": 3,
+      "unit_price": "82.09",
+      "amount": "246.27"
+    },
+    {
+      "description": "Kabelhalter",
+      "quantity": 3,
+      "unit_price": "184.37",
+      "amount": "553.11"
+    },
+    {
+      "description": "Klebeband",
+      "quantity": 2,
+      "unit_price": "54.79",
+      "amount": "109.58"
+    },
+    {
+      "description": "Schreibtischlampe",
+      "quantity": 1,
+      "unit_price": "137.36",
+      "amount": "137.36"
+    }
+  ],
+  "subtotal": "1046.32",
+  "tax": "198.80",
+  "total": "1245.12",
+  "po_number": null,
+  "fault_type": "missing_po"
+}

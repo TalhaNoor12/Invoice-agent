@@ -1,0 +1,49 @@
+{
+  "vendor": "Demo Adams, Zuniga and Wong",
+  "invoice_number": "INV-0038",
+  "date": "2025-04-23",
+  "currency": "USD",
+  "line_items": [
+    {
+      "description": "Storage bin",
+      "quantity": 1,
+      "unit_price": "118.76",
+      "amount": "118.76"
+    },
+    {
+      "description": "Clipboard",
+      "quantity": 5,
+      "unit_price": "131.29",
+      "amount": "656.45"
+    },
+    {
+      "description": "Label roll",
+      "quantity": 14,
+      "unit_price": "140.80",
+      "amount": "1971.20"
+    },
+    {
+      "description": "Desk lamp",
+      "quantity": 9,
+      "unit_price": "248.44",
+      "amount": "2235.96"
+    },
+    {
+      "description": "Document tray",
+      "quantity": 12,
+      "unit_price": "182.45",
+      "amount": "2189.40"
+    },
+    {
+      "description": "Shipping box",
+      "quantity": 13,
+      "unit_price": "201.17",
+      "amount": "2615.21"
+    }
+  ],
+  "subtotal": "9786.98",
+  "tax": "734.02",
+  "total": "10521.00",
+  "po_number": "PO-0038",
+  "fault_type": null
+}

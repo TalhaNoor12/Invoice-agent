@@ -1,0 +1,43 @@
+{
+  "vendor": "Demo Thanel GmbH & Co. KG",
+  "invoice_number": "INV-0031",
+  "date": "2025-02-13",
+  "currency": "EUR",
+  "line_items": [
+    {
+      "description": "Ablagefach",
+      "quantity": 8,
+      "unit_price": "148.26",
+      "amount": "1186.08"
+    },
+    {
+      "description": "Klemmbrett",
+      "quantity": 8,
+      "unit_price": "224.88",
+      "amount": "1799.04"
+    },
+    {
+      "description": "Etikettenrolle",
+      "quantity": 4,
+      "unit_price": "171.00",
+      "amount": "684.00"
+    },
+    {
+      "description": "Klebeband",
+      "quantity": 8,
+      "unit_price": "244.65",
+      "amount": "1957.20"
+    },
+    {
+      "description": "Kabelhalter",
+      "quantity": 3,
+      "unit_price": "219.39",
+      "amount": "658.17"
+    }
+  ],
+  "subtotal": "6284.49",
+  "tax": "1194.05",
+  "total": "7478.54",
+  "po_number": "PO-0031",
+  "fault_type": null
+}

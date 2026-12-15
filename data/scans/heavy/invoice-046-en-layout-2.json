@@ -1,0 +1,43 @@
+{
+  "vendor": "Demo Perez Inc",
+  "invoice_number": "INV-0046",
+  "date": "2025-10-12",
+  "currency": "USD",
+  "line_items": [
+    {
+      "description": "Desk lamp",
+      "quantity": 4,
+      "unit_price": "119.76",
+      "amount": "479.04"
+    },
+    {
+      "description": "Document tray",
+      "quantity": 13,
+      "unit_price": "88.15",
+      "amount": "1145.95"
+    },
+    {
+      "description": "Cable organizer",
+      "quantity": 6,
+      "unit_price": "95.13",
+      "amount": "570.78"
+    },
+    {
+      "description": "Shipping box",
+      "quantity": 15,
+      "unit_price": "198.84",
+      "amount": "2982.60"
+    },
+    {
+      "description": "Storage bin",
+      "quantity": 12,
+      "unit_price": "94.02",
+      "amount": "1128.24"
+    }
+  ],
+  "subtotal": "6306.61",
+  "tax": "473.00",
+  "total": "6779.61",
+  "po_number": "PO-0046",
+  "fault_type": null
+}

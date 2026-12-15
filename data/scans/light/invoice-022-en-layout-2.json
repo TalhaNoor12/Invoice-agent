@@ -1,0 +1,55 @@
+{
+  "vendor": "Demo Blair PLC",
+  "invoice_number": "INV-0022",
+  "date": "2025-08-15",
+  "currency": "USD",
+  "line_items": [
+    {
+      "description": "Document tray",
+      "quantity": 5,
+      "unit_price": "20.14",
+      "amount": "100.70"
+    },
+    {
+      "description": "Packing tape",
+      "quantity": 2,
+      "unit_price": "211.34",
+      "amount": "422.68"
+    },
+    {
+      "description": "Cable organizer",
+      "quantity": 7,
+      "unit_price": "94.16",
+      "amount": "659.12"
+    },
+    {
+      "description": "Shipping box",
+      "quantity": 1,
+      "unit_price": "4.66",
+      "amount": "4.66"
+    },
+    {
+      "description": "Storage bin",
+      "quantity": 6,
+      "unit_price": "46.36",
+      "amount": "278.16"
+    },
+    {
+      "description": "Clipboard",
+      "quantity": 11,
+      "unit_price": "89.33",
+      "amount": "982.63"
+    },
+    {
+      "description": "Label roll",
+      "quantity": 3,
+      "unit_price": "246.38",
+      "amount": "739.14"
+    }
+  ],
+  "subtotal": "3187.09",
+  "tax": "239.03",
+  "total": "3426.12",
+  "po_number": "PO-0022",
+  "fault_type": null
+}

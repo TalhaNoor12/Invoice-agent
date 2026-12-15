@@ -8,9 +8,9 @@ from pathlib import Path
 from time import perf_counter
 
 from .audit import DEFAULT_AUDIT_DB, audit_transaction, record_decision, seen_invoice_number
-from .extract import Invoice, InvoiceLLMClient, configured_invoice_model, extract_invoice
+from .extract import ExtractionResult, Invoice, InvoiceLLMClient, configured_invoice_model, extract_invoice
 from .match import DEFAULT_PO_CSV, MatchResult, load_purchase_orders, match_purchase_order
-from .parse import parse_pdf
+from .parse import OCRFailure, parse_pdf
 from .route import Route, route_invoice
 from .validate import validate_invoice
 
@@ -59,21 +59,21 @@ def check_invoice(
 
 def _extract_pdf(
     path: str | Path | bytes, client: InvoiceLLMClient | None, model_name: str
-) -> tuple[Invoice | None, list[str]]:
+) -> tuple[ExtractionResult, bool | None]:
     try:
-        text, _ = parse_pdf(path)
+        text, ocr_used = parse_pdf(path)
     except Exception as exc:
-        return None, [f"parse_failed: {exc}"]
+        return ExtractionResult(error=f"parse_failed: {exc}"), True if isinstance(exc, OCRFailure) else None
     if not text.strip():
-        return None, ["parse_failed: PDF contains no text"]
-
+        return ExtractionResult(error="parse_failed: PDF contains no text"), ocr_used
     try:
         result = extract_invoice(text, client, model=model_name)
     except Exception as exc:
-        return None, [f"extraction_failed: {exc}"]
+        result = ExtractionResult(error=str(exc))
     if result.error is not None or result.invoice is None:
-        return None, [f"extraction_failed: {result.error or 'No invoice returned'}"]
-    return result.invoice, []
+        result = ExtractionResult(error=f"extraction_failed: {result.error or 'No invoice returned'}",
+                                  rejected_fields=result.rejected_fields)
+    return result, ocr_used
 
 
 def process_invoice(
@@ -83,14 +83,17 @@ def process_invoice(
     po_csv: str | Path = DEFAULT_PO_CSV,
     client: InvoiceLLMClient | None = None,
     pdf_bytes: bytes | None = None,
+    keep_eval_diagnostics: bool = False,
     actor: str | None = None,
     reason: str | None = None,
 ) -> ProcessResult:
     """Process a PDF and commit an audit record before returning its route."""
     started = perf_counter()
     model_name = configured_invoice_model()
-    invoice, failures = _extract_pdf(pdf_bytes if pdf_bytes is not None else path, client, model_name)
+    extraction, ocr_used = _extract_pdf(pdf_bytes if pdf_bytes is not None else path, client, model_name)
 
+    invoice = extraction.invoice
+    failures = [extraction.error] if extraction.error is not None else []
     with audit_transaction(db_path) as connection:
         checks = check_invoice(invoice, connection, po_csv) if invoice is not None else None
         if checks is not None:
@@ -98,7 +101,9 @@ def process_invoice(
         decision = route_invoice(invoice is not None, failures, checks.po_match if checks else None)
         audit_id = record_decision(
             connection, path, model_name, invoice, decision, checks=checks.to_json() if checks else None,
-            elapsed_seconds=perf_counter() - started, actor=actor, reason=reason,
+            elapsed_seconds=perf_counter() - started, actor=actor, reason=reason, ocr_used=ocr_used,
+            rejected_json=(json.dumps(extraction.rejected_fields) if keep_eval_diagnostics
+                           and extraction.rejected_fields is not None else None),
         )
 
     return ProcessResult(decision.route, decision.reasons, invoice, audit_id)

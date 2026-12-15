@@ -114,6 +114,7 @@ class FieldScore(BaseModel):
 
 
 class EvalMetrics(BaseModel):
+    set: str = "clean"
     timestamp: str
     model: str
     invoices_processed: int

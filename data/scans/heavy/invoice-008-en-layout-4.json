@@ -1,0 +1,61 @@
+{
+  "vendor": "Demo Davis and Sons",
+  "invoice_number": "INV-0008",
+  "date": "2025-09-17",
+  "currency": "EUR",
+  "line_items": [
+    {
+      "description": "Shipping box",
+      "quantity": 3,
+      "unit_price": "152.17",
+      "amount": "456.51"
+    },
+    {
+      "description": "Packing tape",
+      "quantity": 1,
+      "unit_price": "240.11",
+      "amount": "240.11"
+    },
+    {
+      "description": "Label roll",
+      "quantity": 15,
+      "unit_price": "239.32",
+      "amount": "3589.80"
+    },
+    {
+      "description": "Cable organizer",
+      "quantity": 5,
+      "unit_price": "167.53",
+      "amount": "837.65"
+    },
+    {
+      "description": "Storage bin",
+      "quantity": 13,
+      "unit_price": "62.04",
+      "amount": "806.52"
+    },
+    {
+      "description": "Desk lamp",
+      "quantity": 9,
+      "unit_price": "38.36",
+      "amount": "345.24"
+    },
+    {
+      "description": "Clipboard",
+      "quantity": 14,
+      "unit_price": "208.39",
+      "amount": "2917.46"
+    },
+    {
+      "description": "Document tray",
+      "quantity": 5,
+      "unit_price": "212.87",
+      "amount": "1064.35"
+    }
+  ],
+  "subtotal": "10257.64",
+  "tax": "769.32",
+  "total": "11026.96",
+  "po_number": "PO-0008",
+  "fault_type": null
+}

@@ -259,3 +259,61 @@ def test_custom_database_requires_resume_to_reuse(fixtures: Path, tmp_path: Path
     monkeypatch.setenv("INVOICE_MODEL", "qwen3.5:9b")
     with pytest.raises(ValueError, match="different model"):
         run.run_evaluation(**options, client=FakeClient(), resume=True)
+
+
+def test_scan_scoring_and_checkpoint_ocr(fixtures: Path, tmp_path: Path, monkeypatch) -> None:
+    from invoice_agent import parse
+
+    # Keep this test independent of Tesseract and Ollama while exercising the
+    # real image-only input, sparse-page branch, and extraction validation.
+    scan = tmp_path / "scans"
+    scan.mkdir()
+    pdf, truth, _ = run.load_fixtures(fixtures)[0]
+    source = FIXTURES.parent / "scans" / "heavy" / pdf.name
+    shutil.copyfile(source, scan / pdf.name)
+    shutil.copyfile(pdf.with_suffix(".json"), scan / pdf.with_suffix(".json").name)
+    languages = []
+
+    def fake_ocr(image, *, lang):
+        languages.append(lang)
+        return "Synthetic OCR invoice"
+
+    monkeypatch.setattr(parse.pytesseract, "image_to_string", fake_ocr)
+    raw = truth.model_dump(mode="json")
+    raw["total"] = f"{truth.total:,.2f}"
+    raw["vendor"] = None
+    raw["invoice_date"] = "2000-01-01"
+    options = dict(dataset="scans-heavy", fixtures_dir=scan, results_dir=tmp_path / "results")
+    report, path = run.run_evaluation(**options, client=FakeClient(json.dumps(raw), json.dumps(raw)))
+    assert path.parent.name == "scans-heavy" and report["set"] == "scans-heavy"
+    assert languages == ["eng+deu"]
+    assert report["ocr_used"] == 1 and report["ocr_unknown"] == 0
+    record, = report["invoices"]
+    assert record["ocr_used"] is True and record["route"] == "needs_review"
+    assert report["extraction_failures"] == 1
+    assert report["errors_per_tier"] == {"critical": 1, "important": 1, "minor": 1}
+    assert {k: v["type"] for k, v in record["mismatches"].items()} == {
+        "total": "format_drift", "vendor": "missing", "invoice_date": "wrong_value",
+    }
+    replay, _ = run.run_evaluation(**options, client=FakeClient(), resume=True)
+    assert replay["invoices"] == report["invoices"] and languages == ["eng+deu"]
+
+
+def test_silent_errors_and_comparable_sets(fixtures: Path, tmp_path: Path) -> None:
+    _, invoice, _ = run.load_fixtures(fixtures)[0]
+    reply = invoice.model_dump(mode="json")
+    # A wrong identifier can pass arithmetic, duplicate and PO checks.
+    reply["invoice_number"] = "OTHER-001"
+    report, _ = run.run_evaluation(fixtures_dir=fixtures, results_dir=tmp_path, limit=1,
+                                   client=FakeClient(json.dumps(reply)))
+    assert report["faulty_wrongly_auto_approved"] == 0
+    assert report["silent_critical_errors"] == 1 and report["silent_critical_fixtures"] == [VALID]
+    report_dir = tmp_path / "scans-medium"
+    report_dir.mkdir()
+    medium = {**report, "set": "scans-medium", "ocr_used": 1}
+    (report_dir / "20260101Z.json").write_text(json.dumps(medium))
+    (report_dir / "20260201Z.json").write_text(json.dumps({**medium, "model": "other"}))
+    table = run.comparison_table(report, tmp_path)
+    assert "| SILENT CRITICAL ERRORS | 1/1 | — | 1/1 | — |" in table
+    assert "| Invoices using OCR | 0 | — | 1 | — |" in table
+    assert "| invoice_number missing / wrong value / format drift | 0 / 1 / 0 |" in table

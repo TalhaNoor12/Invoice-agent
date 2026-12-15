@@ -133,6 +133,23 @@ python -m evals.compare evals/results/FIRST.json evals/results/SECOND.json
 
 Each run writes a timestamped JSON report and a fresh SQLite audit database to `evals/results/`. Use `--db PATH` to choose a database location and `--resume` to reuse a compatible checkpoint. For a fair model comparison, use the same fixture selection for both runs.
 
+### Scan sets and error severity
+
+Generate all three image-only sets with `python data/generate_scans.py`. Each scan keeps the original filename, page dimensions and paired JSON. Light and medium use 150 DPI, and heavy uses 100 DPI. A fixed seed controls the page tilt and noise. Blur increases and JPEG quality decreases across levels. Install the Tesseract `eng` and `deu` language packs for the existing OCR fallback.
+
+```sh
+python -m evals.run --set clean
+python -m evals.run --set scans-light
+python -m evals.run --set scans-medium
+python -m evals.run --set scans-heavy
+```
+
+Clean reports retain their existing location. Each scan set has its own subdirectory under `evals/results/`. The JSON records OCR use per invoice (unknown for older checkpoints without instrumentation), field accuracy, error counts by type and tier, and the IDs of affected auto-approvals. Each CLI run also writes a Markdown comparison beside its JSON using the latest available reports with the same model, scoring version, selected labels and PO snapshot. A dash marks an unavailable comparison.
+
+**Silent critical errors** count auto-approved invoices with at least one incorrect critical field, once per invoice. **Faulty invoices wrongly auto-approved** count auto-approvals carrying a synthetic fault label. An invoice can contribute to either or both metrics. Critical fields are total, tax, currency, PO number and invoice number. Important fields are vendor, subtotal and line items. The invoice date is minor.
+
+Scoring counts each mismatched field once. Missing covers absent or blank fields. Format drift covers recognizable equivalent renderings such as a grouped locale-specific amount, an alternate date spelling or differences in case and spacing. Other mismatches count as wrong values. Numerically equal valid decimal encodings retain full credit. When the final model reply is a JSON object that fails invoice validation, the eval scores its individual fields for diagnostics while the pipeline still routes the invoice to review. Without a usable reply all fields are marked missing. Format drift is measured on the returned fields. A separator change corrected by the model before it returns a canonical value is unobservable in this score.
+
 ### Recorded results
 
 These saved `gemma4:12b` runs cover a three-invoice smoke test and the full synthetic corpus. The smoke test contains zero faulty cases. The available reports cover Gemma only. The source filenames in [evals/results](evals/results/) are `20261211T180402533338Z.json` and `20261211T180716274586Z.json`, respectively.

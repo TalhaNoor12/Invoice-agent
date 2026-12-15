@@ -1,0 +1,55 @@
+{
+  "vendor": "Demo Weihmann",
+  "invoice_number": "INV-0010",
+  "date": "2025-08-20",
+  "currency": "EUR",
+  "line_items": [
+    {
+      "description": "Kabelhalter",
+      "quantity": 4,
+      "unit_price": "180.21",
+      "amount": "720.84"
+    },
+    {
+      "description": "Versandkarton",
+      "quantity": 13,
+      "unit_price": "242.68",
+      "amount": "3154.84"
+    },
+    {
+      "description": "Klebeband",
+      "quantity": 12,
+      "unit_price": "69.41",
+      "amount": "832.92"
+    },
+    {
+      "description": "Ablagefach",
+      "quantity": 12,
+      "unit_price": "105.64",
+      "amount": "1267.68"
+    },
+    {
+      "description": "Aufbewahrungsbox",
+      "quantity": 7,
+      "unit_price": "223.59",
+      "amount": "1565.13"
+    },
+    {
+      "description": "Etikettenrolle",
+      "quantity": 11,
+      "unit_price": "125.86",
+      "amount": "1384.46"
+    },
+    {
+      "description": "Klemmbrett",
+      "quantity": 8,
+      "unit_price": "173.09",
+      "amount": "1384.72"
+    }
+  ],
+  "subtotal": "10310.59",
+  "tax": "1959.01",
+  "total": "12269.60",
+  "po_number": "PO-0010",
+  "fault_type": null
+}

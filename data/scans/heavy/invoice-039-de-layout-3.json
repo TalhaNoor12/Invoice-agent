@@ -1,0 +1,49 @@
+{
+  "vendor": "Demo Hettner",
+  "invoice_number": "INV-0039",
+  "date": "2025-01-14",
+  "currency": "EUR",
+  "line_items": [
+    {
+      "description": "Ablagefach",
+      "quantity": 6,
+      "unit_price": "222.67",
+      "amount": "1336.02"
+    },
+    {
+      "description": "Kabelhalter",
+      "quantity": 11,
+      "unit_price": "135.98",
+      "amount": "1495.78"
+    },
+    {
+      "description": "Klemmbrett",
+      "quantity": 12,
+      "unit_price": "57.58",
+      "amount": "690.96"
+    },
+    {
+      "description": "Klebeband",
+      "quantity": 14,
+      "unit_price": "156.65",
+      "amount": "2193.10"
+    },
+    {
+      "description": "Schreibtischlampe",
+      "quantity": 15,
+      "unit_price": "45.32",
+      "amount": "679.80"
+    },
+    {
+      "description": "Versandkarton",
+      "quantity": 10,
+      "unit_price": "178.52",
+      "amount": "1785.20"
+    }
+  ],
+  "subtotal": "8180.86",
+  "tax": "1554.36",
+  "total": "9735.22",
+  "po_number": "PO-0039",
+  "fault_type": null
+}

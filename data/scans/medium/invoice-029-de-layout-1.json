@@ -1,0 +1,55 @@
+{
+  "vendor": "Demo Albers Werner e.V.",
+  "invoice_number": "INV-0029",
+  "date": "2025-12-08",
+  "currency": "USD",
+  "line_items": [
+    {
+      "description": "Ablagefach",
+      "quantity": 6,
+      "unit_price": "144.82",
+      "amount": "868.92"
+    },
+    {
+      "description": "Kabelhalter",
+      "quantity": 2,
+      "unit_price": "221.15",
+      "amount": "442.30"
+    },
+    {
+      "description": "Schreibtischlampe",
+      "quantity": 15,
+      "unit_price": "111.69",
+      "amount": "1675.35"
+    },
+    {
+      "description": "Klemmbrett",
+      "quantity": 10,
+      "unit_price": "106.36",
+      "amount": "1063.60"
+    },
+    {
+      "description": "Klebeband",
+      "quantity": 11,
+      "unit_price": "44.33",
+      "amount": "487.63"
+    },
+    {
+      "description": "Aufbewahrungsbox",
+      "quantity": 12,
+      "unit_price": "101.90",
+      "amount": "1222.80"
+    },
+    {
+      "description": "Etikettenrolle",
+      "quantity": 9,
+      "unit_price": "104.84",
+      "amount": "943.56"
+    }
+  ],
+  "subtotal": "6704.16",
+  "tax": "1273.79",
+  "total": "7977.95",
+  "po_number": "PO-0029",
+  "fault_type": null
+}

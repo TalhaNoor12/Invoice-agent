@@ -1,0 +1,49 @@
+{
+  "vendor": "Demo Morales-Jones",
+  "invoice_number": "INV-0048",
+  "date": "2025-10-09",
+  "currency": "EUR",
+  "line_items": [
+    {
+      "description": "Clipboard",
+      "quantity": 7,
+      "unit_price": "230.18",
+      "amount": "1611.26"
+    },
+    {
+      "description": "Document tray",
+      "quantity": 4,
+      "unit_price": "103.83",
+      "amount": "415.32"
+    },
+    {
+      "description": "Desk lamp",
+      "quantity": 11,
+      "unit_price": "194.06",
+      "amount": "2134.66"
+    },
+    {
+      "description": "Packing tape",
+      "quantity": 6,
+      "unit_price": "158.57",
+      "amount": "951.42"
+    },
+    {
+      "description": "Cable organizer",
+      "quantity": 9,
+      "unit_price": "177.47",
+      "amount": "1597.23"
+    },
+    {
+      "description": "Label roll",
+      "quantity": 6,
+      "unit_price": "142.92",
+      "amount": "857.52"
+    }
+  ],
+  "subtotal": "7567.41",
+  "tax": "567.56",
+  "total": "8134.97",
+  "po_number": "PO-0048",
+  "fault_type": null
+}

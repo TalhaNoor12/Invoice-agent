@@ -1,0 +1,31 @@
+{
+  "vendor": "Demo Mcclure, Ward and Lee",
+  "invoice_number": "INV-0027",
+  "date": "2025-09-18",
+  "currency": "USD",
+  "line_items": [
+    {
+      "description": "Document tray",
+      "quantity": 5,
+      "unit_price": "26.24",
+      "amount": "131.20"
+    },
+    {
+      "description": "Clipboard",
+      "quantity": 13,
+      "unit_price": "94.96",
+      "amount": "1234.48"
+    },
+    {
+      "description": "Cable organizer",
+      "quantity": 6,
+      "unit_price": "213.70",
+      "amount": "1282.20"
+    }
+  ],
+  "subtotal": "2647.88",
+  "tax": "198.59",
+  "total": "2846.47",
+  "po_number": "PO-0027",
+  "fault_type": null
+}

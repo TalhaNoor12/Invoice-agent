@@ -1,0 +1,31 @@
+{
+  "vendor": "Demo Gardner, Robinson and Lawrence",
+  "invoice_number": "INV-0011",
+  "date": "2025-04-23",
+  "currency": "USD",
+  "line_items": [
+    {
+      "description": "Document tray",
+      "quantity": 6,
+      "unit_price": "10.39",
+      "amount": "62.34"
+    },
+    {
+      "description": "Shipping box",
+      "quantity": 10,
+      "unit_price": "185.00",
+      "amount": "1850.00"
+    },
+    {
+      "description": "Desk lamp",
+      "quantity": 4,
+      "unit_price": "196.32",
+      "amount": "785.28"
+    }
+  ],
+  "subtotal": "2697.62",
+  "tax": "202.32",
+  "total": "2899.94",
+  "po_number": "PO-0011",
+  "fault_type": null
+}

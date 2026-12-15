@@ -1,0 +1,61 @@
+{
+  "vendor": "Demo Budig Rohleder GmbH",
+  "invoice_number": "INV-0045",
+  "date": "2025-07-14",
+  "currency": "USD",
+  "line_items": [
+    {
+      "description": "Kabelhalter",
+      "quantity": 7,
+      "unit_price": "243.04",
+      "amount": "1701.28"
+    },
+    {
+      "description": "Ablagefach",
+      "quantity": 10,
+      "unit_price": "91.44",
+      "amount": "914.40"
+    },
+    {
+      "description": "Versandkarton",
+      "quantity": 6,
+      "unit_price": "83.94",
+      "amount": "503.64"
+    },
+    {
+      "description": "Etikettenrolle",
+      "quantity": 14,
+      "unit_price": "31.89",
+      "amount": "446.46"
+    },
+    {
+      "description": "Klemmbrett",
+      "quantity": 5,
+      "unit_price": "151.21",
+      "amount": "756.05"
+    },
+    {
+      "description": "Aufbewahrungsbox",
+      "quantity": 4,
+      "unit_price": "249.41",
+      "amount": "997.64"
+    },
+    {
+      "description": "Klebeband",
+      "quantity": 8,
+      "unit_price": "190.22",
+      "amount": "1521.76"
+    },
+    {
+      "description": "Schreibtischlampe",
+      "quantity": 10,
+      "unit_price": "222.45",
+      "amount": "2224.50"
+    }
+  ],
+  "subtotal": "9065.73",
+  "tax": "1722.49",
+  "total": "10788.22",
+  "po_number": "PO-0045",
+  "fault_type": null
+}

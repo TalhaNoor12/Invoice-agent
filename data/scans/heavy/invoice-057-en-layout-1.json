@@ -1,0 +1,37 @@
+{
+  "vendor": "Demo Ross, Robinson and Bright",
+  "invoice_number": "INV-0057",
+  "date": "2025-08-28",
+  "currency": "EUR",
+  "line_items": [
+    {
+      "description": "Shipping box",
+      "quantity": 10,
+      "unit_price": "248.91",
+      "amount": "2489.10"
+    },
+    {
+      "description": "Desk lamp",
+      "quantity": 14,
+      "unit_price": "190.01",
+      "amount": "2660.14"
+    },
+    {
+      "description": "Clipboard",
+      "quantity": 15,
+      "unit_price": "98.07",
+      "amount": "1471.05"
+    },
+    {
+      "description": "Cable organizer",
+      "quantity": 8,
+      "unit_price": "44.24",
+      "amount": "353.92"
+    }
+  ],
+  "subtotal": "6974.21",
+  "tax": "523.07",
+  "total": "7497.28",
+  "po_number": "UNKNOWN-PO-0057",
+  "fault_type": "unknown_po"
+}

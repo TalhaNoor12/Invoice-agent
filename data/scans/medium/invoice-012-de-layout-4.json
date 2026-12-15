@@ -1,0 +1,31 @@
+{
+  "vendor": "Demo Christoph",
+  "invoice_number": "INV-0012",
+  "date": "2025-02-06",
+  "currency": "USD",
+  "line_items": [
+    {
+      "description": "Versandkarton",
+      "quantity": 1,
+      "unit_price": "78.51",
+      "amount": "78.51"
+    },
+    {
+      "description": "Klebeband",
+      "quantity": 2,
+      "unit_price": "13.79",
+      "amount": "27.58"
+    },
+    {
+      "description": "Aufbewahrungsbox",
+      "quantity": 14,
+      "unit_price": "111.77",
+      "amount": "1564.78"
+    }
+  ],
+  "subtotal": "1670.87",
+  "tax": "317.47",
+  "total": "1988.34",
+  "po_number": "PO-0012",
+  "fault_type": null
+}

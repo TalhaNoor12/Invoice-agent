@@ -1,0 +1,61 @@
+{
+  "vendor": "Demo Holsten Metz KGaA",
+  "invoice_number": "INV-0058",
+  "date": "2025-05-18",
+  "currency": "EUR",
+  "line_items": [
+    {
+      "description": "Etikettenrolle",
+      "quantity": 15,
+      "unit_price": "145.06",
+      "amount": "2175.90"
+    },
+    {
+      "description": "Klebeband",
+      "quantity": 12,
+      "unit_price": "109.11",
+      "amount": "1309.32"
+    },
+    {
+      "description": "Ablagefach",
+      "quantity": 10,
+      "unit_price": "85.54",
+      "amount": "855.40"
+    },
+    {
+      "description": "Kabelhalter",
+      "quantity": 1,
+      "unit_price": "33.42",
+      "amount": "33.42"
+    },
+    {
+      "description": "Aufbewahrungsbox",
+      "quantity": 4,
+      "unit_price": "224.45",
+      "amount": "897.80"
+    },
+    {
+      "description": "Versandkarton",
+      "quantity": 14,
+      "unit_price": "191.98",
+      "amount": "2687.72"
+    },
+    {
+      "description": "Schreibtischlampe",
+      "quantity": 10,
+      "unit_price": "10.29",
+      "amount": "102.90"
+    },
+    {
+      "description": "Klemmbrett",
+      "quantity": 13,
+      "unit_price": "223.79",
+      "amount": "2909.27"
+    }
+  ],
+  "subtotal": "10971.73",
+  "tax": "2084.63",
+  "total": "13056.36",
+  "po_number": "UNKNOWN-PO-0058",
+  "fault_type": "unknown_po"
+}

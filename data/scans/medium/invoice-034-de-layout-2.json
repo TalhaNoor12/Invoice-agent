@@ -1,0 +1,55 @@
+{
+  "vendor": "Demo Holsten Förster AG & Co. OHG",
+  "invoice_number": "INV-0034",
+  "date": "2025-08-17",
+  "currency": "EUR",
+  "line_items": [
+    {
+      "description": "Klemmbrett",
+      "quantity": 13,
+      "unit_price": "155.75",
+      "amount": "2024.75"
+    },
+    {
+      "description": "Schreibtischlampe",
+      "quantity": 11,
+      "unit_price": "177.54",
+      "amount": "1952.94"
+    },
+    {
+      "description": "Etikettenrolle",
+      "quantity": 9,
+      "unit_price": "198.61",
+      "amount": "1787.49"
+    },
+    {
+      "description": "Versandkarton",
+      "quantity": 6,
+      "unit_price": "148.52",
+      "amount": "891.12"
+    },
+    {
+      "description": "Aufbewahrungsbox",
+      "quantity": 10,
+      "unit_price": "239.19",
+      "amount": "2391.90"
+    },
+    {
+      "description": "Klebeband",
+      "quantity": 15,
+      "unit_price": "168.90",
+      "amount": "2533.50"
+    },
+    {
+      "description": "Ablagefach",
+      "quantity": 7,
+      "unit_price": "183.02",
+      "amount": "1281.14"
+    }
+  ],
+  "subtotal": "12862.84",
+  "tax": "2443.94",
+  "total": "15306.78",
+  "po_number": "PO-0034",
+  "fault_type": null
+}

@@ -1,0 +1,49 @@
+{
+  "vendor": "Demo Heintze GmbH & Co. OHG",
+  "invoice_number": "INV-0018",
+  "date": "2025-05-03",
+  "currency": "EUR",
+  "line_items": [
+    {
+      "description": "Versandkarton",
+      "quantity": 2,
+      "unit_price": "140.87",
+      "amount": "281.74"
+    },
+    {
+      "description": "Etikettenrolle",
+      "quantity": 11,
+      "unit_price": "194.75",
+      "amount": "2142.25"
+    },
+    {
+      "description": "Klemmbrett",
+      "quantity": 10,
+      "unit_price": "174.80",
+      "amount": "1748.00"
+    },
+    {
+      "description": "Aufbewahrungsbox",
+      "quantity": 6,
+      "unit_price": "88.94",
+      "amount": "533.64"
+    },
+    {
+      "description": "Schreibtischlampe",
+      "quantity": 4,
+      "unit_price": "222.95",
+      "amount": "891.80"
+    },
+    {
+      "description": "Kabelhalter",
+      "quantity": 12,
+      "unit_price": "106.45",
+      "amount": "1277.40"
+    }
+  ],
+  "subtotal": "6874.83",
+  "tax": "1306.22",
+  "total": "8181.05",
+  "po_number": "PO-0018",
+  "fault_type": null
+}

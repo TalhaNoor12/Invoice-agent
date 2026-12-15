@@ -59,7 +59,9 @@ def audit_transaction(db_path: str | Path = DEFAULT_AUDIT_DB) -> Iterator[sqlite
         connection.execute("""
             CREATE INDEX IF NOT EXISTS invoice_review_events_audit_id ON invoice_review_events (audit_id, id)
         """)
-        for name in ("actor", "reason"):
+        if "ocr_used" not in columns:
+            connection.execute("ALTER TABLE invoice_audit ADD COLUMN ocr_used INTEGER")
+        for name in ("actor", "reason", "rejected_json"):
             if name not in columns:
                 connection.execute(f"ALTER TABLE invoice_audit ADD COLUMN {name} TEXT")
         event_columns = connection.execute("PRAGMA table_info(invoice_review_events)")
@@ -94,14 +96,17 @@ def record_decision(
     *,
     checks: str | None = None,
     elapsed_seconds: float | None = None,
+    ocr_used: bool | None = None,
+    rejected_json: str | None = None,
     actor: str | None = None,
     reason: str | None = None,
 ) -> int:
     cursor = connection.execute(
         """
         INSERT INTO invoice_audit (
-            timestamp, file, model_name, invoice_number, extracted_json, failures, route, checks, elapsed_seconds, actor, reason
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            timestamp, file, model_name, invoice_number, extracted_json, failures, route, checks, elapsed_seconds, actor, reason,
+            ocr_used, rejected_json
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         """,
         (
             datetime.now(UTC).isoformat(),
@@ -112,7 +117,7 @@ def record_decision(
             json.dumps(decision.reasons),
             decision.route,
             checks,
-            elapsed_seconds, actor, reason,
+            elapsed_seconds, actor, reason, ocr_used, rejected_json,
         ),
     )
     assert cursor.lastrowid is not None

@@ -1,0 +1,43 @@
+{
+  "vendor": "Demo Abbott-Munoz",
+  "invoice_number": "INV-0019",
+  "date": "2025-10-03",
+  "currency": "USD",
+  "line_items": [
+    {
+      "description": "Storage bin",
+      "quantity": 6,
+      "unit_price": "249.87",
+      "amount": "1499.22"
+    },
+    {
+      "description": "Shipping box",
+      "quantity": 15,
+      "unit_price": "27.27",
+      "amount": "409.05"
+    },
+    {
+      "description": "Packing tape",
+      "quantity": 1,
+      "unit_price": "153.67",
+      "amount": "153.67"
+    },
+    {
+      "description": "Cable organizer",
+      "quantity": 10,
+      "unit_price": "187.98",
+      "amount": "1879.80"
+    },
+    {
+      "description": "Document tray",
+      "quantity": 2,
+      "unit_price": "27.50",
+      "amount": "55.00"
+    }
+  ],
+  "subtotal": "3996.74",
+  "tax": "299.76",
+  "total": "4296.50",
+  "po_number": "PO-0019",
+  "fault_type": null
+}

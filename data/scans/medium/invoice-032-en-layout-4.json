@@ -1,0 +1,43 @@
+{
+  "vendor": "Demo Galloway-Wyatt",
+  "invoice_number": "INV-0032",
+  "date": "2025-08-22",
+  "currency": "EUR",
+  "line_items": [
+    {
+      "description": "Packing tape",
+      "quantity": 13,
+      "unit_price": "68.75",
+      "amount": "893.75"
+    },
+    {
+      "description": "Desk lamp",
+      "quantity": 3,
+      "unit_price": "11.50",
+      "amount": "34.50"
+    },
+    {
+      "description": "Shipping box",
+      "quantity": 1,
+      "unit_price": "83.73",
+      "amount": "83.73"
+    },
+    {
+      "description": "Cable organizer",
+      "quantity": 8,
+      "unit_price": "203.80",
+      "amount": "1630.40"
+    },
+    {
+      "description": "Clipboard",
+      "quantity": 14,
+      "unit_price": "27.36",
+      "amount": "383.04"
+    }
+  ],
+  "subtotal": "3025.42",
+  "tax": "226.91",
+  "total": "3252.33",
+  "po_number": "PO-0032",
+  "fault_type": null
+}

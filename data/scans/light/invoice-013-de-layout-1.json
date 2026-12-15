@@ -1,0 +1,55 @@
+{
+  "vendor": "Demo Löchel",
+  "invoice_number": "INV-0013",
+  "date": "2025-08-05",
+  "currency": "USD",
+  "line_items": [
+    {
+      "description": "Ablagefach",
+      "quantity": 12,
+      "unit_price": "190.61",
+      "amount": "2287.32"
+    },
+    {
+      "description": "Kabelhalter",
+      "quantity": 10,
+      "unit_price": "158.38",
+      "amount": "1583.80"
+    },
+    {
+      "description": "Klebeband",
+      "quantity": 4,
+      "unit_price": "158.48",
+      "amount": "633.92"
+    },
+    {
+      "description": "Klemmbrett",
+      "quantity": 13,
+      "unit_price": "136.88",
+      "amount": "1779.44"
+    },
+    {
+      "description": "Versandkarton",
+      "quantity": 4,
+      "unit_price": "34.40",
+      "amount": "137.60"
+    },
+    {
+      "description": "Aufbewahrungsbox",
+      "quantity": 2,
+      "unit_price": "219.43",
+      "amount": "438.86"
+    },
+    {
+      "description": "Schreibtischlampe",
+      "quantity": 7,
+      "unit_price": "119.59",
+      "amount": "837.13"
+    }
+  ],
+  "subtotal": "7698.07",
+  "tax": "1462.63",
+  "total": "9160.70",
+  "po_number": "PO-0013",
+  "fault_type": null
+}

@@ -1,0 +1,43 @@
+{
+  "vendor": "Demo Walter, Edwards and Rios",
+  "invoice_number": "INV-0049",
+  "date": "2025-04-05",
+  "currency": "EUR",
+  "line_items": [
+    {
+      "description": "Packing tape",
+      "quantity": 5,
+      "unit_price": "79.04",
+      "amount": "395.20"
+    },
+    {
+      "description": "Clipboard",
+      "quantity": 2,
+      "unit_price": "239.85",
+      "amount": "479.70"
+    },
+    {
+      "description": "Document tray",
+      "quantity": 4,
+      "unit_price": "106.89",
+      "amount": "427.56"
+    },
+    {
+      "description": "Cable organizer",
+      "quantity": 2,
+      "unit_price": "246.92",
+      "amount": "493.84"
+    },
+    {
+      "description": "Label roll",
+      "quantity": 9,
+      "unit_price": "229.65",
+      "amount": "2066.85"
+    }
+  ],
+  "subtotal": "3863.15",
+  "tax": "289.74",
+  "total": "4152.89",
+  "po_number": "PO-0049",
+  "fault_type": null
+}

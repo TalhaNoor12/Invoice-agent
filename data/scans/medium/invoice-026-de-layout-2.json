@@ -1,0 +1,37 @@
+{
+  "vendor": "Demo Ritter",
+  "invoice_number": "INV-0026",
+  "date": "2025-04-25",
+  "currency": "EUR",
+  "line_items": [
+    {
+      "description": "Versandkarton",
+      "quantity": 4,
+      "unit_price": "68.89",
+      "amount": "275.56"
+    },
+    {
+      "description": "Ablagefach",
+      "quantity": 14,
+      "unit_price": "154.33",
+      "amount": "2160.62"
+    },
+    {
+      "description": "Schreibtischlampe",
+      "quantity": 6,
+      "unit_price": "103.50",
+      "amount": "621.00"
+    },
+    {
+      "description": "Aufbewahrungsbox",
+      "quantity": 14,
+      "unit_price": "78.07",
+      "amount": "1092.98"
+    }
+  ],
+  "subtotal": "4150.16",
+  "tax": "788.53",
+  "total": "4938.69",
+  "po_number": "PO-0026",
+  "fault_type": null
+}

@@ -1,0 +1,55 @@
+{
+  "vendor": "Demo Guzman, Hoffman and Baldwin",
+  "invoice_number": "INV-0009",
+  "date": "2025-02-05",
+  "currency": "EUR",
+  "line_items": [
+    {
+      "description": "Document tray",
+      "quantity": 8,
+      "unit_price": "9.88",
+      "amount": "79.04"
+    },
+    {
+      "description": "Shipping box",
+      "quantity": 2,
+      "unit_price": "122.44",
+      "amount": "244.88"
+    },
+    {
+      "description": "Cable organizer",
+      "quantity": 15,
+      "unit_price": "104.26",
+      "amount": "1563.90"
+    },
+    {
+      "description": "Storage bin",
+      "quantity": 4,
+      "unit_price": "22.48",
+      "amount": "89.92"
+    },
+    {
+      "description": "Desk lamp",
+      "quantity": 4,
+      "unit_price": "189.41",
+      "amount": "757.64"
+    },
+    {
+      "description": "Packing tape",
+      "quantity": 2,
+      "unit_price": "31.56",
+      "amount": "63.12"
+    },
+    {
+      "description": "Label roll",
+      "quantity": 12,
+      "unit_price": "162.74",
+      "amount": "1952.88"
+    }
+  ],
+  "subtotal": "4751.38",
+  "tax": "356.35",
+  "total": "5107.73",
+  "po_number": "PO-0009",
+  "fault_type": null
+}

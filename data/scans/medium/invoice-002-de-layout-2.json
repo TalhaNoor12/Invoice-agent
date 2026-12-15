@@ -1,0 +1,61 @@
+{
+  "vendor": "Demo Dowerg",
+  "invoice_number": "INV-0002",
+  "date": "2025-08-24",
+  "currency": "EUR",
+  "line_items": [
+    {
+      "description": "Aufbewahrungsbox",
+      "quantity": 6,
+      "unit_price": "94.55",
+      "amount": "567.30"
+    },
+    {
+      "description": "Versandkarton",
+      "quantity": 3,
+      "unit_price": "74.05",
+      "amount": "222.15"
+    },
+    {
+      "description": "Ablagefach",
+      "quantity": 13,
+      "unit_price": "113.79",
+      "amount": "1479.27"
+    },
+    {
+      "description": "Etikettenrolle",
+      "quantity": 2,
+      "unit_price": "33.89",
+      "amount": "67.78"
+    },
+    {
+      "description": "Kabelhalter",
+      "quantity": 7,
+      "unit_price": "35.19",
+      "amount": "246.33"
+    },
+    {
+      "description": "Schreibtischlampe",
+      "quantity": 6,
+      "unit_price": "116.20",
+      "amount": "697.20"
+    },
+    {
+      "description": "Klebeband",
+      "quantity": 10,
+      "unit_price": "90.17",
+      "amount": "901.70"
+    },
+    {
+      "description": "Klemmbrett",
+      "quantity": 13,
+      "unit_price": "17.73",
+      "amount": "230.49"
+    }
+  ],
+  "subtotal": "4412.22",
+  "tax": "838.32",
+  "total": "5250.54",
+  "po_number": "PO-0002",
+  "fault_type": null
+}

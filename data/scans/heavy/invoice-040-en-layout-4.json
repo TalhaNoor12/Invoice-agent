@@ -1,0 +1,49 @@
+{
+  "vendor": "Demo Reid, Ferguson and Sanchez",
+  "invoice_number": "INV-0040",
+  "date": "2025-08-04",
+  "currency": "EUR",
+  "line_items": [
+    {
+      "description": "Desk lamp",
+      "quantity": 3,
+      "unit_price": "19.97",
+      "amount": "59.91"
+    },
+    {
+      "description": "Clipboard",
+      "quantity": 5,
+      "unit_price": "127.72",
+      "amount": "638.60"
+    },
+    {
+      "description": "Packing tape",
+      "quantity": 6,
+      "unit_price": "72.85",
+      "amount": "437.10"
+    },
+    {
+      "description": "Document tray",
+      "quantity": 8,
+      "unit_price": "110.60",
+      "amount": "884.80"
+    },
+    {
+      "description": "Shipping box",
+      "quantity": 6,
+      "unit_price": "127.73",
+      "amount": "766.38"
+    },
+    {
+      "description": "Label roll",
+      "quantity": 5,
+      "unit_price": "249.91",
+      "amount": "1249.55"
+    }
+  ],
+  "subtotal": "4036.34",
+  "tax": "302.73",
+  "total": "4339.07",
+  "po_number": "PO-0040",
+  "fault_type": null
+}

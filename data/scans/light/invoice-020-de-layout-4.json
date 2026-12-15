@@ -1,0 +1,37 @@
+{
+  "vendor": "Demo Bauer",
+  "invoice_number": "INV-0020",
+  "date": "2025-12-27",
+  "currency": "USD",
+  "line_items": [
+    {
+      "description": "Etikettenrolle",
+      "quantity": 15,
+      "unit_price": "83.54",
+      "amount": "1253.10"
+    },
+    {
+      "description": "Versandkarton",
+      "quantity": 6,
+      "unit_price": "96.88",
+      "amount": "581.28"
+    },
+    {
+      "description": "Kabelhalter",
+      "quantity": 3,
+      "unit_price": "147.08",
+      "amount": "441.24"
+    },
+    {
+      "description": "Schreibtischlampe",
+      "quantity": 14,
+      "unit_price": "181.50",
+      "amount": "2541.00"
+    }
+  ],
+  "subtotal": "4816.62",
+  "tax": "915.16",
+  "total": "5731.78",
+  "po_number": "PO-0020",
+  "fault_type": null
+}

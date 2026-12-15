@@ -1,0 +1,49 @@
+{
+  "vendor": "Demo Williams and Sons",
+  "invoice_number": "INV-0030",
+  "date": "2025-06-05",
+  "currency": "USD",
+  "line_items": [
+    {
+      "description": "Packing tape",
+      "quantity": 7,
+      "unit_price": "221.38",
+      "amount": "1549.66"
+    },
+    {
+      "description": "Document tray",
+      "quantity": 7,
+      "unit_price": "225.44",
+      "amount": "1578.08"
+    },
+    {
+      "description": "Clipboard",
+      "quantity": 12,
+      "unit_price": "60.52",
+      "amount": "726.24"
+    },
+    {
+      "description": "Cable organizer",
+      "quantity": 10,
+      "unit_price": "189.98",
+      "amount": "1899.80"
+    },
+    {
+      "description": "Shipping box",
+      "quantity": 5,
+      "unit_price": "136.56",
+      "amount": "682.80"
+    },
+    {
+      "description": "Desk lamp",
+      "quantity": 9,
+      "unit_price": "3.63",
+      "amount": "32.67"
+    }
+  ],
+  "subtotal": "6469.25",
+  "tax": "485.19",
+  "total": "6954.44",
+  "po_number": "PO-0030",
+  "fault_type": null
+}

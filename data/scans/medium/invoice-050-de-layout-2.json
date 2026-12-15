@@ -1,0 +1,37 @@
+{
+  "vendor": "Demo Rust Gröttner Stiftung & Co. KG",
+  "invoice_number": "INV-0050",
+  "date": "2025-06-01",
+  "currency": "EUR",
+  "line_items": [
+    {
+      "description": "Ablagefach",
+      "quantity": 12,
+      "unit_price": "196.69",
+      "amount": "2360.28"
+    },
+    {
+      "description": "Klebeband",
+      "quantity": 13,
+      "unit_price": "175.41",
+      "amount": "2280.33"
+    },
+    {
+      "description": "Klemmbrett",
+      "quantity": 10,
+      "unit_price": "96.23",
+      "amount": "962.30"
+    },
+    {
+      "description": "Kabelhalter",
+      "quantity": 2,
+      "unit_price": "67.10",
+      "amount": "134.20"
+    }
+  ],
+  "subtotal": "5737.11",
+  "tax": "1090.05",
+  "total": "6827.16",
+  "po_number": "PO-0050",
+  "fault_type": null
+}

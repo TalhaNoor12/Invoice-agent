@@ -203,8 +203,9 @@ class InvoiceTools:
 
     def get_eval_summary(self, request: m.Request = m.Request()) -> m.EvalSummary:
         """Return aggregate metrics from the latest completed evaluation."""
-        reports = (p for p in self.results.glob("*.json") if re.fullmatch(r"\d{8}T\d{12}Z\.json", p.name))
-        latest = max(reports, default=None)
+        folders = [self.results, *self.results.glob("scans-*")]
+        reports = (p for folder in folders for p in folder.glob("*.json") if re.fullmatch(r"\d{8}T\d{12}Z\.json", p.name))
+        latest = max(reports, key=lambda path: path.name, default=None)
         if latest is None:
             return m.EvalSummary(status="No completed eval")
         return m.EvalSummary(status="Completed", metrics=m.EvalMetrics.model_validate_json(latest.read_bytes()))

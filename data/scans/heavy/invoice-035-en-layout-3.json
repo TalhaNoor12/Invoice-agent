@@ -1,0 +1,37 @@
+{
+  "vendor": "Demo Flowers, Martin and Kelly",
+  "invoice_number": "INV-0035",
+  "date": "2025-08-14",
+  "currency": "USD",
+  "line_items": [
+    {
+      "description": "Clipboard",
+      "quantity": 14,
+      "unit_price": "212.44",
+      "amount": "2974.16"
+    },
+    {
+      "description": "Document tray",
+      "quantity": 5,
+      "unit_price": "174.31",
+      "amount": "871.55"
+    },
+    {
+      "description": "Cable organizer",
+      "quantity": 8,
+      "unit_price": "208.87",
+      "amount": "1670.96"
+    },
+    {
+      "description": "Shipping box",
+      "quantity": 4,
+      "unit_price": "93.48",
+      "amount": "373.92"
+    }
+  ],
+  "subtotal": "5890.59",
+  "tax": "441.79",
+  "total": "6332.38",
+  "po_number": "PO-0035",
+  "fault_type": null
+}

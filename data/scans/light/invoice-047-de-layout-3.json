@@ -1,0 +1,31 @@
+{
+  "vendor": "Demo Schönland",
+  "invoice_number": "INV-0047",
+  "date": "2025-12-20",
+  "currency": "EUR",
+  "line_items": [
+    {
+      "description": "Ablagefach",
+      "quantity": 12,
+      "unit_price": "136.67",
+      "amount": "1640.04"
+    },
+    {
+      "description": "Schreibtischlampe",
+      "quantity": 8,
+      "unit_price": "185.42",
+      "amount": "1483.36"
+    },
+    {
+      "description": "Versandkarton",
+      "quantity": 13,
+      "unit_price": "82.24",
+      "amount": "1069.12"
+    }
+  ],
+  "subtotal": "4192.52",
+  "tax": "796.58",
+  "total": "4989.10",
+  "po_number": "PO-0047",
+  "fault_type": null
+}

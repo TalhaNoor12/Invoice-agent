@@ -1,0 +1,55 @@
+{
+  "vendor": "Demo Vollbrecht GmbH & Co. KG",
+  "invoice_number": "INV-0042",
+  "date": "2025-10-24",
+  "currency": "EUR",
+  "line_items": [
+    {
+      "description": "Kabelhalter",
+      "quantity": 8,
+      "unit_price": "232.70",
+      "amount": "1861.60"
+    },
+    {
+      "description": "Versandkarton",
+      "quantity": 5,
+      "unit_price": "124.37",
+      "amount": "621.85"
+    },
+    {
+      "description": "Aufbewahrungsbox",
+      "quantity": 3,
+      "unit_price": "202.03",
+      "amount": "606.09"
+    },
+    {
+      "description": "Ablagefach",
+      "quantity": 10,
+      "unit_price": "248.58",
+      "amount": "2485.80"
+    },
+    {
+      "description": "Schreibtischlampe",
+      "quantity": 12,
+      "unit_price": "41.03",
+      "amount": "492.36"
+    },
+    {
+      "description": "Klemmbrett",
+      "quantity": 13,
+      "unit_price": "57.16",
+      "amount": "743.08"
+    },
+    {
+      "description": "Etikettenrolle",
+      "quantity": 5,
+      "unit_price": "38.92",
+      "amount": "194.60"
+    }
+  ],
+  "subtotal": "7005.38",
+  "tax": "1331.02",
+  "total": "8336.40",
+  "po_number": "PO-0042",
+  "fault_type": null
+}

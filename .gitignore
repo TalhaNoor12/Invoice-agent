@@ -11,3 +11,4 @@ dist/
 /evals/results/*.sqlite3*
 old_runs/
 evals/results/*.sqlite3
+/evals/results/scans-*/*.sqlite3*

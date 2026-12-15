@@ -1,0 +1,55 @@
+{
+  "vendor": "Demo Seip",
+  "invoice_number": "INV-0023",
+  "date": "2025-07-03",
+  "currency": "EUR",
+  "line_items": [
+    {
+      "description": "Aufbewahrungsbox",
+      "quantity": 9,
+      "unit_price": "15.30",
+      "amount": "137.70"
+    },
+    {
+      "description": "Etikettenrolle",
+      "quantity": 14,
+      "unit_price": "124.48",
+      "amount": "1742.72"
+    },
+    {
+      "description": "Schreibtischlampe",
+      "quantity": 10,
+      "unit_price": "184.55",
+      "amount": "1845.50"
+    },
+    {
+      "description": "Klebeband",
+      "quantity": 3,
+      "unit_price": "144.33",
+      "amount": "432.99"
+    },
+    {
+      "description": "Klemmbrett",
+      "quantity": 3,
+      "unit_price": "17.20",
+      "amount": "51.60"
+    },
+    {
+      "description": "Kabelhalter",
+      "quantity": 5,
+      "unit_price": "122.98",
+      "amount": "614.90"
+    },
+    {
+      "description": "Ablagefach",
+      "quantity": 15,
+      "unit_price": "16.57",
+      "amount": "248.55"
+    }
+  ],
+  "subtotal": "5073.96",
+  "tax": "964.05",
+  "total": "6038.01",
+  "po_number": "PO-0023",
+  "fault_type": null
+}

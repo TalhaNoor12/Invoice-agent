@@ -1,0 +1,49 @@
+{
+  "vendor": "Demo Becker AG",
+  "invoice_number": "INV-0015",
+  "date": "2025-01-31",
+  "currency": "EUR",
+  "line_items": [
+    {
+      "description": "Ablagefach",
+      "quantity": 11,
+      "unit_price": "180.63",
+      "amount": "1986.93"
+    },
+    {
+      "description": "Aufbewahrungsbox",
+      "quantity": 14,
+      "unit_price": "8.33",
+      "amount": "116.62"
+    },
+    {
+      "description": "Schreibtischlampe",
+      "quantity": 2,
+      "unit_price": "80.95",
+      "amount": "161.90"
+    },
+    {
+      "description": "Klemmbrett",
+      "quantity": 3,
+      "unit_price": "136.67",
+      "amount": "410.01"
+    },
+    {
+      "description": "Klebeband",
+      "quantity": 8,
+      "unit_price": "161.23",
+      "amount": "1289.84"
+    },
+    {
+      "description": "Etikettenrolle",
+      "quantity": 4,
+      "unit_price": "134.91",
+      "amount": "539.64"
+    }
+  ],
+  "subtotal": "4504.94",
+  "tax": "855.94",
+  "total": "5360.88",
+  "po_number": "PO-0015",
+  "fault_type": null
+}

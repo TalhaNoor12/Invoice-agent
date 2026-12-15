@@ -1,0 +1,43 @@
+{
+  "vendor": "Demo Gumprich",
+  "invoice_number": "INV-0021",
+  "date": "2025-05-25",
+  "currency": "USD",
+  "line_items": [
+    {
+      "description": "Schreibtischlampe",
+      "quantity": 15,
+      "unit_price": "47.50",
+      "amount": "712.50"
+    },
+    {
+      "description": "Klebeband",
+      "quantity": 5,
+      "unit_price": "41.32",
+      "amount": "206.60"
+    },
+    {
+      "description": "Etikettenrolle",
+      "quantity": 15,
+      "unit_price": "38.57",
+      "amount": "578.55"
+    },
+    {
+      "description": "Kabelhalter",
+      "quantity": 12,
+      "unit_price": "184.78",
+      "amount": "2217.36"
+    },
+    {
+      "description": "Klemmbrett",
+      "quantity": 3,
+      "unit_price": "92.74",
+      "amount": "278.22"
+    }
+  ],
+  "subtotal": "3993.23",
+  "tax": "758.71",
+  "total": "4751.94",
+  "po_number": "PO-0021",
+  "fault_type": null
+}

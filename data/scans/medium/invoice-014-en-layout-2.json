@@ -1,0 +1,49 @@
+{
+  "vendor": "Demo Blake and Sons",
+  "invoice_number": "INV-0014",
+  "date": "2025-05-23",
+  "currency": "USD",
+  "line_items": [
+    {
+      "description": "Clipboard",
+      "quantity": 7,
+      "unit_price": "242.12",
+      "amount": "1694.84"
+    },
+    {
+      "description": "Storage bin",
+      "quantity": 6,
+      "unit_price": "39.30",
+      "amount": "235.80"
+    },
+    {
+      "description": "Packing tape",
+      "quantity": 4,
+      "unit_price": "66.28",
+      "amount": "265.12"
+    },
+    {
+      "description": "Desk lamp",
+      "quantity": 4,
+      "unit_price": "179.23",
+      "amount": "716.92"
+    },
+    {
+      "description": "Label roll",
+      "quantity": 8,
+      "unit_price": "49.43",
+      "amount": "395.44"
+    },
+    {
+      "description": "Document tray",
+      "quantity": 7,
+      "unit_price": "63.62",
+      "amount": "445.34"
+    }
+  ],
+  "subtotal": "3753.46",
+  "tax": "281.51",
+  "total": "4034.97",
+  "po_number": "PO-0014",
+  "fault_type": null
+}

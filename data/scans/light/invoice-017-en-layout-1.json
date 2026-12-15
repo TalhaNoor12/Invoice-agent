@@ -1,0 +1,61 @@
+{
+  "vendor": "Demo Garcia-James",
+  "invoice_number": "INV-0017",
+  "date": "2025-05-01",
+  "currency": "EUR",
+  "line_items": [
+    {
+      "description": "Clipboard",
+      "quantity": 1,
+      "unit_price": "19.93",
+      "amount": "19.93"
+    },
+    {
+      "description": "Shipping box",
+      "quantity": 10,
+      "unit_price": "159.73",
+      "amount": "1597.30"
+    },
+    {
+      "description": "Storage bin",
+      "quantity": 9,
+      "unit_price": "177.53",
+      "amount": "1597.77"
+    },
+    {
+      "description": "Cable organizer",
+      "quantity": 3,
+      "unit_price": "22.13",
+      "amount": "66.39"
+    },
+    {
+      "description": "Packing tape",
+      "quantity": 9,
+      "unit_price": "29.75",
+      "amount": "267.75"
+    },
+    {
+      "description": "Desk lamp",
+      "quantity": 14,
+      "unit_price": "64.39",
+      "amount": "901.46"
+    },
+    {
+      "description": "Label roll",
+      "quantity": 2,
+      "unit_price": "198.48",
+      "amount": "396.96"
+    },
+    {
+      "description": "Document tray",
+      "quantity": 2,
+      "unit_price": "224.75",
+      "amount": "449.50"
+    }
+  ],
+  "subtotal": "5297.06",
+  "tax": "397.28",
+  "total": "5694.34",
+  "po_number": "PO-0017",
+  "fault_type": null
+}

@@ -30,6 +30,9 @@ def print_comparison(first: dict, second: dict) -> None:
         f"{second_wrong} / {second['faulty_invoices']}",
         f"{second_wrong - first_wrong:+d}" if not differences else "—",
     )
+    if "silent_critical_errors" in first or "silent_critical_errors" in second:
+        row("SILENT CRITICAL ERRORS", str(first.get("silent_critical_errors", "n/a")),
+            str(second.get("silent_critical_errors", "n/a")))
     print("Target: zero faulty auto-approvals")
     for name, label in (
         ("invoices_processed", "Invoices processed"),

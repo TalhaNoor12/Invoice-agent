@@ -10,6 +10,10 @@ MIN_TEXT_CHARACTERS = 20
 OCR_DPI = 300
 
 
+class OCRFailure(RuntimeError):
+    """Tesseract was called but failed to return page text."""
+
+
 def parse_pdf(path: str | Path | bytes) -> tuple[str, bool]:
     """Return text in page order and whether any page was sent to OCR.
 
@@ -23,7 +27,10 @@ def parse_pdf(path: str | Path | bytes) -> tuple[str, bool]:
             if sum(character.isalnum() for character in text) < MIN_TEXT_CHARACTERS:
                 pixmap = page.get_pixmap(dpi=OCR_DPI, colorspace=pymupdf.csRGB, alpha=False)
                 with Image.frombytes("RGB", (pixmap.width, pixmap.height), pixmap.samples) as image:
-                    ocr_text = pytesseract.image_to_string(image, lang="eng+deu").strip()
+                    try:
+                        ocr_text = pytesseract.image_to_string(image, lang="eng+deu").strip()
+                    except Exception as exc:
+                        raise OCRFailure(str(exc)) from exc
                 text = ocr_text or text
                 used_ocr = True
             if text:

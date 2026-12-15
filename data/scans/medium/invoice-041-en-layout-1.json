@@ -1,0 +1,43 @@
+{
+  "vendor": "Demo Gray-Mayo",
+  "invoice_number": "INV-0041",
+  "date": "2025-01-11",
+  "currency": "EUR",
+  "line_items": [
+    {
+      "description": "Shipping box",
+      "quantity": 6,
+      "unit_price": "76.97",
+      "amount": "461.82"
+    },
+    {
+      "description": "Document tray",
+      "quantity": 11,
+      "unit_price": "25.98",
+      "amount": "285.78"
+    },
+    {
+      "description": "Desk lamp",
+      "quantity": 13,
+      "unit_price": "217.06",
+      "amount": "2821.78"
+    },
+    {
+      "description": "Label roll",
+      "quantity": 1,
+      "unit_price": "13.66",
+      "amount": "13.66"
+    },
+    {
+      "description": "Packing tape",
+      "quantity": 4,
+      "unit_price": "68.82",
+      "amount": "275.28"
+    }
+  ],
+  "subtotal": "3858.32",
+  "tax": "289.37",
+  "total": "4147.69",
+  "po_number": "PO-0041",
+  "fault_type": null
+}

@@ -13,6 +13,8 @@ from pathlib import Path
 from random import Random
 from tempfile import TemporaryDirectory
 
+from evals.severity import field_mismatches, summarize
+from evals.set_comparison import DATASETS, comparison_table
 from invoice_agent.audit import audit_transaction
 from invoice_agent.extract import Invoice, InvoiceLLMClient, configured_invoice_model
 from invoice_agent.match import DEFAULT_PO_CSV, load_purchase_orders
@@ -21,7 +23,7 @@ from invoice_agent.pipeline import process_invoice
 ROOT = Path(__file__).resolve().parents[1]
 FIXTURES = ROOT / "data" / "invoices"
 RESULTS = ROOT / "evals" / "results"
-SCORING_VERSION = 1
+SCORING_VERSION = 2
 SAMPLE_SEED = 42
 LANGUAGES = ("en", "de")
 DUPLICATE_FAULT = "duplicate_invoice_number"
@@ -113,23 +115,14 @@ def select_sample(fixtures: list[Fixture], size: int) -> list[Fixture]:
     raise ValueError(f"Cannot select {size} invoices with equal language counts and every fault type")
 
 
-def fixture_fingerprint(paths: list[Path], po_csv: Path) -> str:
+def fixture_fingerprint(paths: list[Path], po_csv: Path, *, include_pdf: bool = True) -> str:
     digest = hashlib.sha256()
     labels = [pdf.with_suffix(".json") for pdf in paths]
-    for path in [po_csv, *paths, *labels]:
+    inputs = [po_csv, *paths, *labels] if include_pdf else [po_csv, *labels]
+    for path in inputs:
         digest.update(path.name.encode("utf-8") + b"\0")
         digest.update(hashlib.sha256(path.read_bytes()).digest())
     return digest.hexdigest()
-
-
-def field_mismatches(expected: Invoice, actual: Invoice | None) -> dict[str, dict[str, object]]:
-    expected_json = expected.model_dump(mode="json")
-    actual_json = actual.model_dump(mode="json") if actual is not None else {}
-    return {
-        field: {"expected": expected_json[field], "extracted": actual_json.get(field)}
-        for field in Invoice.model_fields
-        if actual is None or getattr(actual, field) != getattr(expected, field)
-    }
 
 
 def read_progress(db: sqlite3.Connection, model: str) -> dict[Path, sqlite3.Row]:
@@ -189,7 +182,8 @@ def initialize_run(
 
 def run_evaluation(
     *,
-    fixtures_dir: Path = FIXTURES,
+    dataset: str = "clean",
+    fixtures_dir: Path | None = None,
     results_dir: Path = RESULTS,
     po_csv: Path = DEFAULT_PO_CSV,
     client: InvoiceLLMClient | None = None,
@@ -200,6 +194,12 @@ def run_evaluation(
     resume: bool = False,
 ) -> tuple[dict, Path]:
     model = configured_invoice_model()
+    if dataset not in DATASETS:
+        raise ValueError(f"Unknown evaluation set: {dataset}")
+    if fixtures_dir is None:
+        fixtures_dir = FIXTURES if dataset == "clean" else ROOT / "data" / "scans" / dataset.removeprefix("scans-")
+    if dataset != "clean":
+        results_dir = results_dir / dataset
     fixtures = load_fixtures(fixtures_dir)
     if sample is not None and limit is not None:
         raise ValueError("Use either --sample or --limit")
@@ -254,7 +254,7 @@ def run_evaluation(
                 print(f"{prefix} starting", flush=True)
             with closing(sqlite3.connect(audit_path)) as db:
                 try:
-                    process_invoice(pdf, db_path=audit_path, po_csv=po_csv, client=client)
+                    process_invoice(pdf, db_path=audit_path, po_csv=po_csv, client=client, keep_eval_diagnostics=True)
                 except sqlite3.IntegrityError:
                     if pdf not in read_progress(db, model):
                         raise
@@ -268,13 +268,14 @@ def run_evaluation(
             print(f"{prefix} {timing} {row['route']}", flush=True)
 
         invoice = Invoice.model_validate_json(row["extracted_json"], strict=True) if row["extracted_json"] else None
-        mismatches = field_mismatches(expected, invoice)
+        mismatches = field_mismatches(expected, invoice, json.loads(row["rejected_json"] or "null"))
         for field in correct.keys() - mismatches.keys():
             correct[field] += 1
         records.append({
             "fixture": pdf.stem,
             "fault_type": fault,
             "seconds": elapsed,
+            "ocr_used": bool(row["ocr_used"]) if row["ocr_used"] is not None else None,
             "route": row["route"],
             "reasons": json.loads(row["failures"]),
             "extraction_succeeded": invoice is not None,
@@ -288,6 +289,11 @@ def run_evaluation(
     wrong_approvals = [record["fixture"] for record in auto_approved if record["fault_type"] is not None]
     report = {
         "timestamp": started.isoformat(),
+        "set": dataset,
+        "label_fingerprint": fixture_fingerprint([pdf for pdf, _, _ in fixtures], po_csv, include_pdf=False),
+        "ocr_used": sum(r["ocr_used"] is True for r in records),
+        "ocr_unknown": sum(r["ocr_used"] is None for r in records),
+        **summarize(records),
         "model": model,
         "scoring_version": SCORING_VERSION,
         "fixture_fingerprint": fingerprint,
@@ -320,9 +326,13 @@ def run_evaluation(
 def print_report(report: dict) -> None:
     wrong = report["faulty_wrongly_auto_approved"]
     print(f"FAULTY INVOICES WRONGLY AUTO-APPROVED: {wrong} / {report['faulty_invoices']} (target: 0)")
+    print(f"SILENT CRITICAL ERRORS: {report['silent_critical_errors']} / {report['auto_approved']} auto-approved")
+    if report["silent_critical_fixtures"]:
+        print("Silent critical fixtures: " + ", ".join(report["silent_critical_fixtures"]))
     if wrong:
         print("Wrongly auto-approved: " + ", ".join(report["wrongly_auto_approved_fixtures"]))
-    print(f"\nModel: {report['model']}")
+    print(f"\nSet: {report['set']}  Model: {report['model']}")
+    print(f"OCR used: {report['ocr_used']} invoices ({report['ocr_unknown']} unknown)")
     print(f"{'Metric':<30} {'Result':>12}")
     print(f"{'Invoices processed':<30} {report['invoices_processed']:>12}")
     print(f"{'Invoices resumed':<30} {report['invoices_resumed']:>12}")
@@ -348,6 +358,7 @@ def print_report(report: dict) -> None:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", default=configured_invoice_model(), help="Local Ollama model tag")
+    parser.add_argument("--set", dest="dataset", choices=DATASETS, default="clean")
     selection = parser.add_mutually_exclusive_group()
     selection.add_argument("--sample", type=int, metavar="N", help="Sample an even number of PDFs (at least 6), covering both languages and all faults")
     selection.add_argument("--limit", type=int, metavar="N", help="Evaluate the first N PDFs in filename order")
@@ -359,11 +370,16 @@ def main() -> int:
     os.environ["INVOICE_MODEL"] = args.model.strip()
     try:
         report, path = run_evaluation(
-            sample=args.sample, limit=args.limit, progress=True, db_path=args.db, resume=args.resume
+            dataset=args.dataset, sample=args.sample, limit=args.limit, progress=True, db_path=args.db, resume=args.resume
         )
     except (OSError, ValueError, csv.Error, sqlite3.Error) as exc:
         parser.exit(1, f"Evaluation failed: {exc}\n")
     print_report(report)
+    root = path.parent if args.dataset == "clean" else path.parent.parent
+    table = comparison_table(report, root)
+    table_path = path.with_suffix(".md")
+    table_path.write_text(table + "\n", encoding="utf-8")
+    print(f"\n{table}\n\nComparison: {table_path}")
     print(f"\nResults: {path}")
     return 0
 

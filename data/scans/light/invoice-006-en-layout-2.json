@@ -1,0 +1,61 @@
+{
+  "vendor": "Demo Mcclain, Miller and Henderson",
+  "invoice_number": "INV-0006",
+  "date": "2025-09-18",
+  "currency": "USD",
+  "line_items": [
+    {
+      "description": "Packing tape",
+      "quantity": 5,
+      "unit_price": "49.25",
+      "amount": "246.25"
+    },
+    {
+      "description": "Shipping box",
+      "quantity": 4,
+      "unit_price": "247.61",
+      "amount": "990.44"
+    },
+    {
+      "description": "Clipboard",
+      "quantity": 9,
+      "unit_price": "180.11",
+      "amount": "1620.99"
+    },
+    {
+      "description": "Document tray",
+      "quantity": 5,
+      "unit_price": "248.28",
+      "amount": "1241.40"
+    },
+    {
+      "description": "Label roll",
+      "quantity": 10,
+      "unit_price": "143.88",
+      "amount": "1438.80"
+    },
+    {
+      "description": "Cable organizer",
+      "quantity": 15,
+      "unit_price": "194.71",
+      "amount": "2920.65"
+    },
+    {
+      "description": "Storage bin",
+      "quantity": 7,
+      "unit_price": "122.11",
+      "amount": "854.77"
+    },
+    {
+      "description": "Desk lamp",
+      "quantity": 4,
+      "unit_price": "48.82",
+      "amount": "195.28"
+    }
+  ],
+  "subtotal": "9508.58",
+  "tax": "713.14",
+  "total": "10221.72",
+  "po_number": "PO-0006",
+  "fault_type": null
+}
