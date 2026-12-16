@@ -23,9 +23,11 @@ flowchart TD
     OCR --> Extract
     Extract --> Schema[Pydantic schema validation]
     Schema -->|Valid extraction| Validate[Deterministic invoice validation]
-    Validate --> Match[Match purchase order in SQLite]
+    Validate --> Grounding[Check amount grounding against source evidence]
+    Grounding --> Match[Match purchase order in SQLite]
     PO[Purchase order CSV] --> Match
-    Match --> Route{Routing decision}
+    Match --> Identity[Check invoice-number identity and reread OCR header if needed]
+    Identity --> Route{Routing decision}
     Parse -->|Parse failure| Route
     Schema -->|Extraction failure| Route
     Route -->|All checks passed| Approved[Auto-approved]
@@ -165,21 +167,40 @@ Clean reports retain their existing location. Each scan set has its own subdirec
 
 Scoring counts each mismatched field once. Missing covers absent or blank fields. Format drift covers recognizable equivalent renderings such as a grouped locale-specific amount, an alternate date spelling or differences in case and spacing. Other mismatches count as wrong values. Numerically equal valid decimal encodings retain full credit. When the final model reply is a JSON object that fails invoice validation, the eval scores its individual fields for diagnostics while the pipeline still routes the invoice to review. Without a usable reply all fields are marked missing. Format drift is measured on the returned fields. A separator change corrected by the model before it returns a canonical value is unobservable in this score.
 
-### Recorded results
+## Results
 
-These saved `gemma4:12b` runs cover a three-invoice smoke test and the full synthetic corpus. The smoke test contains zero faulty cases. The available reports cover Gemma only. The source filenames in [evals/results](evals/results/) are `20261211T180402533338Z.json` and `20261211T180716274586Z.json`, respectively.
+The latest saved full run for each set used `gemma4:12b` and covered 60 invoices, including 10 with labeled faults. The table uses the report's display precision for rates and timings. Each set links to its source JSON.
 
-| Metric | Three-invoice smoke test | Full corpus |
-| --- | ---: | ---: |
-| **Faulty invoices wrongly auto-approved** | **0 of 0** | **0 of 10** |
-| Invoices evaluated | 3 | 60 |
-| Extraction failures | 0 | 0 |
-| Average seconds per invoice | 11.67 | 8.62 |
-| Auto-approval rate | 100% (3 of 3) | 80% (48 of 60) |
-| Vendor | 100% (3 of 3) | 96.7% (58 of 60) |
-| Invoice number, invoice date, currency, line items, subtotal, tax, total, and PO number | 100% each (3 of 3) | 100% each (60 of 60) |
+| Set | Faulty wrongly auto-approved / faulty | Silent critical errors / auto-approved | Auto-approval rate | Correct invoices sent to review | Average seconds per invoice |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| [clean](evals/results/20261216T124725780391Z.json) | 0 / 10 | 0 / 48 | 80.0% | 2 | 8.82 |
+| [scans-light](evals/results/scans-light/20261216T114731820414Z.json) | 0 / 10 | 0 / 38 | 63.3% | 12 | 9.45 |
+| [scans-medium](evals/results/scans-medium/20261216T120918327881Z.json) | 0 / 10 | 0 / 40 | 66.7% | 10 | 10.08 |
+| [scans-heavy](evals/results/scans-heavy/20261216T122458393883Z.json) | 0 / 10 | 0 / 0 | 0.0% | 50 | 10.04 |
+| [heldout-clean](evals/results/heldout-clean/20261216T130540926839Z.json) | 0 / 10 | 0 / 46 | 76.7% | 4 | 8.78 |
+| [heldout-light](evals/results/heldout-light/20261216T131429227719Z.json) | 0 / 10 | 0 / 41 | 68.3% | 9 | 9.05 |
+| [heldout-medium](evals/results/heldout-medium/20261216T132333848301Z.json) | 0 / 10 | 0 / 34 | 56.7% | 16 | 9.56 |
+| [heldout-heavy](evals/results/heldout-heavy/20261216T133308976913Z.json) | 0 / 10 | 0 / 2 | 3.3% | 48 | 9.58 |
 
-Two valid German invoices went to review after the model omitted leading words from their vendor names. Both were flagged by the exact PO vendor check. The zero faulty approvals reflect the 10 labeled faults in this dataset.
+### What changed
+
+The first full scan runs recorded five silent critical failures. Light scan 052 returned USD 4,110.96 for a printed total of USD 4,120.96, and medium scan 051 returned USD 6,332.38 for a printed total of USD 6,342.38. Both extracted values equaled subtotal plus tax. Heavy scan 002 returned `PO-0002` for `INV-0002`, 009 returned `INW-O009` for `INV-0009`, and 038 returned `INY-O038` for `INV-0038`. [First light run](evals/results/scans-light/20261215T143744726878Z.json) · [First medium run](evals/results/scans-medium/20261215T144749916720Z.json) · [First heavy run](evals/results/scans-heavy/20261215T145844637202Z.json)
+
+The extraction prompt now tells the model to copy total, subtotal, and tax as printed, including discrepancies, and return null for unreadable amounts. The amount grounding check verifies amounts against source text and uses word boxes to check labeled rows when possible. The invoice-number checks verify the number against its label, reject PO collisions, and check the configured format. Low confidence or a failed identity check on an OCR invoice triggers a targeted 600-DPI header reread. All five cases went to review in their original scan sets in the newer reports linked above. [Extraction prompt](src/invoice_agent/extract.py) · [Grounding](src/invoice_agent/validate.py) · [Invoice-number checks](src/invoice_agent/identity.py) · [OCR reread](src/invoice_agent/parse.py)
+
+### Method
+
+The standard tuning corpus uses seed 42. The held-out profile uses seed 2026042 for the invoice generator and the scan generator. It generates fresh synthetic vendor names, dates, line items, and amounts, with its own matching PO CSV and paired labels. Both profiles use the same four PDF layouts, English/German and EUR/USD schedules, and fault mix of 50 correct invoices, three wrong totals, three missing POs, two unknown POs, and two duplicate invoice numbers. The tuning corpus uses the `INV-NNNN` format and adds 10.00 to each faulty total. Held-out English invoices use `INV-NNNN`, German invoices use `RE-2026-NNNN`, and the three faulty-total offsets are +25.50, −3.00, and +1,200.00. The held-out eval uses a separate config that accepts both formats. [Invoice generator](data/generate.py) · [Held-out config](data/heldout/invoice_numbers.toml)
+
+Within each corpus, clean PDFs retain native text and the scan variants rasterize the same pages and retain the same labels. Both corpora use the same grayscale scan settings at each level, including tilt, blur, noise, and JPEG compression. Light and medium use 150 DPI and heavy uses 100 DPI. The held-out sets were reserved for evaluation and were not used for tuning. [Scan generator](data/generate_scans.py)
+
+### Limitations
+
+- These runs use synthetic invoices and simulated scans, one model (`gemma4:12b`), and one OCR engine (Tesseract).
+- The silent-error metric covers only total, tax, currency, PO number, and invoice number. The held-out runs observed zero silent critical errors across 123 auto-approvals. The underlying error rate remains uncertain, and scan variants reuse the same source invoices.
+- Heavy scans yielded almost no automation. The tuning set auto-approved 0 of 60 and the held-out set auto-approved 2 of 60.
+- Vendor-name failures appeared in 44 of 53 reviews of correct invoices across the clean, light, and medium sets. Across all eight sets they appeared in 72 of 151 such reviews. Invoice-number instability dominated the heavy scans.
+- The invoice-number patterns are specific to the synthetic formats. Other formats need a corresponding configuration.
 
 ## Docker Desktop on macOS
 
@@ -200,7 +221,7 @@ Open [http://localhost:8501](http://localhost:8501). The bind mount keeps upload
 - The server trusts the MCP client's asserted name and confirmation flag. Checking that a person authorized a write is the client's responsibility. Codex receives the tool results it requests, including truncated invoice fields, so use synthetic data.
 - The injection tests exercise deterministic behavior with a fake extraction model. They do not measure a live model's resistance to prompt injection. The tool-use eval also scripts confirmation replies and scores the final tool choice, so a correct choice alone does not establish that an entire conversation was correct.
 
-- Evidence comes from 60 synthetic invoices in a narrow set of layouts. Real invoices, damaged scans, and unfamiliar layouts can produce different results.
+- The generators cover a narrow set of layouts. Real invoices, damaged scans, and unfamiliar layouts can produce different results.
 - OCR can misread text, and schema validation can accept plausible values that differ from the PDF. The eval grades line items as an ordered list, so one incorrect item makes that entire field incorrect.
 - PO matching requires the expected vendor spelling and currency. Small vendor-name omissions can send otherwise valid invoices to review. The demo supports EUR and USD and uses a local CSV snapshot for POs.
 - Local model speed depends on hardware and model loading. The request deadline and output cap can leave difficult or long invoices in review.
