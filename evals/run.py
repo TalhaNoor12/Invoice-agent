@@ -14,6 +14,7 @@ from random import Random
 from tempfile import TemporaryDirectory
 
 from evals.severity import field_mismatches, summarize
+from evals.review_summary import outcome_text, regression_outcomes, review_reason_counts
 from evals.set_comparison import DATASETS, HELDOUT_SETS, comparison_table
 from invoice_agent.audit import audit_transaction
 from invoice_agent.extract import Invoice, InvoiceLLMClient, configured_invoice_model
@@ -303,7 +304,8 @@ def run_evaluation(
                  "invoice_number_format", "invoice_number_config_invalid", "invoice_number_unstable"}
     additional_reviews = [r["fixture"] for r in valid_reviews if r["reasons"] and set(r["reasons"]) <= new_gates]
     report = {
-        "correct_sent_to_review": len(valid_reviews),
+        "review_reason_counts": review_reason_counts(records),
+        "regression_outcomes": regression_outcomes(dataset, records),        "correct_sent_to_review": len(valid_reviews),
         "correct_sent_to_review_fixtures": [r["fixture"] for r in valid_reviews],
         "additional_correct_sent_to_review": len(additional_reviews),
         "additional_correct_sent_to_review_fixtures": additional_reviews,
@@ -367,6 +369,16 @@ def print_report(report: dict) -> None:
     print(f"\n{'Field':<21} {'Correct':>7} {'Total':>6} {'Accuracy':>9}")
     for field, score in report["field_accuracy"].items():
         print(f"{field:<21} {score['correct']:>7} {score['total']:>6} {score['accuracy']:>9.1%}")
+
+    print("\nReview reasons (faulty / correct)")
+    counts = report["review_reason_counts"]
+    if counts is not None:
+        for reason in sorted(counts["faulty"].keys() | counts["correct"].keys()):
+            print(f"  {reason}: {counts['faulty'].get(reason, 0)} / {counts['correct'].get(reason, 0)}")
+    if report["regression_outcomes"]:
+        print("\nRegression cases")
+        for fixture, outcome in report["regression_outcomes"].items():
+            print(f"  {fixture}: {outcome_text(outcome)}")
 
     failures = sorted(
         (record for record in report["invoices"] if record["mismatches"]),

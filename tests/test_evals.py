@@ -319,7 +319,14 @@ def test_silent_errors_and_comparable_sets(fixtures: Path, tmp_path: Path) -> No
     medium = {**report, "set": "scans-medium", "ocr_used": 1}
     (report_dir / "20260101Z.json").write_text(json.dumps(medium))
     (report_dir / "20260201Z.json").write_text(json.dumps({**medium, "model": "other"}))
+    heldout_dir = tmp_path / "heldout-light"
+    heldout_dir.mkdir()
+    heldout = {**medium, "set": "heldout-light", "label_fingerprint": "different heldout corpus"}
+    (heldout_dir / "20260101Z.json").write_text(json.dumps(heldout))
     table = run.comparison_table(report, tmp_path)
+    assert "| heldout-clean | heldout-light | heldout-medium | heldout-heavy |" in table
+    assert "| Invoices using OCR | 0 | — | 1 | — | — | 1 | — | — |" in table
+    assert "| invoice_number_format | 0 / 1 | — | 0 / 1 | — | — | 0 / 1 | — | — |" in table
     assert "| SILENT CRITICAL ERRORS | 0/0 | — | 0/0 | — |" in table
     assert "| Invoices using OCR | 0 | — | 1 | — |" in table
     assert "| invoice_number missing / wrong value / format drift | 0 / 1 / 0 |" in table

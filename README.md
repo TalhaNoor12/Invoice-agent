@@ -224,3 +224,6 @@ Choose `heldout-clean`, `heldout-light`, `heldout-medium`, or `heldout-heavy` wi
 Each new audit decision and eval invoice record includes critical-field evidence with page numbers, word boxes, confidence, OCR engine version, and failed gates. OCR boxes use pixels at the recorded DPI. Native-text boxes use PDF points and have no OCR confidence. Historical rows may have no evidence. The UI Checks tab displays gate reasons.
 
 The reports count fault-free invoices sent to review and the subset whose only recorded failures were amount grounding or invoice-number identity gates. The comparison table also shows the net change in fault-free reviews from a comparable clean run when available.
+
+
+The eval summary groups review reasons by code and counts each reviewed invoice once per code. Counts are split by the fixture's faulty or correct label. The comparison shows the five regression outcomes recorded in the standard scan reports. Rebuild it from saved JSON with `python -m evals.rebuild_comparison --output evals/results/comparison.md`. The table uses the same model and scoring version across both corpora, matches fixture selections within each corpus, and uses a dash for unavailable results.
