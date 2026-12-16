@@ -12,11 +12,12 @@ The Model Context Protocol (MCP) gives an assistant a standard way to discover a
 flowchart TD
     Codex[Codex] -->|stdio| MCP[Invoice MCP server]
     Chat[Terminal chat with local Ollama] -->|stdio| MCP
-    MCP -->|Confirmed PDF intake| Parse
+    MCP -->|Confirmed PDF intake| Intake[Invoice processing]
     MCP -->|Queue, invoice, PO and audit reads| Audit
     MCP -->|Approve or reject a review version| Audit
     MCP -->|Read latest extraction metrics| Reports
-    Upload[Streamlit upload or sample folder] --> Parse[Parse PDF with PyMuPDF]
+    Upload[Streamlit upload or sample folder] --> Intake
+    Intake --> Parse[Parse PDF with PyMuPDF]
     Eval[Eval harness reads synthetic PDFs] --> Parse
     Parse -->|Page has sparse text| OCR[Tesseract OCR in English and German]
     Parse -->|Native text| Extract[Extract invoice fields with local Ollama]
@@ -169,7 +170,7 @@ Scoring counts each mismatched field once. Missing covers absent or blank fields
 
 ## Results
 
-The latest saved full run for each set used `gemma4:12b` and covered 60 invoices, including 10 with labeled faults. The table uses the report's display precision for rates and timings. Each set links to its source JSON.
+The latest saved JSON report for each set used `gemma4:12b` and covered 60 invoices, including 10 with labeled faults. Rates and timings use the eval's display precision. Each set links to its source JSON.
 
 | Set | Faulty wrongly auto-approved / faulty | Silent critical errors / auto-approved | Auto-approval rate | Correct invoices sent to review | Average seconds per invoice |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -190,16 +191,19 @@ The extraction prompt now tells the model to copy total, subtotal, and tax as pr
 
 ### Method
 
-The standard tuning corpus uses seed 42. The held-out profile uses seed 2026042 for the invoice generator and the scan generator. It generates fresh synthetic vendor names, dates, line items, and amounts, with its own matching PO CSV and paired labels. Both profiles use the same four PDF layouts, English/German and EUR/USD schedules, and fault mix of 50 correct invoices, three wrong totals, three missing POs, two unknown POs, and two duplicate invoice numbers. The tuning corpus uses the `INV-NNNN` format and adds 10.00 to each faulty total. Held-out English invoices use `INV-NNNN`, German invoices use `RE-2026-NNNN`, and the three faulty-total offsets are +25.50, −3.00, and +1,200.00. The held-out eval uses a separate config that accepts both formats. [Invoice generator](data/generate.py) · [Held-out config](data/heldout/invoice_numbers.toml)
+Both generators default to seed 42 for the tuning profile and 2026042 for the held-out profile. The invoice generator seeds its random number generator and the English and German Faker instances. Each profile writes its own PO CSV and paired ground-truth JSON. Both use the same four PDF layouts, language and currency schedules, and fault mix of 50 correct invoices, three wrong totals, three missing POs, two unknown POs, and two duplicate invoice numbers. The tuning profile uses `INV-NNNN` for both languages. The held-out profile keeps that format for English invoices and uses `RE-2026-NNNN` for German invoices. It writes a pattern config that accepts both formats. The three wrong totals differ from their matching PO totals by +10.00 each in tuning and by +25.50, −3.00, and +1,200.00 in held-out. [Invoice generator](data/generate.py)
 
-Within each corpus, clean PDFs retain native text and the scan variants rasterize the same pages and retain the same labels. Both corpora use the same grayscale scan settings at each level, including tilt, blur, noise, and JPEG compression. Light and medium use 150 DPI and heavy uses 100 DPI. The held-out sets were reserved for evaluation and were not used for tuning. [Scan generator](data/generate_scans.py)
+For both profiles, the scan generator rasterizes the clean PDFs and copies the paired labels. Light and medium use 150 DPI and heavy uses 100 DPI. Each level uses the same tilt, blur, noise, and JPEG settings across profiles. The seed changes the per-page tilt and noise. [Scan generator](data/generate_scans.py)
+
+The held-out sets were reserved for evaluation and were not used for tuning.
+
 
 ### Limitations
 
 - These runs use synthetic invoices and simulated scans, one model (`gemma4:12b`), and one OCR engine (Tesseract).
 - The silent-error metric covers only total, tax, currency, PO number, and invoice number. The held-out runs observed zero silent critical errors across 123 auto-approvals. The underlying error rate remains uncertain, and scan variants reuse the same source invoices.
 - Heavy scans yielded almost no automation. The tuning set auto-approved 0 of 60 and the held-out set auto-approved 2 of 60.
-- Vendor-name failures appeared in 44 of 53 reviews of correct invoices across the clean, light, and medium sets. Across all eight sets they appeared in 72 of 151 such reviews. Invoice-number instability dominated the heavy scans.
+- Vendor-name failures appeared in most reviews of correct invoices in the clean, light, and medium sets (44 of 53). Across all eight sets they appeared in 72 of 151 such reviews. Invoice-number instability dominated the heavy scans.
 - The invoice-number patterns are specific to the synthetic formats. Other formats need a corresponding configuration.
 
 ## Docker Desktop on macOS
