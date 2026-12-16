@@ -1,0 +1,1534 @@
+{
+  "correct_sent_to_review": 2,
+  "correct_sent_to_review_fixtures": [
+    "invoice-004-de-layout-4",
+    "invoice-005-de-layout-1"
+  ],
+  "additional_correct_sent_to_review": 0,
+  "additional_correct_sent_to_review_fixtures": [],
+  "timestamp": "2026-12-15T16:32:31.505678+00:00",
+  "set": "heldout-light",
+  "label_fingerprint": "f789b9fa67f7fdde98cae0528c3d2692672e308809fc11e00076263e006888bd",
+  "ocr_used": 5,
+  "ocr_unknown": 0,
+  "errors_per_field": {
+    "vendor": {
+      "missing": 1,
+      "wrong_value": 1,
+      "format_drift": 0
+    },
+    "invoice_number": {
+      "missing": 0,
+      "wrong_value": 0,
+      "format_drift": 0
+    },
+    "invoice_date": {
+      "missing": 0,
+      "wrong_value": 0,
+      "format_drift": 0
+    },
+    "currency": {
+      "missing": 0,
+      "wrong_value": 0,
+      "format_drift": 0
+    },
+    "line_items": {
+      "missing": 1,
+      "wrong_value": 0,
+      "format_drift": 0
+    },
+    "subtotal": {
+      "missing": 0,
+      "wrong_value": 0,
+      "format_drift": 0
+    },
+    "tax": {
+      "missing": 0,
+      "wrong_value": 0,
+      "format_drift": 0
+    },
+    "total": {
+      "missing": 0,
+      "wrong_value": 0,
+      "format_drift": 0
+    },
+    "po_number": {
+      "missing": 0,
+      "wrong_value": 0,
+      "format_drift": 0
+    }
+  },
+  "errors_per_tier": {
+    "critical": 0,
+    "important": 3,
+    "minor": 0
+  },
+  "field_tiers": {
+    "critical": [
+      "total",
+      "tax",
+      "currency",
+      "po_number",
+      "invoice_number"
+    ],
+    "important": [
+      "vendor",
+      "subtotal",
+      "line_items"
+    ],
+    "minor": [
+      "invoice_date"
+    ]
+  },
+  "silent_critical_errors": 0,
+  "silent_critical_fixtures": [],
+  "model": "gemma4:12b",
+  "scoring_version": 3,
+  "fixture_fingerprint": "ecde1d68517d1674e3c20ca1f066cfe1c5200e9a1f96a9fca0ed90517eba699f",
+  "sample": null,
+  "audit_database": "20261215T163231505678Z.sqlite3",
+  "invoices_processed": 5,
+  "invoices_resumed": 0,
+  "timed_invoices": 5,
+  "average_seconds_per_invoice": 9.279324574803468,
+  "auto_approved": 3,
+  "auto_approval_rate": 0.6,
+  "faulty_invoices": 0,
+  "faulty_wrongly_auto_approved": 0,
+  "wrongly_auto_approved_fixtures": [],
+  "extraction_failures": 0,
+  "field_accuracy": {
+    "vendor": {
+      "correct": 3,
+      "total": 5,
+      "accuracy": 0.6
+    },
+    "invoice_number": {
+      "correct": 5,
+      "total": 5,
+      "accuracy": 1.0
+    },
+    "invoice_date": {
+      "correct": 5,
+      "total": 5,
+      "accuracy": 1.0
+    },
+    "currency": {
+      "correct": 5,
+      "total": 5,
+      "accuracy": 1.0
+    },
+    "line_items": {
+      "correct": 4,
+      "total": 5,
+      "accuracy": 0.8
+    },
+    "subtotal": {
+      "correct": 5,
+      "total": 5,
+      "accuracy": 1.0
+    },
+    "tax": {
+      "correct": 5,
+      "total": 5,
+      "accuracy": 1.0
+    },
+    "total": {
+      "correct": 5,
+      "total": 5,
+      "accuracy": 1.0
+    },
+    "po_number": {
+      "correct": 5,
+      "total": 5,
+      "accuracy": 1.0
+    }
+  },
+  "invoices": [
+    {
+      "fixture": "invoice-001-en-layout-1",
+      "fault_type": null,
+      "seconds": 7.944698208011687,
+      "decision_evidence": {
+        "ocr_engine": "Tesseract",
+        "ocr_engine_version": "5.5.5",
+        "gate_reasons": [],
+        "fields": {
+          "total": {
+            "gate_reasons": [],
+            "tokens": [
+              {
+                "text": "Total",
+                "page": 1,
+                "bbox": [
+                  1447,
+                  1799,
+                  1553,
+                  1853
+                ],
+                "confidence": 96.025917,
+                "dpi": 300
+              },
+              {
+                "text": "4,287.04",
+                "page": 1,
+                "bbox": [
+                  1993,
+                  1801,
+                  2169,
+                  1842
+                ],
+                "confidence": 96.765984,
+                "dpi": 300
+              },
+              {
+                "text": "EUR",
+                "page": 1,
+                "bbox": [
+                  2187,
+                  1800,
+                  2277,
+                  1834
+                ],
+                "confidence": 96.834831,
+                "dpi": 300
+              }
+            ]
+          },
+          "tax": {
+            "gate_reasons": [],
+            "tokens": [
+              {
+                "text": "Tax",
+                "page": 1,
+                "bbox": [
+                  1447,
+                  1719,
+                  1520,
+                  1754
+                ],
+                "confidence": 96.16407,
+                "dpi": 300
+              },
+              {
+                "text": "299.10",
+                "page": 1,
+                "bbox": [
+                  2031,
+                  1717,
+                  2168,
+                  1752
+                ],
+                "confidence": 96.860764,
+                "dpi": 300
+              },
+              {
+                "text": "EUR",
+                "page": 1,
+                "bbox": [
+                  2187,
+                  1716,
+                  2277,
+                  1750
+                ],
+                "confidence": 96.54982,
+                "dpi": 300
+              }
+            ]
+          },
+          "currency": {
+            "gate_reasons": [],
+            "tokens": [
+              {
+                "text": "Currency:",
+                "page": 1,
+                "bbox": [
+                  1997,
+                  724,
+                  2173,
+                  763
+                ],
+                "confidence": 96.393539,
+                "dpi": 300
+              },
+              {
+                "text": "EUR",
+                "page": 1,
+                "bbox": [
+                  2191,
+                  723,
+                  2272,
+                  754
+                ],
+                "confidence": 96.415215,
+                "dpi": 300
+              },
+              {
+                "text": "EUR",
+                "page": 1,
+                "bbox": [
+                  2186,
+                  1632,
+                  2276,
+                  1666
+                ],
+                "confidence": 95.839943,
+                "dpi": 300
+              },
+              {
+                "text": "EUR",
+                "page": 1,
+                "bbox": [
+                  2187,
+                  1716,
+                  2277,
+                  1750
+                ],
+                "confidence": 96.54982,
+                "dpi": 300
+              },
+              {
+                "text": "EUR",
+                "page": 1,
+                "bbox": [
+                  2187,
+                  1800,
+                  2277,
+                  1834
+                ],
+                "confidence": 96.834831,
+                "dpi": 300
+              }
+            ]
+          },
+          "po_number": {
+            "gate_reasons": [],
+            "tokens": [
+              {
+                "text": "PO",
+                "page": 1,
+                "bbox": [
+                  1875,
+                  658,
+                  1931,
+                  690
+                ],
+                "confidence": 96.056572,
+                "dpi": 300
+              },
+              {
+                "text": "number:",
+                "page": 1,
+                "bbox": [
+                  1946,
+                  658,
+                  2094,
+                  690
+                ],
+                "confidence": 93.210945,
+                "dpi": 300
+              },
+              {
+                "text": "PO-0001",
+                "page": 1,
+                "bbox": [
+                  2111,
+                  657,
+                  2266,
+                  689
+                ],
+                "confidence": 91.706917,
+                "dpi": 300
+              }
+            ]
+          },
+          "invoice_number": {
+            "gate_reasons": [],
+            "tokens": [
+              {
+                "text": "Invoice",
+                "page": 1,
+                "bbox": [
+                  1794,
+                  525,
+                  1920,
+                  556
+                ],
+                "confidence": 96.623398,
+                "dpi": 300
+              },
+              {
+                "text": "number:",
+                "page": 1,
+                "bbox": [
+                  1937,
+                  524,
+                  2084,
+                  556
+                ],
+                "confidence": 93.287834,
+                "dpi": 300
+              },
+              {
+                "text": "INV-0001",
+                "page": 1,
+                "bbox": [
+                  2102,
+                  524,
+                  2266,
+                  554
+                ],
+                "confidence": 92.8311,
+                "dpi": 300
+              }
+            ],
+            "reread_agreed": null,
+            "reread_tokens": []
+          }
+        }
+      },
+      "ocr_used": true,
+      "route": "auto_approved",
+      "reasons": [],
+      "extraction_succeeded": true,
+      "mismatches": {},
+      "audit_id": 1
+    },
+    {
+      "fixture": "invoice-002-de-layout-2",
+      "fault_type": null,
+      "seconds": 10.297375041001942,
+      "decision_evidence": {
+        "ocr_engine": "Tesseract",
+        "ocr_engine_version": "5.5.5",
+        "gate_reasons": [],
+        "fields": {
+          "total": {
+            "gate_reasons": [],
+            "tokens": [
+              {
+                "text": "Gesamtbetrag",
+                "page": 1,
+                "bbox": [
+                  201,
+                  1780,
+                  504,
+                  1834
+                ],
+                "confidence": 96.492973,
+                "dpi": 300
+              },
+              {
+                "text": "6.293,23",
+                "page": 1,
+                "bbox": [
+                  746,
+                  1788,
+                  922,
+                  1829
+                ],
+                "confidence": 96.884224,
+                "dpi": 300
+              },
+              {
+                "text": "EUR",
+                "page": 1,
+                "bbox": [
+                  939,
+                  1788,
+                  1030,
+                  1824
+                ],
+                "confidence": 96.753136,
+                "dpi": 300
+              }
+            ]
+          },
+          "tax": {
+            "gate_reasons": [],
+            "tokens": [
+              {
+                "text": "MwSt.",
+                "page": 1,
+                "bbox": [
+                  203,
+                  1698,
+                  324,
+                  1752
+                ],
+                "confidence": 94.368126,
+                "dpi": 300
+              },
+              {
+                "text": "1.004,80",
+                "page": 1,
+                "bbox": [
+                  750,
+                  1706,
+                  922,
+                  1746
+                ],
+                "confidence": 96.811012,
+                "dpi": 300
+              },
+              {
+                "text": "EUR",
+                "page": 1,
+                "bbox": [
+                  940,
+                  1706,
+                  1030,
+                  1742
+                ],
+                "confidence": 96.542953,
+                "dpi": 300
+              }
+            ]
+          },
+          "currency": {
+            "gate_reasons": [],
+            "tokens": [
+              {
+                "text": "Währung:",
+                "page": 1,
+                "bbox": [
+                  208,
+                  647,
+                  385,
+                  688
+                ],
+                "confidence": 95.956406,
+                "dpi": 300
+              },
+              {
+                "text": "EUR",
+                "page": 1,
+                "bbox": [
+                  402,
+                  648,
+                  484,
+                  680
+                ],
+                "confidence": 95.956406,
+                "dpi": 300
+              },
+              {
+                "text": "EUR",
+                "page": 1,
+                "bbox": [
+                  941,
+                  1622,
+                  1031,
+                  1658
+                ],
+                "confidence": 95.760864,
+                "dpi": 300
+              },
+              {
+                "text": "EUR",
+                "page": 1,
+                "bbox": [
+                  940,
+                  1706,
+                  1030,
+                  1742
+                ],
+                "confidence": 96.542953,
+                "dpi": 300
+              },
+              {
+                "text": "EUR",
+                "page": 1,
+                "bbox": [
+                  939,
+                  1788,
+                  1030,
+                  1824
+                ],
+                "confidence": 96.753136,
+                "dpi": 300
+              }
+            ]
+          },
+          "po_number": {
+            "gate_reasons": [],
+            "tokens": [
+              {
+                "text": "Bestellnummer:",
+                "page": 1,
+                "bbox": [
+                  210,
+                  579,
+                  494,
+                  612
+                ],
+                "confidence": 93.298615,
+                "dpi": 300
+              },
+              {
+                "text": "PO-0002",
+                "page": 1,
+                "bbox": [
+                  511,
+                  581,
+                  673,
+                  614
+                ],
+                "confidence": 91.946785,
+                "dpi": 300
+              }
+            ]
+          },
+          "invoice_number": {
+            "gate_reasons": [],
+            "tokens": [
+              {
+                "text": "Rechnungsnummer:",
+                "page": 1,
+                "bbox": [
+                  211,
+                  447,
+                  580,
+                  488
+                ],
+                "confidence": 92.786797,
+                "dpi": 300
+              },
+              {
+                "text": "RE-2026-0002",
+                "page": 1,
+                "bbox": [
+                  598,
+                  450,
+                  864,
+                  482
+                ],
+                "confidence": 92.573242,
+                "dpi": 300
+              }
+            ],
+            "reread_agreed": null,
+            "reread_tokens": []
+          }
+        }
+      },
+      "ocr_used": true,
+      "route": "auto_approved",
+      "reasons": [],
+      "extraction_succeeded": true,
+      "mismatches": {
+        "line_items": {
+          "expected": [
+            {
+              "description": "Aufbewahrungsbox",
+              "quantity": "14",
+              "unit_price": "37.27",
+              "amount": "521.78"
+            },
+            {
+              "description": "Schreibtischlampe",
+              "quantity": "5",
+              "unit_price": "238.35",
+              "amount": "1191.75"
+            },
+            {
+              "description": "Ablagefach",
+              "quantity": "14",
+              "unit_price": "144.63",
+              "amount": "2024.82"
+            },
+            {
+              "description": "Kabelhalter",
+              "quantity": "2",
+              "unit_price": "142.78",
+              "amount": "285.56"
+            },
+            {
+              "description": "Versandkarton",
+              "quantity": "4",
+              "unit_price": "25.70",
+              "amount": "102.80"
+            },
+            {
+              "description": "Klebeband",
+              "quantity": "7",
+              "unit_price": "165.96",
+              "amount": "1161.72"
+            }
+          ],
+          "extracted": [
+            {
+              "description": "Aufbewahrungsbox",
+              "quantity": "14",
+              "unit_price": "37.27",
+              "amount": "521.78"
+            },
+            {
+              "description": "Schreibtischlampe",
+              "quantity": "5",
+              "unit_price": "238.35",
+              "amount": "1191.75"
+            },
+            {
+              "description": "Ablagefach",
+              "quantity": "14",
+              "unit_price": "144.63",
+              "amount": "2024.82"
+            },
+            {
+              "description": "Kabelhalter",
+              "quantity": "2",
+              "unit_price": "142.78",
+              "amount": "285.56"
+            },
+            {
+              "description": "Versandkarton",
+              "quantity": "4",
+              "unit_price": "25.7",
+              "amount": "102.8"
+            },
+            {
+              "description": "Klebeband T",
+              "quantity": null,
+              "unit_price": "165.96",
+              "amount": "1161.72"
+            }
+          ],
+          "type": "missing"
+        }
+      },
+      "audit_id": 2
+    },
+    {
+      "fixture": "invoice-003-en-layout-3",
+      "fault_type": null,
+      "seconds": 7.901963708980475,
+      "decision_evidence": {
+        "ocr_engine": "Tesseract",
+        "ocr_engine_version": "5.5.5",
+        "gate_reasons": [],
+        "fields": {
+          "total": {
+            "gate_reasons": [],
+            "tokens": [
+              {
+                "text": "Total",
+                "page": 1,
+                "bbox": [
+                  1447,
+                  1713,
+                  1553,
+                  1769
+                ],
+                "confidence": 96.912796,
+                "dpi": 300
+              },
+              {
+                "text": "6,318.80",
+                "page": 1,
+                "bbox": [
+                  1993,
+                  1721,
+                  2169,
+                  1762
+                ],
+                "confidence": 96.302208,
+                "dpi": 300
+              },
+              {
+                "text": "USD",
+                "page": 1,
+                "bbox": [
+                  2186,
+                  1722,
+                  2278,
+                  1757
+                ],
+                "confidence": 96.726044,
+                "dpi": 300
+              }
+            ]
+          },
+          "tax": {
+            "gate_reasons": [],
+            "tokens": [
+              {
+                "text": "Tax",
+                "page": 1,
+                "bbox": [
+                  1448,
+                  1633,
+                  1521,
+                  1669
+                ],
+                "confidence": 96.874611,
+                "dpi": 300
+              },
+              {
+                "text": "440.85",
+                "page": 1,
+                "bbox": [
+                  2031,
+                  1638,
+                  2169,
+                  1673
+                ],
+                "confidence": 96.227417,
+                "dpi": 300
+              },
+              {
+                "text": "USD",
+                "page": 1,
+                "bbox": [
+                  2187,
+                  1638,
+                  2278,
+                  1673
+                ],
+                "confidence": 96.154266,
+                "dpi": 300
+              }
+            ]
+          },
+          "currency": {
+            "gate_reasons": [],
+            "tokens": [
+              {
+                "text": "PO",
+                "page": 1,
+                "bbox": [
+                  210,
+                  667,
+                  265,
+                  699
+                ],
+                "confidence": 95.666336,
+                "dpi": 300
+              },
+              {
+                "text": "number:",
+                "page": 1,
+                "bbox": [
+                  281,
+                  669,
+                  428,
+                  700
+                ],
+                "confidence": 93.299057,
+                "dpi": 300
+              },
+              {
+                "text": "PO-0003",
+                "page": 1,
+                "bbox": [
+                  446,
+                  668,
+                  607,
+                  701
+                ],
+                "confidence": 92.007301,
+                "dpi": 300
+              },
+              {
+                "text": "Currency:",
+                "page": 1,
+                "bbox": [
+                  1248,
+                  673,
+                  1424,
+                  714
+                ],
+                "confidence": 96.180817,
+                "dpi": 300
+              },
+              {
+                "text": "USD",
+                "page": 1,
+                "bbox": [
+                  1441,
+                  674,
+                  1524,
+                  706
+                ],
+                "confidence": 96.226341,
+                "dpi": 300
+              },
+              {
+                "text": "USD",
+                "page": 1,
+                "bbox": [
+                  2187,
+                  1556,
+                  2278,
+                  1591
+                ],
+                "confidence": 96.294998,
+                "dpi": 300
+              },
+              {
+                "text": "USD",
+                "page": 1,
+                "bbox": [
+                  2187,
+                  1638,
+                  2278,
+                  1673
+                ],
+                "confidence": 96.154266,
+                "dpi": 300
+              },
+              {
+                "text": "USD",
+                "page": 1,
+                "bbox": [
+                  2186,
+                  1722,
+                  2278,
+                  1757
+                ],
+                "confidence": 96.726044,
+                "dpi": 300
+              }
+            ]
+          },
+          "po_number": {
+            "gate_reasons": [],
+            "tokens": [
+              {
+                "text": "PO",
+                "page": 1,
+                "bbox": [
+                  210,
+                  667,
+                  265,
+                  699
+                ],
+                "confidence": 95.666336,
+                "dpi": 300
+              },
+              {
+                "text": "number:",
+                "page": 1,
+                "bbox": [
+                  281,
+                  669,
+                  428,
+                  700
+                ],
+                "confidence": 93.299057,
+                "dpi": 300
+              },
+              {
+                "text": "PO-0003",
+                "page": 1,
+                "bbox": [
+                  446,
+                  668,
+                  607,
+                  701
+                ],
+                "confidence": 92.007301,
+                "dpi": 300
+              },
+              {
+                "text": "Currency:",
+                "page": 1,
+                "bbox": [
+                  1248,
+                  673,
+                  1424,
+                  714
+                ],
+                "confidence": 96.180817,
+                "dpi": 300
+              },
+              {
+                "text": "USD",
+                "page": 1,
+                "bbox": [
+                  1441,
+                  674,
+                  1524,
+                  706
+                ],
+                "confidence": 96.226341,
+                "dpi": 300
+              }
+            ]
+          },
+          "invoice_number": {
+            "gate_reasons": [],
+            "tokens": [
+              {
+                "text": "Invoice",
+                "page": 1,
+                "bbox": [
+                  210,
+                  597,
+                  337,
+                  630
+                ],
+                "confidence": 96.35112,
+                "dpi": 300
+              },
+              {
+                "text": "number:",
+                "page": 1,
+                "bbox": [
+                  352,
+                  599,
+                  501,
+                  630
+                ],
+                "confidence": 92.412376,
+                "dpi": 300
+              },
+              {
+                "text": "INV-0003",
+                "page": 1,
+                "bbox": [
+                  518,
+                  599,
+                  689,
+                  632
+                ],
+                "confidence": 91.783218,
+                "dpi": 300
+              }
+            ],
+            "reread_agreed": null,
+            "reread_tokens": []
+          }
+        }
+      },
+      "ocr_used": true,
+      "route": "auto_approved",
+      "reasons": [],
+      "extraction_succeeded": true,
+      "mismatches": {},
+      "audit_id": 3
+    },
+    {
+      "fixture": "invoice-004-de-layout-4",
+      "fault_type": null,
+      "seconds": 9.839624290994834,
+      "decision_evidence": {
+        "ocr_engine": "Tesseract",
+        "ocr_engine_version": "5.5.5",
+        "gate_reasons": [
+          "vendor_mismatch"
+        ],
+        "fields": {
+          "total": {
+            "gate_reasons": [],
+            "tokens": [
+              {
+                "text": "Gesamtbetrag",
+                "page": 1,
+                "bbox": [
+                  1448,
+                  1730,
+                  1751,
+                  1782
+                ],
+                "confidence": 95.896706,
+                "dpi": 300
+              },
+              {
+                "text": "5.706,81",
+                "page": 1,
+                "bbox": [
+                  1993,
+                  1732,
+                  2162,
+                  1772
+                ],
+                "confidence": 96.107376,
+                "dpi": 300
+              },
+              {
+                "text": "USD",
+                "page": 1,
+                "bbox": [
+                  2186,
+                  1730,
+                  2277,
+                  1765
+                ],
+                "confidence": 96.748299,
+                "dpi": 300
+              }
+            ]
+          },
+          "tax": {
+            "gate_reasons": [],
+            "tokens": [
+              {
+                "text": "MwSt.",
+                "page": 1,
+                "bbox": [
+                  1449,
+                  1648,
+                  1569,
+                  1702
+                ],
+                "confidence": 92.623085,
+                "dpi": 300
+              },
+              {
+                "text": "911,17",
+                "page": 1,
+                "bbox": [
+                  2031,
+                  1650,
+                  2168,
+                  1688
+                ],
+                "confidence": 96.081825,
+                "dpi": 300
+              },
+              {
+                "text": "USD",
+                "page": 1,
+                "bbox": [
+                  2186,
+                  1648,
+                  2276,
+                  1683
+                ],
+                "confidence": 96.081825,
+                "dpi": 300
+              }
+            ]
+          },
+          "currency": {
+            "gate_reasons": [],
+            "tokens": [
+              {
+                "text": "Bestellnummer:",
+                "page": 1,
+                "bbox": [
+                  197,
+                  680,
+                  480,
+                  711
+                ],
+                "confidence": 92.210518,
+                "dpi": 300
+              },
+              {
+                "text": "PO-0004",
+                "page": 1,
+                "bbox": [
+                  498,
+                  677,
+                  659,
+                  709
+                ],
+                "confidence": 91.858429,
+                "dpi": 300
+              },
+              {
+                "text": "Wahrung:",
+                "page": 1,
+                "bbox": [
+                  1234,
+                  674,
+                  1411,
+                  712
+                ],
+                "confidence": 90.799461,
+                "dpi": 300
+              },
+              {
+                "text": "USD",
+                "page": 1,
+                "bbox": [
+                  1429,
+                  672,
+                  1511,
+                  704
+                ],
+                "confidence": 96.622574,
+                "dpi": 300
+              },
+              {
+                "text": "USD",
+                "page": 1,
+                "bbox": [
+                  2185,
+                  1564,
+                  2276,
+                  1599
+                ],
+                "confidence": 96.411255,
+                "dpi": 300
+              },
+              {
+                "text": "USD",
+                "page": 1,
+                "bbox": [
+                  2186,
+                  1648,
+                  2276,
+                  1683
+                ],
+                "confidence": 96.081825,
+                "dpi": 300
+              },
+              {
+                "text": "USD",
+                "page": 1,
+                "bbox": [
+                  2186,
+                  1730,
+                  2277,
+                  1765
+                ],
+                "confidence": 96.748299,
+                "dpi": 300
+              }
+            ]
+          },
+          "po_number": {
+            "gate_reasons": [
+              "vendor_mismatch"
+            ],
+            "tokens": [
+              {
+                "text": "Bestellnummer:",
+                "page": 1,
+                "bbox": [
+                  197,
+                  680,
+                  480,
+                  711
+                ],
+                "confidence": 92.210518,
+                "dpi": 300
+              },
+              {
+                "text": "PO-0004",
+                "page": 1,
+                "bbox": [
+                  498,
+                  677,
+                  659,
+                  709
+                ],
+                "confidence": 91.858429,
+                "dpi": 300
+              },
+              {
+                "text": "Wahrung:",
+                "page": 1,
+                "bbox": [
+                  1234,
+                  674,
+                  1411,
+                  712
+                ],
+                "confidence": 90.799461,
+                "dpi": 300
+              },
+              {
+                "text": "USD",
+                "page": 1,
+                "bbox": [
+                  1429,
+                  672,
+                  1511,
+                  704
+                ],
+                "confidence": 96.622574,
+                "dpi": 300
+              }
+            ]
+          },
+          "invoice_number": {
+            "gate_reasons": [],
+            "tokens": [
+              {
+                "text": "Rechnungsnummer:",
+                "page": 1,
+                "bbox": [
+                  197,
+                  610,
+                  565,
+                  648
+                ],
+                "confidence": 91.817039,
+                "dpi": 300
+              },
+              {
+                "text": "RE-2026-0004",
+                "page": 1,
+                "bbox": [
+                  583,
+                  606,
+                  849,
+                  638
+                ],
+                "confidence": 91.923973,
+                "dpi": 300
+              }
+            ],
+            "reread_agreed": null,
+            "reread_tokens": []
+          }
+        }
+      },
+      "ocr_used": true,
+      "route": "needs_review",
+      "reasons": [
+        "vendor_mismatch"
+      ],
+      "extraction_succeeded": true,
+      "mismatches": {
+        "vendor": {
+          "expected": "Demo Finke Berger Stiftung & Co. KG",
+          "extracted": "Finke Berger Stiftung & Co. KG",
+          "type": "wrong_value"
+        }
+      },
+      "audit_id": 4
+    },
+    {
+      "fixture": "invoice-005-de-layout-1",
+      "fault_type": null,
+      "seconds": 10.412961625028402,
+      "decision_evidence": {
+        "ocr_engine": "Tesseract",
+        "ocr_engine_version": "5.5.5",
+        "gate_reasons": [
+          "missing_required_field:vendor",
+          "missing_vendor"
+        ],
+        "fields": {
+          "total": {
+            "gate_reasons": [],
+            "tokens": [
+              {
+                "text": "Gesamtbetrag",
+                "page": 1,
+                "bbox": [
+                  1447,
+                  1905,
+                  1750,
+                  1959
+                ],
+                "confidence": 92.657249,
+                "dpi": 300
+              },
+              {
+                "text": "10.643,32",
+                "page": 1,
+                "bbox": [
+                  1968,
+                  1913,
+                  2167,
+                  1955
+                ],
+                "confidence": 96.130547,
+                "dpi": 300
+              },
+              {
+                "text": "USD",
+                "page": 1,
+                "bbox": [
+                  2185,
+                  1914,
+                  2276,
+                  1949
+                ],
+                "confidence": 96.4916,
+                "dpi": 300
+              }
+            ]
+          },
+          "tax": {
+            "gate_reasons": [],
+            "tokens": [
+              {
+                "text": "MwSt.",
+                "page": 1,
+                "bbox": [
+                  1449,
+                  1822,
+                  1569,
+                  1875
+                ],
+                "confidence": 91.37088,
+                "dpi": 300
+              },
+              {
+                "text": "1.699,35",
+                "page": 1,
+                "bbox": [
+                  1996,
+                  1830,
+                  2167,
+                  1868
+                ],
+                "confidence": 96.406143,
+                "dpi": 300
+              },
+              {
+                "text": "USD",
+                "page": 1,
+                "bbox": [
+                  2186,
+                  1830,
+                  2276,
+                  1865
+                ],
+                "confidence": 96.663139,
+                "dpi": 300
+              }
+            ]
+          },
+          "currency": {
+            "gate_reasons": [],
+            "tokens": [
+              {
+                "text": "Wahrung:",
+                "page": 1,
+                "bbox": [
+                  2007,
+                  732,
+                  2183,
+                  772
+                ],
+                "confidence": 90.762215,
+                "dpi": 300
+              },
+              {
+                "text": "USD",
+                "page": 1,
+                "bbox": [
+                  2201,
+                  733,
+                  2283,
+                  765
+                ],
+                "confidence": 96.831795,
+                "dpi": 300
+              },
+              {
+                "text": "USD",
+                "page": 1,
+                "bbox": [
+                  2187,
+                  1746,
+                  2277,
+                  1781
+                ],
+                "confidence": 96.023911,
+                "dpi": 300
+              },
+              {
+                "text": "USD",
+                "page": 1,
+                "bbox": [
+                  2186,
+                  1830,
+                  2276,
+                  1865
+                ],
+                "confidence": 96.663139,
+                "dpi": 300
+              },
+              {
+                "text": "USD",
+                "page": 1,
+                "bbox": [
+                  2185,
+                  1914,
+                  2276,
+                  1949
+                ],
+                "confidence": 96.4916,
+                "dpi": 300
+              }
+            ]
+          },
+          "po_number": {
+            "gate_reasons": [],
+            "tokens": [
+              {
+                "text": "Bestellnummer:",
+                "page": 1,
+                "bbox": [
+                  1821,
+                  665,
+                  2105,
+                  698
+                ],
+                "confidence": 90.376503,
+                "dpi": 300
+              },
+              {
+                "text": "PO-0005",
+                "page": 1,
+                "bbox": [
+                  2123,
+                  666,
+                  2284,
+                  699
+                ],
+                "confidence": 92.031586,
+                "dpi": 300
+              }
+            ]
+          },
+          "invoice_number": {
+            "gate_reasons": [],
+            "tokens": [
+              {
+                "text": "Rechnungsnummer:",
+                "page": 1,
+                "bbox": [
+                  1633,
+                  530,
+                  2002,
+                  570
+                ],
+                "confidence": 91.424004,
+                "dpi": 300
+              },
+              {
+                "text": "RE-2026-0005",
+                "page": 1,
+                "bbox": [
+                  2019,
+                  532,
+                  2285,
+                  565
+                ],
+                "confidence": 92.247322,
+                "dpi": 300
+              }
+            ],
+            "reread_agreed": null,
+            "reread_tokens": []
+          }
+        }
+      },
+      "ocr_used": true,
+      "route": "needs_review",
+      "reasons": [
+        "missing_required_field:vendor",
+        "missing_vendor"
+      ],
+      "extraction_succeeded": true,
+      "mismatches": {
+        "vendor": {
+          "expected": "Demo Fliegner",
+          "extracted": null,
+          "type": "missing"
+        }
+      },
+      "audit_id": 5
+    }
+  ]
+}
