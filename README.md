@@ -2,6 +2,15 @@
 
 Invoice review takes time because someone has to transcribe fields from PDFs, check the arithmetic, and reconcile each invoice with its purchase order. Invoice Agent runs those checks locally for English and German invoices and sends exceptions to a human reviewer. Ollama extracts structured fields. Python decides whether an invoice can be auto-approved, and SQLite records the original route, review edits, and human decisions.
 
+## Highlights
+
+- **Runs fully local.** Ollama (`gemma4:12b`) extracts fields. Plain Python validates them, matches purchase orders, and routes invoices. The app includes a SQLite audit log, a human review queue, and an MCP server.
+- **Held-out results.** Across 4 sets of 60 synthetic invoices, 0 of 40 faulty invoices were wrongly auto-approved. The runs found no silent critical errors among 123 auto-approvals. The underlying error rate remains uncertain. [Results](#results)
+- **Automation and runtime.** Auto-approval rates were 76.7% on clean invoices, 68.3% on light scans, 56.7% on medium scans, and 3.3% on heavy scans. Processing averaged about 9 seconds per invoice on a MacBook Air.
+- **Limits.** The evaluation covers only synthetic invoices and simulated scans. [Limitations](#limitations)
+
+<!-- Screenshot placeholder: docs/ui.png. Demo video link placeholder: add URL when available. -->
+
 ## Model Context Protocol
 
 The Model Context Protocol (MCP) gives an assistant a standard way to discover and call tools. Codex and the local terminal client launch Invoice Agent as a subprocess and exchange requests and results over standard input and output. The server exposes invoice reads and versioned review actions while the Python pipeline owns the business rules.
@@ -168,6 +177,24 @@ Clean reports retain their existing location. Each scan set has its own subdirec
 
 Scoring counts each mismatched field once. Missing covers absent or blank fields. Format drift covers recognizable equivalent renderings such as a grouped locale-specific amount, an alternate date spelling or differences in case and spacing. Other mismatches count as wrong values. Numerically equal valid decimal encodings retain full credit. When the final model reply is a JSON object that fails invoice validation, the eval scores its individual fields for diagnostics while the pipeline still routes the invoice to review. Without a usable reply all fields are marked missing. Format drift is measured on the returned fields. A separator change corrected by the model before it returns a canonical value is unobservable in this score.
 
+#### Held-out scan corpus
+
+`data/heldout/` contains 60 clean synthetic invoices, their light, medium, and heavy scans, paired labels, and a separate PO snapshot. The held-out profile defaults to seed 2026042, uses both `INV-NNNN` and `RE-2026-NNNN`, and includes total offsets of +25.50, −3.00, and +1200.00. Regenerate it with the following commands. Both generators accept `--seed`.
+
+```sh
+python data/generate.py --profile heldout
+python data/generate_scans.py --profile heldout
+```
+
+Choose `heldout-clean`, `heldout-light`, `heldout-medium`, or `heldout-heavy` with `evals.run --set`. These sets use the held-out PO snapshot and invoice-number config.
+
+Each new audit decision and eval invoice record includes critical-field evidence with page numbers, word boxes, confidence, OCR engine version, and failed gates. OCR boxes use pixels at the recorded DPI. Native-text boxes use PDF points and have no OCR confidence. Historical rows may have no evidence. The UI Checks tab displays gate reasons.
+
+The reports count fault-free invoices sent to review and the subset whose only recorded failures were amount grounding or invoice-number identity gates. The comparison table also shows the net change in fault-free reviews from a comparable clean run when available.
+
+
+The eval summary groups review reasons by code and counts each reviewed invoice once per code. Counts are split by the fixture's faulty or correct label. The comparison shows the five regression outcomes recorded in the standard scan reports. Rebuild it from saved JSON with `python -m evals.rebuild_comparison --output evals/results/comparison.md`. The table uses the same model and scoring version across both corpora, matches fixture selections within each corpus, and uses a dash for unavailable results.
+
 ## Results
 
 The latest saved JSON report for each set used `gemma4:12b` and covered 60 invoices, including 10 with labeled faults. Rates and timings use the eval's display precision. Each set links to its source JSON.
@@ -197,15 +224,6 @@ For both profiles, the scan generator rasterizes the clean PDFs and copies the p
 
 The held-out sets were reserved for evaluation and were not used for tuning.
 
-
-### Limitations
-
-- These runs use synthetic invoices and simulated scans, one model (`gemma4:12b`), and one OCR engine (Tesseract).
-- The silent-error metric covers only total, tax, currency, PO number, and invoice number. The held-out runs observed zero silent critical errors across 123 auto-approvals. The underlying error rate remains uncertain, and scan variants reuse the same source invoices.
-- Heavy scans yielded almost no automation. The tuning set auto-approved 0 of 60 and the held-out set auto-approved 2 of 60.
-- Vendor-name failures appeared in most reviews of correct invoices in the clean, light, and medium sets (44 of 53). Across all eight sets they appeared in 72 of 151 such reviews. Invoice-number instability dominated the heavy scans.
-- The invoice-number patterns are specific to the synthetic formats. Other formats need a corresponding configuration.
-
 ## Docker Desktop on macOS
 
 **Run Ollama on the host Mac.** The image contains the app and OCR tools. It connects to Ollama through `host.docker.internal:11434`. Start Docker Desktop and keep Ollama running with the selected model downloaded. [Docker Desktop host connectivity](https://docs.docker.com/desktop/features/networking/networking-how-tos/#connect-a-container-to-a-service-on-the-host)
@@ -222,33 +240,24 @@ Open [http://localhost:8501](http://localhost:8501). The bind mount keeps upload
 
 ## Limitations
 
-- The server trusts the MCP client's asserted name and confirmation flag. Checking that a person authorized a write is the client's responsibility. Codex receives the tool results it requests, including truncated invoice fields, so use synthetic data.
-- The injection tests exercise deterministic behavior with a fake extraction model. They do not measure a live model's resistance to prompt injection. The tool-use eval also scripts confirmation replies and scores the final tool choice, so a correct choice alone does not establish that an entire conversation was correct.
+### Evaluation
 
+- These runs use synthetic invoices and simulated scans, one model (`gemma4:12b`), and one OCR engine (Tesseract).
+- The silent-error metric covers only total, tax, currency, PO number, and invoice number. The held-out runs observed zero silent critical errors across 123 auto-approvals. The underlying error rate remains uncertain, and scan variants reuse the same source invoices.
+- Heavy scans yielded almost no automation. The tuning set auto-approved 0 of 60 and the held-out set auto-approved 2 of 60.
+- Vendor-name failures appeared in 44 of 53 reviews of correct invoices across the tuning and held-out clean, light, and medium sets. Across all eight sets, 72 of 151 reviews of correct invoices recorded at least one of `vendor_mismatch`, `missing_vendor`, or `missing_required_field:vendor`. Each invoice counts once. Invoice-number instability dominated the heavy scans.
+- The invoice-number patterns are specific to the synthetic formats. Other formats need a corresponding configuration.
 - The generators cover a narrow set of layouts. Real invoices, damaged scans, and unfamiliar layouts can produce different results.
 - OCR can misread text, and schema validation can accept plausible values that differ from the PDF. The eval grades line items as an ordered list, so one incorrect item makes that entire field incorrect.
 - PO matching requires the expected vendor spelling and currency. Small vendor-name omissions can send otherwise valid invoices to review. The demo supports EUR and USD and uses a local CSV snapshot for POs.
 - Local model speed depends on hardware and model loading. The request deadline and output cap can leave difficult or long invoices in review.
+
+### System
+
+- The server trusts the MCP client's asserted name and confirmation flag. Checking that a person authorized a write is the client's responsibility. Codex receives the tool results it requests, including truncated invoice fields, so use synthetic data.
+- The injection tests exercise deterministic behavior with a fake extraction model. They do not measure a live model's resistance to prompt injection. The tool-use eval also scripts confirmation replies and scores the final tool choice, so a correct choice alone does not establish that an entire conversation was correct.
 - The UI assumes a trusted local operator. Reviewer names are entered manually, and the app stores synthetic PDFs and audit data on disk.
 
 ## License
 
 [MIT](LICENSE)
-
-### Held-out scan corpus
-
-`data/heldout/` contains 60 clean synthetic invoices, their light, medium, and heavy scans, paired labels, and a separate PO snapshot. The held-out profile defaults to seed 2026042, uses both `INV-NNNN` and `RE-2026-NNNN`, and includes total offsets of +25.50, −3.00, and +1200.00. Regenerate it with the following commands. Both generators accept `--seed`.
-
-```sh
-python data/generate.py --profile heldout
-python data/generate_scans.py --profile heldout
-```
-
-Choose `heldout-clean`, `heldout-light`, `heldout-medium`, or `heldout-heavy` with `evals.run --set`. These sets use the held-out PO snapshot and invoice-number config.
-
-Each new audit decision and eval invoice record includes critical-field evidence with page numbers, word boxes, confidence, OCR engine version, and failed gates. OCR boxes use pixels at the recorded DPI. Native-text boxes use PDF points and have no OCR confidence. Historical rows may have no evidence. The UI Checks tab displays gate reasons.
-
-The reports count fault-free invoices sent to review and the subset whose only recorded failures were amount grounding or invoice-number identity gates. The comparison table also shows the net change in fault-free reviews from a comparable clean run when available.
-
-
-The eval summary groups review reasons by code and counts each reviewed invoice once per code. Counts are split by the fixture's faulty or correct label. The comparison shows the five regression outcomes recorded in the standard scan reports. Rebuild it from saved JSON with `python -m evals.rebuild_comparison --output evals/results/comparison.md`. The table uses the same model and scoring version across both corpora, matches fixture selections within each corpus, and uses a dash for unavailable results.
